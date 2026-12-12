@@ -26,3 +26,27 @@ QUESTIONS FOR THE OWNER:
 ## Retro note
 
 The reviewer found an unrecorded scope drop (activity and next release) that the author, the script gate and the owner all missed. This is the first evidence in the project that an independent check catches something a same-session check did not.
+
+---
+
+# Independent review, round 2, IDEA-2026-0003 v0.4.0
+
+- Same setup: fresh Sonnet session, only the baseline and the spec. About 9 seconds.
+
+VERDICT: revise
+
+MUST FIX BEFORE REQUIREMENTS:
+- CAP-5, INC-5, SC-3: say where the published and planned posts data comes from and who keeps it, or it cannot be tested and edges toward EXC-3.
+- CAP-1, CAP-2, SC-2: say how a sign-up is counted in both GA4 and Kit, and which count is the record.
+- SC-3: "every count equal" conflicts with RSK-2 (GA4 lag); define the pull time the comparison uses.
+
+QUESTIONS FOR THE OWNER:
+- Should month over month and "new users" (baseline answers 3 and 1) be deferred explicitly?
+- Is hand-kept post and plan data acceptable for CAP-5?
+- Should SC-5 stay a gate for this slice, given RSK-1?
+
+Other notes: per-post platform activity (impressions, engagement) is excluded only through EXC-1 and the spec never says so.
+
+## Retro note
+
+Round 2 found real gaps again, but smaller ones, and two of its must-fixes lean toward "how". Quick tier caps review at two rounds: after these answers the spec goes to Chaco's decision without a third review.
