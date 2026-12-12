@@ -1,0 +1,75 @@
+# RequirementsSpec for IDEA-2026-0003. Each requirement traces to a capability or constraint and has at least
+# one assertion of type test or command. Assertions are written before code; verify.py runs them all.
+# Values marked "PROPOSED" are Claude's drafts and are not decisions until Chaco confirms them.
+apiVersion: "specs.platform/v1alpha1"
+kind: "RequirementsSpec"
+metadata:
+  id: "REQ-IDEA-2026-0003"
+  title: "Weekly marketing review: requirements and assertions"
+  version: "0.1.0"
+  status: "draft"
+  owner: {name: "Chaco", login: "buildmotion", role: "Agent Alchemy founder", kind: "human"}
+  lineage: {parent_spec: "IDEA-2026-0003", parent_version: "0.5.0", authorized_by: "PDR-IDEA-2026-0003-001"}
+settings:
+  site_url: "https://agent-alchemy-ai.github.io/marketing-alchemy/"
+  week: {start: "Monday", time_zone: "America/Denver"}
+  ga4_property_time_zone: "America/Denver"
+  sign_up_event: "PROPOSED: generate_lead"
+  review_schedule: "PROPOSED: every Monday at 08:00 America/Denver, for the week that ended the day before"
+  review_location: "PROPOSED: marketing/reviews/YYYY-Www.md, committed to this public repo"
+  review_max_lines: "PROPOSED: 60"
+  secrets: ["GA4_SERVICE_ACCOUNT_JSON", "GA4_PROPERTY_ID", "KIT_API_KEY", "KIT_FORM_ID"]
+requirements:
+  - id: "R-1"
+    statement: "The site is one page at site_url with a headline, a short pitch, the email sign-up form for the PDF and a link to a privacy note"
+    traces: ["CAP-1", "CON-3"]
+    assertions:
+      - {id: "A-1.1", type: "test", run: "pytest tests/site/test_page.py::test_page_sections", checks: "page has headline, sign-up form with an email field and a consent line, and a link to privacy.html"}
+      - {id: "A-1.2", type: "command", run: "curl -fsS -o /dev/null -w '%{http_code}' $SITE_URL", expect: "200", when: "after deploy"}
+  - id: "R-2"
+    statement: "Every page loads GA4 with the configured measurement ID, and a successful sign-up sends the sign_up_event once"
+    traces: ["CAP-2", "SC-1", "SC-2"]
+    assertions:
+      - {id: "A-2.1", type: "test", run: "pytest tests/site/test_analytics.py::test_gtag_present", checks: "gtag loads with an ID matching G-[A-Z0-9]+ from site config"}
+      - {id: "A-2.3", type: "command", run: "python3 tools/marketing/ga4_check.py --realtime --campaign vs1-test", expect: "at least 1 active user with campaign vs1-test after opening a tagged test link", when: "after deploy", traces: ["SC-1"]}
+      - {id: "A-2.2", type: "test", run: "pytest tests/site/test_analytics.py::test_signup_fires_event_once", checks: "in a headless browser with Kit stubbed, a successful submit pushes exactly one sign_up_event to dataLayer; a failed submit pushes none"}
+  - id: "R-3"
+    statement: "A sign-up adds a subscriber to the Kit form, and Kit sends the PDF"
+    traces: ["CAP-1", "SC-2", "INC-4"]
+    assertions:
+      - {id: "A-3.1", type: "command", run: "python3 tools/marketing/kit_check.py --since 1h", expect: "at least 1 new subscriber after a test sign-up", when: "after deploy, manual test sign-up"}
+  - id: "R-4"
+    statement: "Every link in marketing/posts.yaml points to site_url and carries utm_source, utm_medium, utm_campaign and utm_content, with utm_content equal to the post id"
+    traces: ["CAP-4", "ASM-1"]
+    assertions:
+      - {id: "A-4.1", type: "command", run: "python3 tools/marketing/links.py check marketing/posts.yaml", expect: "exit 0"}
+      - {id: "A-4.2", type: "test", run: "pytest tests/marketing/test_links.py", checks: "a link missing any tag or pointing elsewhere fails the check"}
+  - id: "R-5"
+    statement: "links.py make --post P-nnn --channel name prints the tagged link for that post and channel"
+    traces: ["CAP-4"]
+    assertions:
+      - {id: "A-5.1", type: "test", run: "pytest tests/marketing/test_links.py::test_make", checks: "output equals the link stored in posts.yaml for the same post and channel"}
+  - id: "R-6"
+    statement: "weekly_review.py --week YYYY-Www writes a review with: sessions, new users and sign-ups by campaign and post; change from the week before; Kit sign-ups (the count of record); share of sessions with a known campaign; posts published that week; next posts planned; and the time the data was pulled"
+    traces: ["CAP-3", "CAP-5", "SC-3", "SC-5", "EXC-4"]
+    assertions:
+      - {id: "A-6.1", type: "test", run: "pytest tests/marketing/test_weekly_review.py::test_sections", checks: "all sections present for a fixture week"}
+      - {id: "A-6.2", type: "test", run: "pytest tests/marketing/test_weekly_review.py::test_counts_match_source", checks: "every count equals the fixture GA4 and Kit responses"}
+      - {id: "A-6.3", type: "test", run: "pytest tests/marketing/test_weekly_review.py::test_week_bounds", checks: "2026-W51 queries 2026-12-14 to 2026-12-20; the week before is 2026-12-07 to 2026-12-13"}
+      - {id: "A-6.4", type: "test", run: "pytest tests/marketing/test_weekly_review.py::test_posts_sections", checks: "published and planned posts come from posts.yaml by date and status"}
+      - {id: "A-6.5", type: "command", run: "python3 tools/marketing/weekly_review.py --check-fields", expect: "exit 0: every GA4 dimension and metric the review uses exists in the property's metadata", when: "after GA4 setup"}
+  - id: "R-7"
+    statement: "The review can be read in a few minutes"
+    traces: ["CON-1"]
+    assertions:
+      - {id: "A-7.1", type: "test", run: "pytest tests/marketing/test_weekly_review.py::test_length", checks: "review is at most review_max_lines lines"}
+  - id: "R-8"
+    statement: "The review runs on review_schedule without anyone at a keyboard and commits the file"
+    traces: ["CAP-3"]
+    assertions:
+      - {id: "A-8.1", type: "command", run: "python3 vertical-slice-1/tools/check_workflow.py .github/workflows/weekly-review.yml", expect: "schedule matches review_schedule in UTC and secrets come only from repository secrets"}
+  - id: "R-9"
+    statement: "No credential and no email address is ever written to the repo"
+    traces: ["CON-2", "CON-3"]
+    assertions:
+      - {id: "A-9.1", type: "command", run: "python3 vertical-slice-1/tools/no_secrets.py", expect: "exit 0: no private key, API key pattern or email address in tracked files outside allow-listed docs"}

@@ -1,0 +1,28 @@
+# Posts published and planned. The Monday review (CAP-5) reads this file.
+# Kept by: Claude, under delegation from Chaco (vertical-slice-1 D9). Chaco can edit any line.
+# Dates are America/Denver. status: planned | published | skipped. Every value is quoted.
+# link: the tagged URL to put in the post. utm_content names the post, so GA4 can tell posts apart.
+site: "https://agent-alchemy-ai.github.io/marketing-alchemy/"
+posts:
+  - id: "P-001"
+    title: "Specifications as a primitive: what specification-driven development is"
+    campaign: "specs-as-primitive"
+    planned_date: "2026-12-16"
+    status: "planned"
+    channels:
+      - channel: "linkedin"
+        link: "https://agent-alchemy-ai.github.io/marketing-alchemy/?utm_source=linkedin&utm_medium=social&utm_campaign=specs-as-primitive&utm_content=p-001"
+      - channel: "x"
+        link: "https://agent-alchemy-ai.github.io/marketing-alchemy/?utm_source=x&utm_medium=social&utm_campaign=specs-as-primitive&utm_content=p-001"
+    published_url: ""
+  - id: "P-002"
+    title: "How specifications can benefit your SDLC workflow"
+    campaign: "specs-in-the-sdlc"
+    planned_date: "2026-12-22"
+    status: "planned"
+    channels:
+      - channel: "linkedin"
+        link: "https://agent-alchemy-ai.github.io/marketing-alchemy/?utm_source=linkedin&utm_medium=social&utm_campaign=specs-in-the-sdlc&utm_content=p-002"
+      - channel: "x"
+        link: "https://agent-alchemy-ai.github.io/marketing-alchemy/?utm_source=x&utm_medium=social&utm_campaign=specs-in-the-sdlc&utm_content=p-002"
+    published_url: ""

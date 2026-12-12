@@ -41,3 +41,64 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VLFBe9VoPpYdYps8s7bdcFU"}
   asked_at: "2026-12-12T19:18:00Z"
   decided_at: "2026-12-12T19:30:31Z"
+- id: "D5-confirm-drafts"
+  question: "Confirm all five drafts (targets, audience, later slices, budget, privacy) as written?"
+  chosen: "Yes, all five as written"
+  note: "Chaco first replied 'Ok. PR merged'; asked again on a card so the confirmation is explicit"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9oWPScTcGbp8GCGUjNqtuU"}
+  asked_at: "2026-12-12T19:32:30Z"
+  decided_at: "2026-12-12T20:16:46Z"
+- id: "D6-lead-magnet"
+  question: "Which lead-magnet event should count as the win?"
+  options:
+    - "Free PDF download, no email"
+    - "Email sign-up for the PDF"
+    - "Waitlist sign-up"
+  recommended: "Free PDF download, no email"
+  chosen: "Email sign-up for the PDF"
+  follows_recommendation: false
+  conflicts_with: "CON-3 (no personal data), confirmed by Chaco in D5 one minute earlier. An email address is personal data."
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTicupao4uskFBrPGXeUjzW"}
+  asked_at: "2026-12-12T19:17:40Z"
+  decided_at: "2026-12-12T20:17:42Z"
+- id: "D7-email-store"
+  question: "Where should the sign-up emails go, given they are personal data?"
+  options:
+    - "Kit (ConvertKit) free plan"
+    - "Google Form and Sheet"
+    - "Go back to no-email download"
+  recommended: "Kit (ConvertKit) free plan"
+  chosen: "Kit (ConvertKit) free plan"
+  follows_recommendation: true
+  resolves: "D6 vs CON-3; CON-3 now allows a consented sign-up email held in Kit"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9ikdDLjLwEfsafymiHQQgW"}
+  asked_at: "2026-12-12T20:18:40Z"
+  decided_at: "2026-12-12T20:19:28Z"
+- id: "D8-review-answers"
+  question: "1. Add published and upcoming posts to the review now? 2. Your time for setup and the PDF? 3. Make the link helper a must?"
+  answer_verbatim: "1. First post will be about what is specification development as a primitive or specifications as a primitive. Subsequent post will be how can specifications benefit your SDLC process workflow / 2. I can create a PDF document in about 15 minutes or so / 3. Yes"
+  interpreted_as:
+    - "1: include published and next posts in this slice (INC-5, CAP-5); Chaco answered by naming the first two posts, so this is Claude's reading, open to correction"
+    - "2: Chaco writes the PDF, about 15 minutes; appetite updated to about 1 hour of Chaco's time"
+    - "3: CAP-4 is a must"
+  first_posts:
+    - "Specifications as a primitive: what specification-driven development is"
+    - "How specifications can benefit your SDLC workflow"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VXCu39a3vGtdWPE3ZFSrLeB"}
+  asked_at: "2026-12-12T20:22:00Z"
+  decided_at: "2026-12-12T20:24:12Z"
+- id: "D9-post-list"
+  question: "You keep a short file of posts in the repo (date, channel, title, link). Okay?"
+  answer_verbatim: "1. Please create the list for me with the details and information and get it into the repo. I trust you on this one"
+  interpreted_as: "Chaco delegates keeping the post list to Claude. Claude chose the file (marketing/posts.yaml), dates (Tue 2026-12-16 and Mon 2026-12-22), channels (LinkedIn, X) and tag scheme; Chaco can change any of them"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTd49ahWVJfnLACYuXVGmVa"}
+  delegated_to: {name: "Claude", kind: "agent", scope: "contents of marketing/posts.yaml"}
+  asked_at: "2026-12-12T20:28:00Z"
+  decided_at: "2026-12-12T20:31:01Z"
+- id: "D10-review-round-2"
+  question: "Are points 2 to 4 okay as written? (2: new users now, month over month later; 3: Kit is the sign-up count of record; 4: the 80% target is tracked, not a slice gate)"
+  answer_verbatim: "Y"
+  asked_by: "project coordinator, relaying Claude's questions"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V72rMzqXY2hdiXdoDYpSUHm"}
+  asked_at: "2026-12-12T20:28:00Z"
+  decided_at: "2026-12-12T20:31:14Z"
