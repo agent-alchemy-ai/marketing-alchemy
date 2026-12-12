@@ -98,8 +98,15 @@ spec:
   approvers:
     - {name: "Chaco", login: "buildmotion", role: "Agent Alchemy founder", kind: "human"}
   open_questions: []
+evaluation:
+  gate: "quick-tier/v1"
+  hard_gates: "12 of 12 pass (tools/quick_gate.py, 2026-12-12)"
+  independent_review: "01-ideation/independent-review.md, two rounds, both revise, must-fixes answered in D8 to D10"
+  evaluated_by:
+    - {name: "Claude (fresh session, Sonnet)", role: "Independent reviewer", kind: "agent"}
 approval:
   decision: "approved"
+  rationale: "Chosen on the decision card; Chaco gave no further reason. See PDR-IDEA-2026-0003-001 for the basis."
   decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VDUSWtiygfjw9GpCrmGLUMd"}
   date: "2026-12-12"
   pdr: "PDR-IDEA-2026-0003-001"
