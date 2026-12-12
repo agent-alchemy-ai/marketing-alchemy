@@ -22,3 +22,4 @@
 {"event":"decision.recorded","phase":1,"decision":"PDR-IDEA-2026-0003-001","outcome":"go","follows_recommendation":true,"at":"2026-12-12T20:32:59Z","actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VDUSWtiygfjw9GpCrmGLUMd"}
 {"event":"phase.completed","phase":1,"at":"2026-12-12T20:33:30Z","issue":5}
 {"event":"phase.started","phase":2,"at":"2026-12-12T20:33:30Z"}
+{"event":"artifact.drafted","phase":2,"artifact":"02-requirements/requirements-spec.yaml","lines_out":75,"requirements":9,"assertions":17,"at":"2026-12-12T20:34:54Z"}
