@@ -1,3 +1,7 @@
 {"event":"run.started","run":"vertical-slice-1","at":"2026-12-12T18:01:44Z","actor":{"login":"buildmotion","kind":"human"},"note":"Chaco asked for the run in the project thread"}
 {"event":"phase.started","phase":0,"at":"2026-12-12T18:03:00Z","actor":{"name":"Claude","kind":"agent"},"issue":3}
 {"event":"decision.recorded","phase":0,"decision":"slice","chosen":"A","asked_at":"2026-12-12T18:05:00Z","at":"2026-12-12T18:20:56Z","wait_minutes":15.9,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VTheC9FtBSRoWGQGX8JzzFT"}
+{"event":"decision.recorded","phase":0,"decision":"tracking-setup","at":"2026-12-12T18:23:40Z","actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VQSQWjX4NW2xSE12oQVBSpS"}
+{"event":"decision.recorded","phase":0,"decision":"baseline","asked_at":"2026-12-12T18:23:44Z","at":"2026-12-12T18:27:00Z","wait_minutes":3.3,"lines_out":3,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VRE9a2ugxaY4SG5yUvGz8ut"}
+{"event":"phase.completed","phase":0,"at":"2026-12-12T18:28:00Z","actor":{"name":"Claude","kind":"agent"},"issue":3}
+{"event":"phase.started","phase":1,"at":"2026-12-12T18:28:00Z","actor":{"name":"Claude","kind":"agent"}}
