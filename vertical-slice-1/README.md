@@ -21,6 +21,6 @@ The first real spec run in this repo: one small feature goes from idea to assert
 
 ## Rules
 
-- `decided_by` carries a GitHub login and the URL of the approval or comment that made the decision. A simulated answer is refused.
+- `decided_by` carries a GitHub login and a link to the project-thread message that made the decision (GitHub calls from Claude run under the same login, so a GitHub approval alone cannot prove who decided). A simulated answer is refused.
 - Every YAML string is quoted.
 - Spec budget: 300 lines across ideation and requirements.
