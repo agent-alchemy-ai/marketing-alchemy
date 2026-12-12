@@ -61,3 +61,16 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTicupao4uskFBrPGXeUjzW"}
   asked_at: "2026-12-12T19:17:40Z"
   decided_at: "2026-12-12T20:17:42Z"
+- id: "D7-email-store"
+  question: "Where should the sign-up emails go, given they are personal data?"
+  options:
+    - "Kit (ConvertKit) free plan"
+    - "Google Form and Sheet"
+    - "Go back to no-email download"
+  recommended: "Kit (ConvertKit) free plan"
+  chosen: "Kit (ConvertKit) free plan"
+  follows_recommendation: true
+  resolves: "D6 vs CON-3; CON-3 now allows a consented sign-up email held in Kit"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9ikdDLjLwEfsafymiHQQgW"}
+  asked_at: "2026-12-12T20:18:40Z"
+  decided_at: "2026-12-12T20:19:28Z"
