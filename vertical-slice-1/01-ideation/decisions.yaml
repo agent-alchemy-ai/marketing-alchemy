@@ -23,3 +23,14 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VNnRV1Z46Ep5WqPHwoS6514"}
   asked_at: "2026-12-12T18:29:20Z"
   decided_at: "2026-12-12T18:29:41Z"
+- id: "D3-poc-in-repo"
+  question: "Site, post links, outcome event and week definition (four scope questions)"
+  answer_verbatim: "Let's do one through four as a proof of concept in this repository. I do not have a website to do this, I need Google analytics set up and I probably need to identify a funnel or some event that captures my target, so maybe it's signing up for an account or a sign up for receiving a offer, a lead magnet type offer maybe it's becoming a member or downloading a PDF or something, something easy"
+  interpreted_as:
+    - "Build a small landing site in this repo, hosted on GitHub Pages (repo is public)"
+    - "Set up GA4 on it, with UTM-tagged post links"
+    - "Define one easy key event for a lead-magnet funnel"
+    - "Week definition still open"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VEGVsLD5gMwsqzQ7N18687N"}
+  asked_at: "2026-12-12T18:30:10Z"
+  decided_at: "2026-12-12T19:17:11Z"
