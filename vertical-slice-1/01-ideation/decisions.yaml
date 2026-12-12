@@ -74,3 +74,16 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9ikdDLjLwEfsafymiHQQgW"}
   asked_at: "2026-12-12T20:18:40Z"
   decided_at: "2026-12-12T20:19:28Z"
+- id: "D8-review-answers"
+  question: "1. Add published and upcoming posts to the review now? 2. Your time for setup and the PDF? 3. Make the link helper a must?"
+  answer_verbatim: "1. First post will be about what is specification development as a primitive or specifications as a primitive. Subsequent post will be how can specifications benefit your SDLC process workflow / 2. I can create a PDF document in about 15 minutes or so / 3. Yes"
+  interpreted_as:
+    - "1: include published and next posts in this slice (INC-5, CAP-5); Chaco answered by naming the first two posts, so this is Claude's reading, open to correction"
+    - "2: Chaco writes the PDF, about 15 minutes; appetite updated to about 1 hour of Chaco's time"
+    - "3: CAP-4 is a must"
+  first_posts:
+    - "Specifications as a primitive: what specification-driven development is"
+    - "How specifications can benefit your SDLC workflow"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VXCu39a3vGtdWPE3ZFSrLeB"}
+  asked_at: "2026-12-12T20:22:00Z"
+  decided_at: "2026-12-12T20:24:12Z"

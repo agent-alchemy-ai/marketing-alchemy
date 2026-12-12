@@ -4,7 +4,7 @@ kind: "IdeationSpec"
 metadata:
   id: "IDEA-2026-0003"
   title: "Weekly marketing review"
-  version: "0.3.0"
+  version: "0.4.0"
   status: "clarifying"
   initiative_type: "new-product"
   tier: "quick"
@@ -51,15 +51,17 @@ spec:
         value_proposition: "For a developer or tech lead writing agent briefs, the lead magnet gives a one-page spec-first checklist, unlike generic prompt tips."
   what:
     capabilities:
-      - {id: "CAP-1", statement: "A visitor can reach a one-page Agent Alchemy site from a tagged post link and sign up with their email to get the PDF lead magnet", actors: ["ACT-2"], outcome_refs: ["OUT-2"], priority: "must"}
+      - {id: "CAP-1", statement: "A visitor can reach a one-page Agent Alchemy site from a tagged post link and sign up with their email to receive the PDF lead magnet", actors: ["ACT-2"], outcome_refs: ["OUT-2"], priority: "must"}
       - {id: "CAP-2", statement: "Every visit and lead is recorded with the post or campaign it came from", actors: ["ACT-1"], outcome_refs: ["OUT-1", "OUT-2"], priority: "must"}
       - {id: "CAP-3", statement: "Each Monday Chaco can read last week's visits and leads by post, against the week before", actors: ["ACT-1"], outcome_refs: ["OUT-1", "OUT-2"], priority: "must"}
-      - {id: "CAP-4", statement: "Chaco can make a tagged link for a new post without hand-typing tags", actors: ["ACT-1"], outcome_refs: ["OUT-1"], priority: "should"}
+      - {id: "CAP-4", statement: "Chaco can make a tagged link for a new post without hand-typing tags", actors: ["ACT-1"], outcome_refs: ["OUT-1"], priority: "must"}
+      - {id: "CAP-5", statement: "The Monday review lists the posts published last week and the next posts planned", actors: ["ACT-1"], outcome_refs: ["OUT-1"], priority: "must"}
     inclusions:
       - {id: "INC-1", statement: "A one-page site in this repo, with Google Analytics 4", because: "No site exists and Chaco asked for a proof of concept in this repo", refs: ["EV-1"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VEGVsLD5gMwsqzQ7N18687N"}}
       - {id: "INC-2", statement: "One data source: Google Analytics 4", because: "Only GA4 measures activity turning into visits and users", refs: ["OUT-1"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VNnRV1Z46Ep5WqPHwoS6514"}}
       - {id: "INC-3", statement: "Email sign-up for a PDF lead magnet", because: "Captures real leads Chaco can contact later", refs: ["OUT-2"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTicupao4uskFBrPGXeUjzW"}}
       - {id: "INC-4", statement: "Kit (ConvertKit) free plan holds the sign-up emails", because: "Built for lead magnets, verifies addresses, free up to 10,000 subscribers", refs: ["CON-3", "OUT-2"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9ikdDLjLwEfsafymiHQQgW"}}
+      - {id: "INC-5", statement: "Posts published and next posts planned, in the Monday review", because: "Chaco's baseline asks to see activity and the next release; Chaco named the first two posts", refs: ["OUT-1"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VXCu39a3vGtdWPE3ZFSrLeB"}}
     exclusions:
       - {id: "EXC-1", statement: "Social platform APIs (X, YouTube, LinkedIn)", because: "One real data source for this slice", refs: ["INC-2"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V5qQemBFkN7gMVxogiMvk73"}}
       - {id: "EXC-2", statement: "Purchases, projections, top-performer ranking and AI reviews of posts", because: "Later slices; they need data this slice only starts collecting", refs: ["OUT-1"], decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9oWPScTcGbp8GCGUjNqtuU"}}
@@ -68,7 +70,7 @@ spec:
   when:
     why_now: "The first real spec run needs a slice that produces real output"
     target_window: "live within one week"
-    appetite: "about one working day of build time and under 1 hour of Chaco's own time, excluding waiting for data"
+    appetite: "about one working day of build time; about 1 hour of Chaco's own time: 30 to 45 minutes of account setup (GA4, Kit, Pages, secret) and about 15 minutes to write the PDF"
   where:
     contexts: ["GitHub Pages site served from this repo", "Google Analytics 4 property owned by Chaco", "Posts on X, YouTube and LinkedIn that link to the site", "Kit account owned by Chaco"]
     week: "Monday 00:00 to Sunday 23:59, America/Denver (D4)"
@@ -89,7 +91,9 @@ spec:
   success_criteria:
     - {id: "SC-1", statement: "A tagged link opened in a browser appears in GA4 with its source and campaign", measure: "GA4 visit count for the tagged campaign", threshold: "1 test visit seen", outcome_ref: "OUT-1", evaluator: "metric"}
     - {id: "SC-2", statement: "An email sign-up records one sign-up in GA4 and one subscriber in Kit", measure: "GA4 sign-up count and Kit subscriber count", threshold: "1 test event seen", outcome_ref: "OUT-2", evaluator: "metric"}
-    - {id: "SC-3", statement: "The Monday review for a real week is generated from GA4 and Chaco judges it correct and useful", measure: "Chaco's yes or no", threshold: "yes", outcome_ref: "OUT-1", evaluator: "human"}
+    - {id: "SC-3", statement: "The Monday review for a real week shows sessions and sign-ups by post or campaign, the change from the week before, the posts published and the next posts planned, for Monday to Sunday in America/Denver", measure: "Each count in the review equals the GA4 figure for the same dates and campaign", threshold: "all sections present and every count equal", outcome_ref: "OUT-1", evaluator: "test"}
+    - {id: "SC-4", statement: "Chaco reads the first real Monday review and finds it correct and useful", measure: "Chaco's yes or no, with a reason", threshold: "yes", outcome_ref: "OUT-1", evaluator: "human"}
+    - {id: "SC-5", statement: "After 4 full weeks, most site sessions trace to a known post or campaign", measure: "share of sessions with a known campaign, from the review", threshold: "at least 80%", outcome_ref: "OUT-1", evaluator: "metric"}
   approvers:
     - {name: "Chaco", login: "buildmotion", role: "Agent Alchemy founder", kind: "human"}
   open_questions: []
