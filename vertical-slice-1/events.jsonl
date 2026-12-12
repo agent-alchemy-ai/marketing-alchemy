@@ -24,3 +24,6 @@
 {"event":"phase.started","phase":2,"at":"2026-12-12T20:33:30Z"}
 {"event":"artifact.drafted","phase":2,"artifact":"02-requirements/requirements-spec.yaml","lines_out":75,"requirements":9,"assertions":17,"at":"2026-12-12T20:34:54Z"}
 {"event":"decision.recorded","phase":2,"decision":"D11-review-settings","asked_at":"2026-12-12T20:35:00Z","at":"2026-12-12T20:41:25Z","wait_minutes":6.4,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VUmDgAztrMzybTNb64vCDfE"}
+{"event":"decision.recorded","phase":2,"decision":"D12-approve-requirements","asked_at":"2026-12-12T20:42:30Z","at":"2026-12-12T20:50:31Z","wait_minutes":8.0,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VMgj6jMGKJEhj6ugvJ7KAuo"}
+{"event":"phase.completed","phase":2,"at":"2026-12-12T20:51:00Z","issue":7}
+{"event":"phase.started","phase":3,"at":"2026-12-12T20:51:00Z"}

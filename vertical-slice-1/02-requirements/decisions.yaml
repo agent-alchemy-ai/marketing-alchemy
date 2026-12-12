@@ -4,3 +4,10 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VUmDgAztrMzybTNb64vCDfE"}
   asked_at: "2026-12-12T20:35:00Z"
   decided_at: "2026-12-12T20:41:25Z"
+- id: "D12-approve-requirements"
+  question: "Approve the 9 requirements and 17 checks as the definition of done?"
+  chosen: "Approve, start the build"
+  follows_recommendation: true
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VMgj6jMGKJEhj6ugvJ7KAuo"}
+  asked_at: "2026-12-12T20:42:30Z"
+  decided_at: "2026-12-12T20:50:31Z"

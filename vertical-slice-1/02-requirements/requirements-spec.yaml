@@ -7,7 +7,8 @@ metadata:
   id: "REQ-IDEA-2026-0003"
   title: "Weekly marketing review: requirements and assertions"
   version: "0.1.0"
-  status: "draft"
+  status: "approved"
+  approved_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VMgj6jMGKJEhj6ugvJ7KAuo", date: "2026-12-12T20:50:31Z"}
   owner: {name: "Chaco", login: "buildmotion", role: "Agent Alchemy founder", kind: "human"}
   lineage: {parent_spec: "IDEA-2026-0003", parent_version: "0.5.0", authorized_by: "PDR-IDEA-2026-0003-001"}
 settings:
