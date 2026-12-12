@@ -87,3 +87,11 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VXCu39a3vGtdWPE3ZFSrLeB"}
   asked_at: "2026-12-12T20:22:00Z"
   decided_at: "2026-12-12T20:24:12Z"
+- id: "D9-post-list"
+  question: "You keep a short file of posts in the repo (date, channel, title, link). Okay?"
+  answer_verbatim: "1. Please create the list for me with the details and information and get it into the repo. I trust you on this one"
+  interpreted_as: "Chaco delegates keeping the post list to Claude. Claude chose the file (marketing/posts.yaml), dates (Tue 2026-12-16 and Mon 2026-12-22), channels (LinkedIn, X) and tag scheme; Chaco can change any of them"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTd49ahWVJfnLACYuXVGmVa"}
+  delegated_to: {name: "Claude", kind: "agent", scope: "contents of marketing/posts.yaml"}
+  asked_at: "2026-12-12T20:28:00Z"
+  decided_at: "2026-12-12T20:31:01Z"

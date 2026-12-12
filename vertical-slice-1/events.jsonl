@@ -17,3 +17,4 @@
 {"event":"review.independent","phase":1,"reviewer":{"model":"sonnet","session":"fresh","inputs":["baseline.md","ideation-spec.yaml"]},"verdict":"revise","duration_seconds":10,"at":"2026-12-12T20:21:30Z"}
 {"event":"decision.recorded","phase":1,"decision":"D8-review-answers","asked_at":"2026-12-12T20:22:00Z","at":"2026-12-12T20:24:12Z","wait_minutes":2.2,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VXCu39a3vGtdWPE3ZFSrLeB"}
 {"event":"review.independent","phase":1,"round":2,"reviewer":{"model":"sonnet","session":"fresh"},"verdict":"revise","duration_seconds":9,"at":"2026-12-12T20:27:30Z"}
+{"event":"decision.recorded","phase":1,"decision":"D9-post-list","delegated":true,"asked_at":"2026-12-12T20:28:00Z","at":"2026-12-12T20:31:01Z","wait_minutes":3.0,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VTd49ahWVJfnLACYuXVGmVa"}
