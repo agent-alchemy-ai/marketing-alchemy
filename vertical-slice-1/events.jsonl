@@ -1,0 +1,3 @@
+{"event":"run.started","run":"vertical-slice-1","at":"2026-12-12T18:01:44Z","actor":{"login":"buildmotion","kind":"human"},"note":"Chaco asked for the run in the project thread"}
+{"event":"phase.started","phase":0,"at":"2026-12-12T18:03:00Z","actor":{"name":"Claude","kind":"agent"},"issue":3}
+{"event":"decision.recorded","phase":0,"decision":"slice","chosen":"A","asked_at":"2026-12-12T18:05:00Z","at":"2026-12-12T18:20:56Z","wait_minutes":15.9,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VTheC9FtBSRoWGQGX8JzzFT"}
