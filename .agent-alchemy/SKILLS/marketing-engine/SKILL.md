@@ -1,0 +1,32 @@
+1|---\nmeta:\n  id: marketing-engine-skill\n  title: Marketing Engine Specification Integration SKILL\n  version: 0.1.0\n  status: draft\n  specType: skill\n  scope: skill\n  tags:\n    - marketing-engine\n    - specification-driven\n    - agent-alchemy\n    - skill-abstraction\n  createdBy: buildmotion-ai\n  createdAt: '2026-09-12'\n  reviewedAt: '2026-09-12'\ntitle: Marketing Engine Specification Integration SKILL\ncategory: SKILLS\naiContext: true\nkeywords:\n  - marketing-engine\n  - specification-driven\n  - agent-alchemy\n  - skill-abstraction\ntopics:\n  - specification-authoring\n  - skill-integration\n  - marketing-automation\nuseCases:\n  - Integrate specification-driven development with marketing engine AI harness\n  - Abstract the specification creation/validation/execution process for reuse across AI tools\n  - Provide minimum-effort integration pathway for new AI harnesses\n---\n\n# Marketing Engine Specification Integration SKILL\n\n## Purpose\n\nThis SKILL provides an abstraction layer that integrates specification-driven development with the Marketing Engine AI harness. It enables the specification creation, validation, and execution process to be repeated for different AI HARNESS tools with minimum effort. The skill abstracts away the harness-specific details while exposing a consistent interface for specification engineering.\n\n## Abstraction Architecture\n\n### 1. Consistent Interface Layer\n\nThe skill exposes a uniform interface across AI harnesses:\n\n| Interface Element | Description | Harness-Agnostic? |
+2||---|---|---|
+3|| `create-spec` mode | Two-phase workflow (interview → generation) | ✅ Yes |
+4|| `spec-validation` runner | Frontmatter schema validation | ✅ Yes |
+5|| `execution plan` scaffolding | Task breakdown with guardrails | ✅ Yes |
+6|| `implementation sequence` | Ordered phases with validation gates | ✅ Yes |
+7|| ESCALATION TRIGGERS | Halt-and-review conditions | ✅ Yes |
+8|\n\n### 2. Harness-Specific Adaptation Points\n\nEach AI harness requires minimal adaptation:\n\n| Adaptation Point | Required for New Harness | Effort Level |
+9||---|---|---|
+10|| Interface wrapper script | Yes | Low (1 file) |
+11|| Guardrails.json mapping | Yes | Medium (2-3 files) |
+12|| Schema extensions | Optional | Low-Medium |
+13|| Execution environment setup | Yes | Medium |
+14|\n\n## 3. Specification-Driven Workflow\n\n### Phase 1: Discovery & Scaffolding (Harness-Agnostic)\n\nThis phase is identical across all AI harnesses:\n\n**Step 0: Determine Mode**\n```\nHello. I am the Specification Engineer agent. I help create, review, and improve robust,\nagent-executable specifications. Autonomous agents rely on self-contained, structured documents\nto perform complex tasks with high quality and precision.\n\nWhich mode would you like?\n\n  1. CREATE — Create a new specification from scratch\n  2. REVIEW — Audit an existing specification for completeness and quality\n  3. IMPROVE — Identify gaps in a draft spec and add missing primitives\n\nPlease type the number or name of your chosen mode.\n```\n\n**Mode 1: CREATE — New Specification** (harness-agnostic interview sequence):\n\n1. **Q1 — Self-Containment & Context**: What existing documents, files, or technical standards must be included as context? List file paths, URLs, or describe the materials.\n2. **Q2 — Acceptance Criteria & Evaluation Design**: Define what \"Done\" looks like. List 3–5 verifiable, measurable outcomes.\n3. **Q3 — Constraint Architecture**: Define MUSTS, MUST-NOTS, PREFERENCES, and ESCALATION TRIGGERS.\n4. **Q4 — Task Decomposition**: Provide high-level plan or sequence of major phases/steps.\n5. **Q5 — Additional Context (Optional)**: Any additional context, known risks, external dependencies, or stakeholder concerns?\n\n**Pre-Generation Confirmation**: Display summary for user review before generating spec.\n\n### Phase 2: Specification Generation (Harness-Agnostic Template)\n\nThe generated specification follows the canonical frontmatter format defined in `.agent-alchemy/specs/standards/spec-metadata-standard.specification.md`. All harnesses produce output conforming to this schema.\n\n**Output file**: `.agent-alchemy/specs/products/{{INFERRED_PRODUCT}}/features/{{TOPIC_KEBAB_CASE}}/{{TOPIC_KEBAB_CASE}}.specification.md`\n\n## 4. Integration with AI Harnesses\n\n### 4.... [truncated]
+15||---|---|---|
+16|| **Create Spec** | `create-spec` | `.specification.md` file |
+17|| **Validate Spec** | `spec-validation` | Validation JSON + exit code |
+18|| **Review Spec** | `create-spec` (REVIEW mode) | Review report |
+19|| **Improve Spec** | `create-spec` (IMPROVE mode) | Updated spec + diff |
+20|| **Plan Execution** | `plan` agent (per plan.specification.md) | Execution plan |
+21|| **Implement** | `developer` agent + spec-validation | Validated code |
+22|| **Close Cycle** | `spec-validation` + `yarn specs:validate` | CI-passing output\n\n## 6. Quality Standards\n\nEvery specification produced by this SKILL must pass the **Specification Quality Checklist** before it is considered ready for agent execution. Specifications that fail the checklist are marked `status: draft` until gaps are resolved.\n\n## 7. Critical File Placement Rule
+
+**Always create specifications and `.hermes` configuration at the repository working directory, NOT at the user home or root level.**
+
+**Pitfall**: During initial setup, the agent may attempt to create `~/.hermes/` at the user home directory or generate specs outside the project folder. This destroys user work and violates the specification-driven development contract.
+
+**Rule**: The repository working directory is `/home/agent-runner/work/sandbox/marketing-alchemy`. All `.hermes/` config, specification files, and skill outputs MUST be written relative to this directory. When in doubt, use `pwd` to verify you are at the working directory before creating any files.
+
+**User correction (session 2026-09-12)**: User explicitly stated: "THIS IS WHERE YOU DO YOUR WORK...CREATE FILES, DO NOT DO ANYTHING OUTSIDE OF THIS FOLDER". This lesson is now permanent in this skill.
+
+## 6. Security & Review (MUST-NOTS) carefully — incorrect guardrails can block legitimate agent actions\n- ESCALATION TRIGGERS must include security-relevant scenarios\n- Specifications that grant access to production systems must include explicit human-approval steps\n- Run `spec-validation` SKILL after creation to verify frontmatter schema compliance\n- Cross-harness: Verify spec output is identical across harnesses (same inputs → same output)\n",

@@ -1,0 +1,4663 @@
+{
+  "version": "6.0",
+  "nxVersion": "23.2.0",
+  "pathMappings": {},
+  "nxJsonPlugins": [
+    {
+      "name": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        },
+        "build": {
+          "targetName": "build",
+          "configName": "tsconfig.lib.json",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
+        }
+      }
+    }
+  ],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": ".agent-alchemy/specs/stack/angular/services.md",
+        "hash": "14049300747232260045"
+      },
+      {
+        "file": ".vscode/extensions.json",
+        "hash": "4134969992917317260"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/research/market-research.specification.md",
+        "hash": "1634210321615917258"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/references/revisions-and-comments.md",
+        "hash": "13781426595886856756"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/project-overview.specification.md",
+        "hash": "2593184738875552827"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/effects.md",
+        "hash": "11114747164108736426"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/README.md",
+        "hash": "18226767280343233898"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/visual-design.md",
+        "hash": "14020959750435978191"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/api-specifications.specification.md",
+        "hash": "16142218519089143269"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/raycast.md",
+        "hash": "10528994518970483010"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/deployment-architecture.specification.md",
+        "hash": "6875108984801911626"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/scripts/gws_bridge.py",
+        "hash": "7637918449873673474"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/shaders.md",
+        "hash": "2151762102907899412"
+      },
+      {
+        "file": ".agent-alchemy/agents/alchemy-agent/README.md",
+        "hash": "10984183343864482850"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/architecture-decisions.specification.md",
+        "hash": "18324667551566169815"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/structural-breakdown.md",
+        "hash": "2985169860549921467"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/codex/SKILL.md",
+        "hash": "15468444968582057933"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/non-functional-requirements.specification.md",
+        "hash": "7864191094833084099"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/nvidia.md",
+        "hash": "17445627627167374482"
+      },
+      {
+        "file": ".gitignore",
+        "hash": "13319749373364761394"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_form_layout.py",
+        "hash": "11509872464385599140"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/scripts/setup.py",
+        "hash": "7689147869484711826"
+      },
+      {
+        "file": ".hermes/skills/web/blocked-page-recovery/scripts/recover_page.py",
+        "hash": "9112475561481696473"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/export-pipeline.md",
+        "hash": "13397057928845091100"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/iceberg.md",
+        "hash": "3490800455720003748"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/winding-roadmap.md",
+        "hash": "12397457012835720321"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/02-skills-workspace-initialization.md",
+        "hash": "13603894532939354373"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/ikea-manual.md",
+        "hash": "17647934754472448059"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/maps/scripts/maps_client.py",
+        "hash": "2741294322302030073"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/constraints-dependencies.specification.md",
+        "hash": "17877710371866676742"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/ui-ux-workflows.specification.md",
+        "hash": "11373060908081843918"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/WEEK-1-COMMIT-SUMMARY.md",
+        "hash": "11285036830886094182"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-theme-switching.specification.md",
+        "hash": "8919331610785910578"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md",
+        "hash": "15970558902525633022"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/search-and-ai.md",
+        "hash": "18273835925909110988"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/validation/README.md",
+        "hash": "14799483702781404755"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md",
+        "hash": "9213803309002877144"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-http-observables.specification.md",
+        "hash": "5843475363598068052"
+      },
+      {
+        "file": ".hermes/skills/software-development/systematic-debugging/SKILL.md",
+        "hash": "15478636148617277208"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/code-structure.specification.md",
+        "hash": "12084977494370077776"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/NEXT-ACTIONS.md",
+        "hash": "13364920540611334274"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/scripts/serve.sh",
+        "hash": "6560341550043837559"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/world-viewport/architecture.specification.md",
+        "hash": "1849225022615963078"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/plan/non-functional-requirements.specification.md",
+        "hash": "5854813159309313123"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/rest-api.md",
+        "hash": "13965218093996980371"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-services-di.specification.md",
+        "hash": "14211945147601994925"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/animation-design-thinking.md",
+        "hash": "3405158370970980688"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/references/revisions-and-comments.md",
+        "hash": "13781426595886856756"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-advanced-concepts.specification.md",
+        "hash": "8355943340090423457"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/research/leverage-opportunities.specification.md",
+        "hash": "7660244301188267042"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/tree-branching.md",
+        "hash": "6729122988851462289"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/README.md",
+        "hash": "6346797991977723981"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/README.md",
+        "hash": "18040178955232859504"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/airtable.md",
+        "hash": "1339157099635442919"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/SUMMARY.md",
+        "hash": "4638850206475764330"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/origin-prompt.md",
+        "hash": "17660525075898211612"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/figma.md",
+        "hash": "9981207332565081319"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/opencode.ai.md",
+        "hash": "11906553720407454077"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md",
+        "hash": "4322874681495468338"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/README.md",
+        "hash": "16312076073298599643"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_make_form.py",
+        "hash": "8997163146727735761"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/oauth-setup.md",
+        "hash": "5745763444043269741"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/x.ai.md",
+        "hash": "16112195264921347250"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/airtable/SKILL.md",
+        "hash": "5419142060064204752"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/gaps.specification.md",
+        "hash": "4391186328530897183"
+      },
+      {
+        "file": ".hermes/skills/productivity/product-price-monitor/SKILL.md",
+        "hash": "16284595974883357527"
+      },
+      {
+        "file": ".agent-alchemy/agents/alchemy-agent/run-agent.sh",
+        "hash": "6753165037439699863"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs",
+        "hash": "6516762405693705957"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/core-api.md",
+        "hash": "14318511061310394436"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/scripts/pptx_read.py",
+        "hash": "3493815724695676110"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/lovable.md",
+        "hash": "10630070769084876708"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/design-md/templates/starter.md",
+        "hash": "1660810522522258026"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/codebase-inspection/SKILL.md",
+        "hash": "9010452398919755137"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/SKILL.md",
+        "hash": "1109775377119460637"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/actions-modernization.specification.md",
+        "hash": "17696148894246078524"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/scripts/gh-env.sh",
+        "hash": "8432279551353335580"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/security-privacy.md",
+        "hash": "15970558902525633022"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/validate-metadata.sh",
+        "hash": "2682706105640364826"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/knolling.md",
+        "hash": "4803768122893658112"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/animation.md",
+        "hash": "6470294844806677405"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/mintlify.md",
+        "hash": "17312796528701053371"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/http-service-signals.specification.md",
+        "hash": "17956338849908349603"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/generate-issues-report.js",
+        "hash": "8872651876805588061"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/architecture.md",
+        "hash": "5385800240905168650"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/road-map.md",
+        "hash": "5362485119477543611"
+      },
+      {
+        "file": ".hermes/skills/creative/architecture-diagram/templates/template.html",
+        "hash": "5123342441724327133"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/risk-assessment.specification.md",
+        "hash": "11094931887761989979"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/00-marketing-strategy-update.md",
+        "hash": "3062732325091498968"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/meeting-action-items/SKILL.md",
+        "hash": "1828570240967917663"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/documentation-standards.specification.md",
+        "hash": "1226898728251802661"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/03-novel-innovations.md",
+        "hash": "12590157588288634242"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/ollama.md",
+        "hash": "1153593457487971"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/SKILL.md",
+        "hash": "10154307964524716019"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/configuration.md",
+        "hash": "13619767425932974428"
+      },
+      {
+        "file": ".hermes/skills/skills/media/songsee/SKILL.md",
+        "hash": "15034948332273150689"
+      },
+      {
+        "file": ".hermes/skills/skills/email/email-inbox-triage/SKILL.md",
+        "hash": "17729744549788664623"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/kawaii.md",
+        "hash": "17058774755735211440"
+      },
+      {
+        "file": ".hermes/skills/media/DESCRIPTION.md",
+        "hash": "14793368813855365326"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/references/gmail-search-syntax.md",
+        "hash": "18332583223910393662"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-fundamentals.specification.md",
+        "hash": "10707594637569756761"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/functional-requirements.specification.md",
+        "hash": "9919897196731881927"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/rules-engine/technical-specification.md",
+        "hash": "13663571211456298551"
+      },
+      {
+        "file": ".hermes/skills/media/youtube-content/references/output-formats.md",
+        "hash": "8389349434488235434"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/rules-engine/implementation-guide.md",
+        "hash": "11125096342454350693"
+      },
+      {
+        "file": ".hermes/skills/skills/note-taking/obsidian/SKILL.md",
+        "hash": "3264301554449217343"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/project-overview.specification.md",
+        "hash": "9007887959790468703"
+      },
+      {
+        "file": ".hermes/skills/skills/research/grounded-citations/references/grounding-rationale.md",
+        "hash": "6126548413132625394"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/repo-management.md",
+        "hash": "13768199775346146090"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_make_form.py",
+        "hash": "8997163146727735761"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/notifications/business-specification.md",
+        "hash": "3392506854561579888"
+      },
+      {
+        "file": ".hermes/skills/skills/email/himalaya/references/message-composition.md",
+        "hash": "3031828202391504672"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/research/recommendations.specification.md",
+        "hash": "15071507729343996071"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/ci-troubleshooting.md",
+        "hash": "2866287493131426436"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/version-check.specification.md",
+        "hash": "7811402977929033549"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/cross-cutting-concerns/README.md",
+        "hash": "17480986552706388384"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/spotify.md",
+        "hash": "16878331489244891574"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/integration-points.specification.md",
+        "hash": "3783705046598342735"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/x.ai.md",
+        "hash": "16112195264921347250"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/sdk-development.md",
+        "hash": "6880976341491204378"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/architecture.md",
+        "hash": "3534869611855800844"
+      },
+      {
+        "file": ".hermes/skills/productivity/notion/SKILL.md",
+        "hash": "6875988903529160763"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/opencode/SKILL.md",
+        "hash": "17497587222231755234"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/feature-flags/technical-specification.md",
+        "hash": "8535250369983838184"
+      },
+      {
+        "file": ".hermes-setup/interview/interview-process.md",
+        "hash": "15619050373373639173"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/extract_marker.py",
+        "hash": "13077951648555838729"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/color-systems.md",
+        "hash": "3227312080293672119"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/research/gap-analysis.specification.md",
+        "hash": "9517013293422644898"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/GitHub App Copilot Workflow.md",
+        "hash": "14145146591234917541"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_read.py",
+        "hash": "17504672325245789368"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/mistral.ai.md",
+        "hash": "17422590410874787106"
+      },
+      {
+        "file": ".hermes/skills/creative/design-md/templates/starter.md",
+        "hash": "1660810522522258026"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/systematic-debugging/SKILL.md",
+        "hash": "15478636148617277208"
+      },
+      {
+        "file": ".hermes/skills/devops/sdlc-review/SKILL.md",
+        "hash": "6431335693249064184"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/miro.md",
+        "hash": "15499424470214793314"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/knolling.md",
+        "hash": "4803768122893658112"
+      },
+      {
+        "file": ".hermes/skills/productivity/airtable/SKILL.md",
+        "hash": "5419142060064204752"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/testing-practices.specification.md",
+        "hash": "7719081649285275570"
+      },
+      {
+        "file": ".agent-alchemy/agents/architecture/SKILL.md",
+        "hash": "1652419988414937965"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/SKILL.md",
+        "hash": "10154307964524716019"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/architecture-diagram/templates/template.html",
+        "hash": "5123342441724327133"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_meta.py",
+        "hash": "6215794946318983308"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/templates/feature-request.md",
+        "hash": "773284597423194784"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/PORT_NOTES.md",
+        "hash": "1174341276442673377"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/claude-code/SKILL.md",
+        "hash": "6821515956512048968"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/requesting-code-review/SKILL.md",
+        "hash": "16157260133675053224"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/functional-requirements.specification.md",
+        "hash": "7042402450628615753"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/scripts/setup.py",
+        "hash": "7689147869484711826"
+      },
+      {
+        "file": ".hermes/skills/productivity/meeting-action-items/SKILL.md",
+        "hash": "1828570240967917663"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/configuration.md",
+        "hash": "13619767425932974428"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/add-minimal-meta.js",
+        "hash": "9268151959877284594"
+      },
+      {
+        "file": "tsconfig.json",
+        "hash": "1379983966652230747"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/dogfood/references/issue-taxonomy.md",
+        "hash": "2861484698159562801"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/approval-workflow.specification.md",
+        "hash": "3934079147390382058"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/non-functional-requirements.specification.md",
+        "hash": "527863663212508605"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/security-architecture.specification.md",
+        "hash": "1351728058549592477"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/hierarchical-layers.md",
+        "hash": "18088753336179603270"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/system-architecture.specification.md",
+        "hash": "428275466676015824"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/rest-api.md",
+        "hash": "13965218093996980371"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/implementation-sequence.specification.md",
+        "hash": "7063024462386679559"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/decorations.md",
+        "hash": "16410158094653306214"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/webhooks-and-events.md",
+        "hash": "15982315510183628053"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/feature-breakdown.specification.md",
+        "hash": "2664750215948813149"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/structural-breakdown.md",
+        "hash": "2985169860549921467"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/constraints-dependencies.specification.md",
+        "hash": "10516247680980358169"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/README.md",
+        "hash": "6894558796504571397"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/stack/stack.json",
+        "hash": "15852837696868245902"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/issue-to-pr.md",
+        "hash": "10547730152698627904"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/spec-validation/run.sh",
+        "hash": "1489746611149716643"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/README.md",
+        "hash": "8590370665786251932"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/songwriting-and-ai-music/SKILL.md",
+        "hash": "17402375145002947821"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/IMMEDIATE-ACTION-PLAN.md",
+        "hash": "5904929124944313357"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/cal.md",
+        "hash": "11441832756040206866"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/templates/agent-template.agent.md",
+        "hash": "14201491297338110617"
+      },
+      {
+        "file": ".agent-alchemy/agents/developer/README.md",
+        "hash": "10126199795791807357"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/SITE-CONTENT-ANALYSIS.md",
+        "hash": "11055957758679961431"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/python-debugpy/SKILL.md",
+        "hash": "6560758922900257654"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/timeline-milestones.specification.md",
+        "hash": "14868383647779951328"
+      },
+      {
+        "file": ".hermes/skills/creative/design-md/SKILL.md",
+        "hash": "5283558977186559877"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/MIGRATION.md",
+        "hash": "15906415379607051090"
+      },
+      {
+        "file": ".hermes/skills/productivity/weekly-review-planning/SKILL.md",
+        "hash": "10322148542387256028"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/database-schema.specification.md",
+        "hash": "12574101786483650827"
+      },
+      {
+        "file": ".hermes/skills/skills/web/blocked-page-recovery/SKILL.md",
+        "hash": "15974304796148445613"
+      },
+      {
+        "file": "packages/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/apply-namespace-duplicates.js",
+        "hash": "10138600715332116436"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/airbnb.md",
+        "hash": "14198253728829560839"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/architecture.md",
+        "hash": "5385800240905168650"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/development-environment.specification.md",
+        "hash": "751994038194228776"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/base-prompt.md",
+        "hash": "17506005271924943134"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_meta.py",
+        "hash": "6215794946318983308"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/providers-and-models.md",
+        "hash": "9213803309002877144"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/architectural-guidelines.specification.md",
+        "hash": "1754874936060546337"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/bulk-operations.md",
+        "hash": "8037825136903836956"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/fix-spec-metadata.js",
+        "hash": "10322327919487052081"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/plan/implementation-sequence.specification.md",
+        "hash": "1355738090900435637"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/optimization.md",
+        "hash": "16165391684509705273"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/SUMMARY.md",
+        "hash": "1721617893255780328"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/cyberpunk-neon.md",
+        "hash": "15250849525469846053"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/_raster.py",
+        "hash": "4029575807397909208"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/story-mountain.md",
+        "hash": "4062087110913909019"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md",
+        "hash": "5668231843715549246"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/features.specification.md",
+        "hash": "880625090696730545"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/vercel.md",
+        "hash": "9042482009474574891"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/README.md",
+        "hash": "14138996753616357960"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/state-machine/business-specification.md",
+        "hash": "11126116991198969732"
+      },
+      {
+        "file": ".vscode/settings.json",
+        "hash": "12942367056815075904"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_edit.py",
+        "hash": "17952067196857142890"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/scripts/setup.sh",
+        "hash": "1598577393936617649"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/troubleshooting.md",
+        "hash": "8969009305049055738"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/troubleshooting.md",
+        "hash": "16160161638856532434"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/stripe.md",
+        "hash": "7997781552445594784"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/plan/business-rules.specification.md",
+        "hash": "5769600158266899467"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/analysis-framework.md",
+        "hash": "795705813448438473"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/research/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_to_csv.py",
+        "hash": "7059674003643267114"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/bold-graphic.md",
+        "hash": "5297501757210803"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-skill/scripts/generate-skill.sh",
+        "hash": "9539728218673619775"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/feature-breakdown.specification.md",
+        "hash": "14619119890220438147"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/notion.md",
+        "hash": "2402841986091560535"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/issues.md",
+        "hash": "3181497512402042585"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/foundation.specification.md",
+        "hash": "4442716577643580963"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/data-models.specification.md",
+        "hash": "1007242380462849757"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/features/analytics/IMPLEMENTATION-DETAILS.md",
+        "hash": "3500507051330921434"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/elevenlabs.md",
+        "hash": "16924414189408175170"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/wise.md",
+        "hash": "8906004086162774868"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/github-api-cheatsheet.md",
+        "hash": "16108906959083463392"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/plan/functional-requirements.specification.md",
+        "hash": "5153014159243592785"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/venn-diagram.md",
+        "hash": "15518836148017174676"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/oauth-flow-research.md",
+        "hash": "14237683132547029664"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/features/analytics/FEATURE-SPECIFICATION.md",
+        "hash": "14277077394385144167"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/dense-modules.md",
+        "hash": "8134908761068244777"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/content-curation-automation/SKILL.md",
+        "hash": "8216582384904056775"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/02-skills-workspace-initialization.md",
+        "hash": "16775240031739546839"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/sanity.md",
+        "hash": "4807593360025950924"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/content-workflows.md",
+        "hash": "4003357651107260340"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/webgl-and-3d.md",
+        "hash": "2236893214354207439"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/run.sh",
+        "hash": "15345503311319749124"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/superhuman.md",
+        "hash": "16213408951958038065"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/SKILL.md",
+        "hash": "18401316582630395368"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/cli-guide.md",
+        "hash": "2116443685570628295"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/completed-analysis/remediation-report.md",
+        "hash": "10737937080684040910"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/simplify-code/SKILL.md",
+        "hash": "11988267202851530918"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service-signals/implementation-guide.md",
+        "hash": "4990997735668437738"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/updaters-and-trackers.md",
+        "hash": "11094988651076252671"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/linear.app.md",
+        "hash": "5222628096604736029"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/component-design.specification.md",
+        "hash": "9006925752991153631"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/troubleshooting.md",
+        "hash": "9635025055159553500"
+      },
+      {
+        "file": ".hermes/skills/skills/research/llm-wiki/SKILL.md",
+        "hash": "360622809839132582"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/scenes.md",
+        "hash": "4061670842016316742"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/devops-deployment.specification.md",
+        "hash": "7577733092753262403"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/extract_marker.py",
+        "hash": "13077951648555838729"
+      },
+      {
+        "file": ".hermes/skills/software-development/test-driven-development/SKILL.md",
+        "hash": "14056149605099564002"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/SKILL.md",
+        "hash": "2970717074429452798"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/research-and-ideation/run.sh",
+        "hash": "14103891828130867142"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/frontend-ux-research.md",
+        "hash": "16712114167378638728"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/figma.md",
+        "hash": "9981207332565081319"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/logging.specification.md",
+        "hash": "9605753314371954969"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/bento-grid.md",
+        "hash": "10917035989898922086"
+      },
+      {
+        "file": ".hermes/skills/productivity/teams-meeting-pipeline/SKILL.md",
+        "hash": "1074162284794973717"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/spec-analysis.prompt.md",
+        "hash": "7818139910670320842"
+      },
+      {
+        "file": ".agent-alchemy/schemas/spec-meta.schema.json",
+        "hash": "5912720089315189989"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/error-handling/implementation-guide.md",
+        "hash": "4847489873304046310"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/tests/test_docx_skill.py",
+        "hash": "10417923982612947216"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/hubs.md",
+        "hash": "501975804599553173"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/scripts/render.sh",
+        "hash": "13104229894300867775"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/IMPLEMENTATION-SUMMARY.md",
+        "hash": "15676560969650296479"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/cursor.md",
+        "hash": "6553034270502378808"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md",
+        "hash": "16724987888885005850"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/research.specification.md",
+        "hash": "4737285833607997807"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/tree-branching.md",
+        "hash": "6729122988851462289"
+      },
+      {
+        "file": ".hermes/skills/software-development/simplify-code/SKILL.md",
+        "hash": "11988267202851530918"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/spec-validation/scripts/repair-frontmatter.py",
+        "hash": "18444851711407984713"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/lego-brick.md",
+        "hash": "11233123067604126178"
+      },
+      {
+        "file": ".hermes/skills/apple/findmy/SKILL.md",
+        "hash": "1256945398355210708"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/inactivity-monitor.specification.md",
+        "hash": "7959604193322451687"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/origami.md",
+        "hash": "14046809450042696380"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/humanizer/SKILL.md",
+        "hash": "14983148020927061481"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/SKILL.md",
+        "hash": "4195559174745938148"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/guardrails/guardrails.json",
+        "hash": "1101331386504258487"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/scripts/pptx_from_template.py",
+        "hash": "4884087717836015637"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/system-architecture.specification.md",
+        "hash": "10426311878439596048"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/elevenlabs.md",
+        "hash": "16924414189408175170"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md",
+        "hash": "15011120655425871027"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md",
+        "hash": "6698482295716489105"
+      },
+      {
+        "file": ".hermes/skills/social-media/DESCRIPTION.md",
+        "hash": "13121233050632241814"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/SKILL.md",
+        "hash": "12100003275933519039"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/claude-design/SKILL.md",
+        "hash": "17379882054870924312"
+      },
+      {
+        "file": ".hermes/skills/media/youtube-content/SKILL.md",
+        "hash": "8600063750791032203"
+      },
+      {
+        "file": ".agent-alchemy/specs/guardrails/engineering-guardrails.md",
+        "hash": "13616529525957566988"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/database-schema.specification.md",
+        "hash": "4555547360569327677"
+      },
+      {
+        "file": ".hermes/skills/email/himalaya/references/message-composition.md",
+        "hash": "3031828202391504672"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/templates/pr-body-feature.md",
+        "hash": "17112709061505063399"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/scripts/export-frames.js",
+        "hash": "17321537974054767111"
+      },
+      {
+        "file": ".hermes/skills/skills/email/himalaya/SKILL.md",
+        "hash": "2172062612669942073"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/storybook-watercolor.md",
+        "hash": "12886637118250478919"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/WEEK-1-TECHNICAL-CHANGES.md",
+        "hash": "12626377316668524223"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/scripts/setup.sh",
+        "hash": "13661099141917239853"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/market-research.specification.md",
+        "hash": "7543571973772733115"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/business-logic.specification.md",
+        "hash": "1168576489498264082"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/DESCRIPTION.md",
+        "hash": "1942985038917701886"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/expo.md",
+        "hash": "15690487817479184024"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/business-rules.md",
+        "hash": "13860021005300840722"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/spec-validation/autofix.sh",
+        "hash": "8667984971334676007"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_create.py",
+        "hash": "8805230526727679078"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/hand-drawn-edu.md",
+        "hash": "1418529674599794540"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/README.md",
+        "hash": "12529427174765869915"
+      },
+      {
+        "file": ".hermes/skills/research/competitor-news-monitor/SKILL.md",
+        "hash": "579717456349531691"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/analysis-framework.md",
+        "hash": "795705813448438473"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/business-rules.specification.md",
+        "hash": "1478918543345076304"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/minimax.md",
+        "hash": "422395586572160716"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/find-duplicate-meta-ids.js",
+        "hash": "16460915459968972779"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/architecture.specification.md",
+        "hash": "3190009494449212238"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/wise.md",
+        "hash": "8906004086162774868"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/recommendations.specification.md",
+        "hash": "2733696678791338629"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/system-architecture.specification.md",
+        "hash": "910314752623643684"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/scene-planning.md",
+        "hash": "8580713669068773133"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/webflow.md",
+        "hash": "15866044367412074510"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/ikea-manual.md",
+        "hash": "17647934754472448059"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/backend-architecture-research.md",
+        "hash": "3882763499689496803"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/paper-explainer.md",
+        "hash": "11682346075001581523"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/mongodb.md",
+        "hash": "839488497585113882"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/business-logic.specification.md",
+        "hash": "8801071334356770385"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/graphs-and-data.md",
+        "hash": "9385555176942231868"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/ci-troubleshooting.md",
+        "hash": "2866287493131426436"
+      },
+      {
+        "file": ".agent-alchemy/agents/plan/plan.agent.md",
+        "hash": "2628401587377012750"
+      },
+      {
+        "file": ".hermes/skills/productivity/document-to-action-items/SKILL.md",
+        "hash": "14572000579446306826"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/README.md",
+        "hash": "10205429800954855663"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research/competitive-analysis.md",
+        "hash": "6072784063981666961"
+      },
+      {
+        "file": ".hermes/skills/web/blocked-page-recovery/SKILL.md",
+        "hash": "15974304796148445613"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/clickhouse.md",
+        "hash": "14318628446294889835"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-spec/templates/spec-template.md",
+        "hash": "9764896590280317390"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/world-viewport/feature.specification.md",
+        "hash": "11592746462824854508"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/DESCRIPTION.md",
+        "hash": "1942985038917701886"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/README.md",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/timeline-milestones.specification.md",
+        "hash": "15925026504343715126"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/README.md",
+        "hash": "16289449775747373632"
+      },
+      {
+        "file": ".agent-alchemy/agents/developer/developer.agent.md",
+        "hash": "547563186165566052"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/circular-flow.md",
+        "hash": "10126679885660898148"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_secure.py",
+        "hash": "13095241490956028005"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/00-marketing-strategy-update.md",
+        "hash": "11079038408995248624"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_common.py",
+        "hash": "9840246000756370568"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/computer-use/SKILL.md",
+        "hash": "4879548913273867542"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/animations.md",
+        "hash": "13660423538247611538"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/review-output-template.md",
+        "hash": "17268146511796227952"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/implementation-sequence.specification.md",
+        "hash": "12066791366970268550"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/04-agent-workflow-specifications.md",
+        "hash": "2445018954123907127"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/auth.md",
+        "hash": "13861195052572081131"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/marketing-engine/SKILL.md",
+        "hash": "18243346676611787542"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/rules-engine.specification.md",
+        "hash": "7309250881094300559"
+      },
+      {
+        "file": ".agent-alchemy/content-queue/2024-02-10-example/twitter/thread-001-content-automation-launch.md",
+        "hash": "11240346242901498692"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/api-contracts.specification.md",
+        "hash": "11815652415601117155"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/binary-comparison.md",
+        "hash": "14568707266106705725"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/troubleshooting.md",
+        "hash": "8969009305049055738"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/content-curation-automation/references/USAGE-GUIDE.md",
+        "hash": "15458073549180389488"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-authentication.specification.md",
+        "hash": "16043935681360437062"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/petdex.md",
+        "hash": "8666981811466639522"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/content-curation-automation/references/CONTENT-TEMPLATES.md",
+        "hash": "1109631153572833895"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/README.md",
+        "hash": "2895765724920504293"
+      },
+      {
+        "file": ".hermes/skills/software-development/python-debugpy/SKILL.md",
+        "hash": "6560758922900257654"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/skills-registry.json",
+        "hash": "2868013487758390462"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/constraints-dependencies.specification.md",
+        "hash": "4864064953174600074"
+      },
+      {
+        "file": ".hermes/skills/skills/note-taking/DESCRIPTION.md",
+        "hash": "10505110265701133553"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/api-contracts.specification.md",
+        "hash": "10834050917785034539"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/error-handling.specification.md",
+        "hash": "1469454342585509603"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_11-17-13/workspace-analysis-report.md",
+        "hash": "9524728243292709265"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/tests/test_powerpoint_skill.py",
+        "hash": "5721757332905687713"
+      },
+      {
+        "file": ".hermes/config.yaml",
+        "hash": "14630840270363651113"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/webhooks-and-events.md",
+        "hash": "15982315510183628053"
+      },
+      {
+        "file": ".agent-alchemy/content-queue/2024-02-10-example/instagram/post-001-content-automation-intro.md",
+        "hash": "1635987817118538089"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-spec/run.sh",
+        "hash": "7040854042684146513"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md",
+        "hash": "8012478445357534105"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/scheduling-system.specification.md",
+        "hash": "3293634261219614032"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/features/analytics/VALIDATION-VERIFICATION.md",
+        "hash": "15874194295138515619"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_10-50-09/issues-detailed.json",
+        "hash": "14860018074837652833"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/react/README.md",
+        "hash": "9732557696759674833"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/01-positioning-sticky-differentiators.md",
+        "hash": "1433024141462105555"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_validate.py",
+        "hash": "5697626200514871481"
+      },
+      {
+        "file": ".hermes/skills/skills/devops/sdlc-review/SKILL.md",
+        "hash": "6431335693249064184"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/pixel-art.md",
+        "hash": "14748601793760690787"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/README.md",
+        "hash": "1478456594643270902"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/documentation-requirements.specification.md",
+        "hash": "17070244920331706134"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/architecture/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/creative/claude-design/SKILL.md",
+        "hash": "17379882054870924312"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/ui-ux-workflows.specification.md",
+        "hash": "2179777440621311354"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/validation/technical-specification.md",
+        "hash": "5568516920228028868"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/layouts-and-styles/research-and-ideation/copilot-context-improvement-analysis.md",
+        "hash": "8459837564075468034"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/plan.specification.md",
+        "hash": "9578384547700723279"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/scripts/pptx_render.py",
+        "hash": "14961004227138910703"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/README.md",
+        "hash": "7480860686114946480"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/implementation-guide.specification.md",
+        "hash": "6713144616262688123"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/SKILL.md",
+        "hash": "14336575240660480569"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/animation-design-thinking.md",
+        "hash": "3405158370970980688"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_page_image.py",
+        "hash": "13230282926598979905"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md",
+        "hash": "18046627563112802063"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/references/nano-pdf-editing.md",
+        "hash": "6503520908551000451"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/vercel.md",
+        "hash": "9042482009474574891"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/develop/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+        "hash": "15876904937710211776"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/pr-workflow.md",
+        "hash": "12714713585350697847"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/README.md",
+        "hash": "8619004545158581868"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/oauth-setup.md",
+        "hash": "5745763444043269741"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-components-templates.specification.md",
+        "hash": "11315146097918181220"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/bento-grid.md",
+        "hash": "10917035989898922086"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/technical-schematic.md",
+        "hash": "15640502033981080483"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/cursor.md",
+        "hash": "6553034270502378808"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/animations.md",
+        "hash": "13660423538247611538"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/04-agent-workflow-specifications.md",
+        "hash": "12105725967089033907"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/scripts/git-credential-token.py",
+        "hash": "5346449867988630159"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/hub-spoke.md",
+        "hash": "11696672974193142034"
+      },
+      {
+        "file": ".hermes/skills/skills/web/DESCRIPTION.md",
+        "hash": "17883023161118131070"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/clay.md",
+        "hash": "4049390323108867574"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/world-viewport/README.md",
+        "hash": "18047397254364073788"
+      },
+      {
+        "file": ".hermes/skills/skills/research/grounded-citations/SKILL.md",
+        "hash": "9501422145744963121"
+      },
+      {
+        "file": ".agent-alchemy/content-queue/2024-02-10-example/blog/devto-001-automation-guide.md",
+        "hash": "9558787059745903655"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/SKILL.md",
+        "hash": "4195559174745938148"
+      },
+      {
+        "file": ".hermes/skills/.curator_state",
+        "hash": "2935029147513679110"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/apple.md",
+        "hash": "6295848941480126234"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/README.md",
+        "hash": "14274716535621561610"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/desktop-plugins.md",
+        "hash": "16724987888885005850"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/SKILL.md",
+        "hash": "6119433011054768183"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/troubleshooting.md",
+        "hash": "9635025055159553500"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/SKILL.md",
+        "hash": "10225577952167679257"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/structured-content-template.md",
+        "hash": "5249462707259453112"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/kraken.md",
+        "hash": "17084867297617411248"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/research/risk-assessment.specification.md",
+        "hash": "14185008714172230356"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/04-agent-workflow-specifications.md",
+        "hash": "18194498918240590193"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/notifications.specification.md",
+        "hash": "13547624051546505258"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/state-machine/implementation-guide.md",
+        "hash": "16250293454903782697"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_read.py",
+        "hash": "16709465477452443018"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/zod-rules-engine/business-specification.md",
+        "hash": "17500247895481046762"
+      },
+      {
+        "file": ".agent-alchemy/agents/content-automation/SKILL.md",
+        "hash": "2017124215800937554"
+      },
+      {
+        "file": ".hermes/skills/creative/songwriting-and-ai-music/SKILL.md",
+        "hash": "17402375145002947821"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/themes.md",
+        "hash": "12730800937619059483"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/paper-explainer.md",
+        "hash": "11682346075001581523"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/hierarchical-layers.md",
+        "hash": "18088753336179603270"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-testing-performance.specification.md",
+        "hash": "2766790928229138590"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/features/analytics/ADR-001-GA4-VS-PLAUSIBLE.md",
+        "hash": "8636479596848668250"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/sample-package.json",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/component-service-structure.specification.md",
+        "hash": "12940497241178771108"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/feature-flag.specification.md",
+        "hash": "14547226497700219811"
+      },
+      {
+        "file": ".agent-alchemy/agents/quality/quality.agent.md",
+        "hash": "13601851331168237249"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/security-architecture.specification.md",
+        "hash": "11050336018566391340"
+      },
+      {
+        "file": ".agent-alchemy/agents/alchemy-agent/agent-config.yaml",
+        "hash": "1004539371125106392"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/SKILL.md",
+        "hash": "17785588645721730383"
+      },
+      {
+        "file": ".hermes/skills/skills/research/grounded-citations/scripts/_hermes_home.py",
+        "hash": "3205497761436170350"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/jigsaw.md",
+        "hash": "15891567017807507394"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/README.md",
+        "hash": "9356636498157973061"
+      },
+      {
+        "file": "README.md",
+        "hash": "16602943316930076826"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/resend.md",
+        "hash": "2177965994092461275"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/visual-design.md",
+        "hash": "14020959750435978191"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/bulk-operations.md",
+        "hash": "8037825136903836956"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/ui-wireframe.md",
+        "hash": "487799411276937231"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/runwayml.md",
+        "hash": "1265966428088868818"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/business-rules.specification.md",
+        "hash": "3236339999056416648"
+      },
+      {
+        "file": ".agent-alchemy/agents/content-automation/IMPLEMENTATION-SUMMARY.md",
+        "hash": "6893852569059861430"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/cross-cutting-concerns/business-specification.md",
+        "hash": "9553826254844175395"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/linear.app.md",
+        "hash": "5222628096604736029"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/core-api.md",
+        "hash": "14318511061310394436"
+      },
+      {
+        "file": ".hermes/skills/research/grounded-citations/references/grounding-rationale.md",
+        "hash": "6126548413132625394"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/constraints-dependencies.specification.md",
+        "hash": "12209352094955104668"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_create.py",
+        "hash": "3413589039782998440"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/scripts/pptx_read.py",
+        "hash": "3493815724695676110"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/ibm.md",
+        "hash": "12566075522783906012"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/tests/test_xlsx_skill.py",
+        "hash": "2775156997273302287"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/kawaii.md",
+        "hash": "17058774755735211440"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_validate.py",
+        "hash": "5697626200514871481"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/feature-flags/README.md",
+        "hash": "13019835193706424586"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/claude.md",
+        "hash": "3487803920239439105"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/interaction.md",
+        "hash": "12288883039397067244"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/implementation-sequence.specification.md",
+        "hash": "3276592033687632242"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/code-structure.specification.md",
+        "hash": "18427597456922532678"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/funnel.md",
+        "hash": "6706934731969882548"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/minimax.md",
+        "hash": "422395586572160716"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/issues.md",
+        "hash": "3181497512402042585"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md",
+        "hash": "2650126356884031196"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/webflow.md",
+        "hash": "15866044367412074510"
+      },
+      {
+        "file": ".hermes/skills/skills/research/grounded-citations/scripts/sources.py",
+        "hash": "196481099627901117"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/run-analyzer.sh",
+        "hash": "15228566071462111452"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/intercom.md",
+        "hash": "14317089158560882874"
+      },
+      {
+        "file": ".hermes/skills/productivity/DESCRIPTION.md",
+        "hash": "5902633817998445056"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_10-50-09/workspace-analysis-report.md",
+        "hash": "7515922534380195442"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/opencode.ai.md",
+        "hash": "11906553720407454077"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/notion/SKILL.md",
+        "hash": "6875988903529160763"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/pinterest.md",
+        "hash": "7300262162149462976"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/platform-configuration.specification.md",
+        "hash": "912115536914172151"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/SKILL.md",
+        "hash": "11753671120288126120"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/troubleshooting.md",
+        "hash": "16160161638856532434"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/maps/SKILL.md",
+        "hash": "16054212316087290118"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/inputs.md",
+        "hash": "15656572348710777162"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-forms-validation.specification.md",
+        "hash": "5338397840602622757"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/security-concerns/README.md",
+        "hash": "4204357461098598447"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/warp.md",
+        "hash": "7319995490386007863"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/completed-analysis/full-analysis.json",
+        "hash": "12994629534599270522"
+      },
+      {
+        "file": ".hermes/skills/.usage.json.lock",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/miro.md",
+        "hash": "15499424470214793314"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/clay.md",
+        "hash": "4049390323108867574"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_page_image.py",
+        "hash": "13230282926598979905"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/weekly-review-planning/SKILL.md",
+        "hash": "10322148542387256028"
+      },
+      {
+        "file": ".hermes/skills/.bundled_manifest",
+        "hash": "17605539340268545580"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/implementation-guide.specification.md",
+        "hash": "7265929745939735839"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/SKILL.md",
+        "hash": "1628907153288487321"
+      },
+      {
+        "file": ".agent-alchemy/specs/foundation/README.md",
+        "hash": "1223600614009187898"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/run.sh",
+        "hash": "6675536647361588889"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/normalize-meta-keys.js",
+        "hash": "14398548265416500834"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_comments.py",
+        "hash": "15383167311856494970"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/evidence/architecture-map.md",
+        "hash": "1372674891624724935"
+      },
+      {
+        "file": ".hermes/skills/skills/.bundled_manifest",
+        "hash": "17605539340268545580"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/storybook-watercolor.md",
+        "hash": "12886637118250478919"
+      },
+      {
+        "file": ".agent-alchemy/issue-notes/issue-162.md",
+        "hash": "10704495247725325394"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/api-specifications.specification.md",
+        "hash": "4079106195565324383"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/ui-components.specification.md",
+        "hash": "371311697868890107"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/strategy.specification.md",
+        "hash": "14595288190902552022"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/claude-code/SKILL.md",
+        "hash": "6821515956512048968"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/component-design.specification.md",
+        "hash": "5150812551675582936"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/webgl-and-3d.md",
+        "hash": "2236893214354207439"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/zapier.md",
+        "hash": "2936118789435814727"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/lovable.md",
+        "hash": "10630070769084876708"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/FEASIBILITY-SUMMARY.md",
+        "hash": "4091738248627225473"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/cal.md",
+        "hash": "11441832756040206866"
+      },
+      {
+        "file": ".hermes/skills/skills/media/youtube-content/scripts/fetch_transcript.py",
+        "hash": "17602984787231466479"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/tests/test_powerpoint_skill.py",
+        "hash": "5721757332905687713"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/shapes-and-geometry.md",
+        "hash": "3991783018194394831"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/SKILL.md",
+        "hash": "6119433011054768183"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/zod-rules-engine/README.md",
+        "hash": "1578340998080178295"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_11-17-13/full-analysis.json",
+        "hash": "4583477928005860436"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/security-concerns/business-specification.md",
+        "hash": "4025539585988257406"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_recalc.py",
+        "hash": "17205135878166607294"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/integration-patterns.specification.md",
+        "hash": "5133996449143339348"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/architecture-diagram/SKILL.md",
+        "hash": "9168131318355310621"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/conventional-commits.md",
+        "hash": "10560037236964717825"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/equations.md",
+        "hash": "10321861709153652402"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/angular-responsive-navigation.specification.md",
+        "hash": "3758674538636164028"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/origin-prompt.md",
+        "hash": "7616547231984132718"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/configuration.specification.md",
+        "hash": "16208133305477455913"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_11-17-13/analysis-metadata.json",
+        "hash": "12863160167727974333"
+      },
+      {
+        "file": ".hermes/skills/software-development/inspecting-hermes-desktop-dom/SKILL.md",
+        "hash": "17599746264586976166"
+      },
+      {
+        "file": ".hermes/skills/skills/apple/findmy/SKILL.md",
+        "hash": "1256945398355210708"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/SKILL.md",
+        "hash": "1109775377119460637"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/research-and-ideation/references/tailwind-migration-example.md",
+        "hash": "11422273481321878563"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_comments.py",
+        "hash": "15383167311856494970"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/visual-effects.md",
+        "hash": "663437402435848731"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/05-agent-workflow-one-pager.md",
+        "hash": "10308598277503551550"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/testing-strategy.specification.md",
+        "hash": "5368712005694029177"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/00-marketing-strategy-update.md",
+        "hash": "1949094930457011389"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/README.md",
+        "hash": "17788424323623926370"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/nvidia.md",
+        "hash": "17445627627167374482"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/posthog.md",
+        "hash": "14798738293026373706"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md",
+        "hash": "9152849405084541898"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/periodic-table.md",
+        "hash": "962009885465400921"
+      },
+      {
+        "file": ".hermes/skills/apple/apple-notes/SKILL.md",
+        "hash": "16215897767668050432"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/bold-graphic.md",
+        "hash": "5297501757210803"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/cross-cutting-concerns.md",
+        "hash": "17306057140082209239"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/rendering.md",
+        "hash": "6704273607315597441"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_revisions.py",
+        "hash": "588195542887091199"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/dashboard.md",
+        "hash": "3458201063274133324"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/DEVELOPMENT-SUMMARY.md",
+        "hash": "10266911322117255783"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/iceberg.md",
+        "hash": "3490800455720003748"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/SKILL.md",
+        "hash": "11753671120288126120"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/security-compliance-research.md",
+        "hash": "2501916883492421328"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/DESCRIPTION.md",
+        "hash": "16758392580749175973"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/morandi-journal.md",
+        "hash": "4940086942681008894"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/specification-metadata-standard.specification.md",
+        "hash": "7087109657256592032"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/FEASIBILITY-SUMMARY.md",
+        "hash": "17649623845360699997"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/ARCHITECTURE_SUMMARY.md",
+        "hash": "8443579577513904362"
+      },
+      {
+        "file": ".hermes/skills/skills/media/youtube-content/references/output-formats.md",
+        "hash": "8389349434488235434"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/warp.md",
+        "hash": "7319995490386007863"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
+        "hash": "3429867142731811546"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/README.md",
+        "hash": "2625975533809959472"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/database-schema.specification.md",
+        "hash": "5277557464597889838"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/scripts/export-frames.js",
+        "hash": "17321537974054767111"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research-and-ideation/origin-prompt.md",
+        "hash": "15788600121491248762"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/mintlify.md",
+        "hash": "17312796528701053371"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/non-functional-requirements.specification.md",
+        "hash": "16230542901156420211"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_create.py",
+        "hash": "8805230526727679078"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/example-output.json",
+        "hash": "16870422733559111841"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-skill/run.sh",
+        "hash": "5533377268898638124"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml",
+        "hash": "14926626506465429706"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/business-rules.specification.md",
+        "hash": "11654458787850914179"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/resend.md",
+        "hash": "2177965994092461275"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/functional-requirements.specification.md",
+        "hash": "10306293854366445448"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/scripts/render.sh",
+        "hash": "13104229894300867775"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/team-architecture.specification.md",
+        "hash": "2793293155712840323"
+      },
+      {
+        "file": ".hermes/skills/skills/media/DESCRIPTION.md",
+        "hash": "14793368813855365326"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/linear-progression.md",
+        "hash": "5534254864994589622"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/README.md",
+        "hash": "17220736718162660892"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_edit.py",
+        "hash": "9816047612662337194"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/ui-components.specification.md",
+        "hash": "3811999026916758958"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/retro-pop-grid.md",
+        "hash": "4351743670416510428"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/02-skills-workspace-initialization.md",
+        "hash": "14597388182974355059"
+      },
+      {
+        "file": ".hermes/skills/apple/DESCRIPTION.md",
+        "hash": "13353151832873196633"
+      },
+      {
+        "file": ".hermes/skills/skills/research/competitor-news-monitor/SKILL.md",
+        "hash": "579717456349531691"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/PERSONA-CONTENT-EXAMPLES.md",
+        "hash": "16505711099795746457"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/tests/test_xlsx_skill.py",
+        "hash": "2775156997273302287"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/configuration/technical-specification.md",
+        "hash": "11670216487195172924"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/dense-modules.md",
+        "hash": "8134908761068244777"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/workspace-analyzer.spec.ts",
+        "hash": "557939279833985103"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/migrate-skill-frontmatter.js",
+        "hash": "6803508164836231457"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/animation.md",
+        "hash": "6470294844806677405"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/README.md",
+        "hash": "6428333765629472648"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/plan/ui-ux-workflows.specification.md",
+        "hash": "3681534070969015292"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/evidence/analysis-report.md",
+        "hash": "10373154758682684154"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/winding-roadmap.md",
+        "hash": "12397457012835720321"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/troubleshooting.md",
+        "hash": "8956138295807388302"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/code-structure.specification.md",
+        "hash": "14127144788309375800"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_create.py",
+        "hash": "2401351839667428797"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/claude.md",
+        "hash": "3487803920239439105"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service/business-specification.md",
+        "hash": "15715198399042101566"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_create.py",
+        "hash": "2401351839667428797"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/scripts/serve.sh",
+        "hash": "6560341550043837559"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/integration-points.specification.md",
+        "hash": "8198599548843312605"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/airtable.md",
+        "hash": "1339157099635442919"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/software-development/hermes-agent-skill-authoring/SKILL.md",
+        "hash": "5239982486149902325"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/opencode/SKILL.md",
+        "hash": "17497587222231755234"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/completed-analysis/issues-detailed.json",
+        "hash": "14860018074837652833"
+      },
+      {
+        "file": ".hermes/skills/email/himalaya/SKILL.md",
+        "hash": "2172062612669942073"
+      },
+      {
+        "file": ".hermes/skills/creative/humanizer/SKILL.md",
+        "hash": "14983148020927061481"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research-and-ideation/README.md",
+        "hash": "15048590185751008781"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service-signals/technical-specification.md",
+        "hash": "12934041275923346696"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/themes.md",
+        "hash": "12730800937619059483"
+      },
+      {
+        "file": ".agent-alchemy/specs/evidence/dependency-report.md",
+        "hash": "6216339827133056411"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_create.py",
+        "hash": "3413589039782998440"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/bmw.md",
+        "hash": "16913752402530223944"
+      },
+      {
+        "file": ".hermes/skills/productivity/maps/scripts/maps_client.py",
+        "hash": "2741294322302030073"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research/proposals.md",
+        "hash": "4606088751195002368"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/validation/implementation-guide.md",
+        "hash": "13577565132609194460"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/linear-progression.md",
+        "hash": "5534254864994589622"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/lego-brick.md",
+        "hash": "11233123067604126178"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/pr-workflow.md",
+        "hash": "12714713585350697847"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/together.ai.md",
+        "hash": "12247230783569972073"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/scripts/pptx_edit.py",
+        "hash": "7231671076964737123"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/mongodb.md",
+        "hash": "839488497585113882"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/optimization.md",
+        "hash": "16165391684509705273"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/product-price-monitor/SKILL.md",
+        "hash": "16284595974883357527"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "12420985859029761583"
+      },
+      {
+        "file": ".agent-alchemy/specs/evidence/analysis-report.md",
+        "hash": "16499707338159820847"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/camera-and-3d.md",
+        "hash": "13908065655092021609"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/implementation-sequence.specification.md",
+        "hash": "5259336347774424769"
+      },
+      {
+        "file": ".hermes/skills/email/himalaya/references/configuration.md",
+        "hash": "6940155549426903647"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/comparison-matrix.md",
+        "hash": "10187761136401469430"
+      },
+      {
+        "file": ".hermes/skills/apple/imessage/SKILL.md",
+        "hash": "14986614016226206852"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/coinbase.md",
+        "hash": "5809640883650220746"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/business-rules.specification.md",
+        "hash": "11702083957560891769"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/venn-diagram.md",
+        "hash": "15518836148017174676"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/craft-handmade.md",
+        "hash": "13494392844851213641"
+      },
+      {
+        "file": ".hermes/skills/skills/apple/apple-reminders/SKILL.md",
+        "hash": "5422254875033699704"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_restructure.py",
+        "hash": "16295550337482983542"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_edit.py",
+        "hash": "9816047612662337194"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/teams-meeting-pipeline/SKILL.md",
+        "hash": "1074162284794973717"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/generate-registry.sh",
+        "hash": "16157491107574701645"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_form_layout.py",
+        "hash": "11509872464385599140"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/comparison-matrix.md",
+        "hash": "10187761136401469430"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/periodic-table.md",
+        "hash": "962009885465400921"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/jigsaw.md",
+        "hash": "15891567017807507394"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/scripts/generate-agent.sh",
+        "hash": "14453088789436855671"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/database-schema.specification.md",
+        "hash": "9466802339906297823"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/origami.md",
+        "hash": "14046809450042696380"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/completed-analysis/analysis-metadata.json",
+        "hash": "2315919000045367481"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/existing-auth-audit.md",
+        "hash": "16161348321891918874"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/sentry.md",
+        "hash": "5651716054961237290"
+      },
+      {
+        "file": ".agent-alchemy/agents/seo-marketing/seo-marketing.agent.md",
+        "hash": "12603682035355748468"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/content-workflows.md",
+        "hash": "4003357651107260340"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/requirements.specification.md",
+        "hash": "15842379010091131202"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research/implementation-recommendations.md",
+        "hash": "15741386879489213653"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/DEVELOPMENT-SUMMARY.md",
+        "hash": "10376021033729102973"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/rendering.md",
+        "hash": "6704273607315597441"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_merge.py",
+        "hash": "4551040302525057839"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/references/nano-pdf-editing.md",
+        "hash": "6503520908551000451"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/notifications/implementation-guide.md",
+        "hash": "3332306062723337681"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/revolut.md",
+        "hash": "14629620467765660720"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/composio.md",
+        "hash": "10565927555727180039"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/stripe.md",
+        "hash": "7997781552445594784"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/validation/business-specification.md",
+        "hash": "15580309728608093820"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/DESCRIPTION.md",
+        "hash": "5902633817998445056"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/cross-cutting-concerns/implementation-guide.md",
+        "hash": "16729588220079389551"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/performance-design.specification.md",
+        "hash": "7816378210831645657"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/notifications/technical-specification.md",
+        "hash": "15718367374927250899"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/slash-commands.md",
+        "hash": "4322874681495468338"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/research/README.md",
+        "hash": "1243587680687440022"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service-signals/business-specification.md",
+        "hash": "10798110421641267799"
+      },
+      {
+        "file": ".hermes/skills/skills/social-media/DESCRIPTION.md",
+        "hash": "13121233050632241814"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/agent-alchemy-integration-research.md",
+        "hash": "14884064950940399950"
+      },
+      {
+        "file": ".hermes/skills/skills/email/DESCRIPTION.md",
+        "hash": "15018572572753447345"
+      },
+      {
+        "file": ".hermes/skills/email/email-inbox-triage/SKILL.md",
+        "hash": "17729744549788664623"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/node-inspect-debugger/SKILL.md",
+        "hash": "17533944633871446738"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/testing-strategy.specification.md",
+        "hash": "13582563509356870653"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-skill/SKILL.md",
+        "hash": "9052579613765880790"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/story-mountain.md",
+        "hash": "4062087110913909019"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_secure.py",
+        "hash": "13095241490956028005"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/templates/clock.mjs",
+        "hash": "6516762405693705957"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/ibm.md",
+        "hash": "12566075522783906012"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/scenes.md",
+        "hash": "4061670842016316742"
+      },
+      {
+        "file": ".agent-alchemy/agents/research/agent-config.yaml",
+        "hash": "3870244259496307277"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/tests/test_pdf_skill.py",
+        "hash": "7200290816885384431"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/research/recommendations.specification.md",
+        "hash": "18396970908517912619"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/design-md/SKILL.md",
+        "hash": "5283558977186559877"
+      },
+      {
+        "file": ".hermes/skills/skills/web/blocked-page-recovery/scripts/recover_page.py",
+        "hash": "9112475561481696473"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/references/ocr-extraction.md",
+        "hash": "10988695975959467995"
+      },
+      {
+        "file": ".agent-alchemy/agents/developer/SKILL.md",
+        "hash": "6231164937692050167"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/README.md",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_template.py",
+        "hash": "14013690784807961129"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/agent-integration.specification.md",
+        "hash": "2317523726774485927"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/research-and-ideation/assets/research-prompt.template.md",
+        "hash": "16881450720533540161"
+      },
+      {
+        "file": ".agent-alchemy/agents/quality/SKILL.md",
+        "hash": "10881320784354197372"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/logging/README.md",
+        "hash": "16201931730574571689"
+      },
+      {
+        "file": ".agent-alchemy/agents/mcp-alchemy-wizard.json",
+        "hash": "2630529919318363530"
+      },
+      {
+        "file": ".hermes/skills/skills/media/youtube-content/SKILL.md",
+        "hash": "8600063750791032203"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js",
+        "hash": "5901813244276297487"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/spacex.md",
+        "hash": "11382977225120104783"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/SKILL.md",
+        "hash": "7196963606378267760"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/error-handling/business-specification.md",
+        "hash": "12917675627684374683"
+      },
+      {
+        "file": ".hermes/skills/.usage.json",
+        "hash": "2831605137719605568"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/research/feasibility-analysis.specification.md",
+        "hash": "13039059916973419868"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/spec-validation/SKILL.md",
+        "hash": "3486577443303859168"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/superhuman.md",
+        "hash": "16213408951958038065"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/windows-quirks.md",
+        "hash": "15011120655425871027"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/corporate-memphis.md",
+        "hash": "16122962105858757611"
+      },
+      {
+        "file": ".agent-alchemy/specs/evidence/architecture-map.md",
+        "hash": "18202341972387911073"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/csv_to_xlsx.py",
+        "hash": "9744115294682424146"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/conventional-commits.md",
+        "hash": "10560037236964717825"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/configuration/business-specification.md",
+        "hash": "8236367728161037062"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/ui-ux-workflows.specification.md",
+        "hash": "2548042106481960130"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/http-data-access.md",
+        "hash": "10536440717973839914"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/scripts/google_api.py",
+        "hash": "5634051466060890877"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_edit.py",
+        "hash": "17952067196857142890"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/isometric-map.md",
+        "hash": "3654215208452499791"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/references/forms.md",
+        "hash": "12085046821255055774"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/tests/test_docx_skill.py",
+        "hash": "10417923982612947216"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/WORKFLOW-EXECUTION-SUMMARY.md",
+        "hash": "14623052609703476030"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/plan/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/supabase.md",
+        "hash": "7740420097244302444"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/tui-widgets.md",
+        "hash": "6698482295716489105"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/completed-analysis/workspace-analysis-report.md",
+        "hash": "10536636308574438728"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/security-architecture.specification.md",
+        "hash": "14419652164087386541"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/sentry.md",
+        "hash": "5651716054961237290"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/README.md",
+        "hash": "4054400872842181149"
+      },
+      {
+        "file": ".agent-alchemy/agents/content-automation/content-automation.agent.md",
+        "hash": "4654272957222860604"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/zod-rules-engine/implementation-guide.md",
+        "hash": "5700333444121485143"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/state-machine/README.md",
+        "hash": "3224113272490644776"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/test-driven-development/SKILL.md",
+        "hash": "14056149605099564002"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/tools-and-environments.specification.md",
+        "hash": "1315084494589874754"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/circular-flow.md",
+        "hash": "10126679885660898148"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/airbnb.md",
+        "hash": "14198253728829560839"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/research-and-ideation/quality/.gitkeep",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/ui-wireframe.md",
+        "hash": "487799411276937231"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/typography.md",
+        "hash": "2336819714303533109"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_template.py",
+        "hash": "14013690784807961129"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/background-systems.md",
+        "hash": "18046627563112802063"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/data-model-research.md",
+        "hash": "12605436294800144803"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/repo-management.md",
+        "hash": "13768199775346146090"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/backend-setup.specification.md",
+        "hash": "16925969068997149578"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/scripts/pptx_create.py",
+        "hash": "6985609186384221017"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/claymation.md",
+        "hash": "7806491335083036651"
+      },
+      {
+        "file": ".hermes/skills/skills/apple/DESCRIPTION.md",
+        "hash": "13353151832873196633"
+      },
+      {
+        "file": ".hermes/skills/software-development/node-inspect-debugger/SKILL.md",
+        "hash": "17533944633871446738"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/QUICK-REFERENCE.md",
+        "hash": "5266548898203114815"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/contributor-guide.md",
+        "hash": "5668231843715549246"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/validate-spec-frontmatter.js",
+        "hash": "17279574204330816893"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/scripts/google_api.py",
+        "hash": "5634051466060890877"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/workspace-analyzer.ts",
+        "hash": "18247064442460986404"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/scripts/_hermes_home.py",
+        "hash": "11875720603863644093"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/scripts/setup.sh",
+        "hash": "1598577393936617649"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/.gitignore",
+        "hash": "7129891321882028167"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/devops-deployment.specification.md",
+        "hash": "17604418687096954777"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md",
+        "hash": "11828338403864988630"
+      },
+      {
+        "file": ".hermes/skills/skills/research/arxiv/SKILL.md",
+        "hash": "12292984866537772190"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/README.md",
+        "hash": "12807211157476167259"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/extract_pymupdf.py",
+        "hash": "10310425474555640765"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md",
+        "hash": "14724908151974108309"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/expandable-architecture.specification.md",
+        "hash": "14866659632779993283"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/references/composition.md",
+        "hash": "1978262031817683022"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/delegate-task-concurrency-diagnosis.md",
+        "hash": "11828338403864988630"
+      },
+      {
+        "file": ".hermes/skills/skills/social-media/xurl/SKILL.md",
+        "hash": "7127270706783495335"
+      },
+      {
+        "file": ".hermes/skills/note-taking/obsidian/SKILL.md",
+        "hash": "3264301554449217343"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_to_csv.py",
+        "hash": "7059674003643267114"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_fill_form.py",
+        "hash": "2114147319937331474"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/templates/viewer.html",
+        "hash": "8795753577619570074"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/craft-handmade.md",
+        "hash": "13494392844851213641"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/pinterest.md",
+        "hash": "7300262162149462976"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/extract_pymupdf.py",
+        "hash": "10310425474555640765"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/pop-laboratory.md",
+        "hash": "8608613262711076010"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/development-environment.specification.md",
+        "hash": "12534879181677623904"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/SKILL.md",
+        "hash": "17785588645721730383"
+      },
+      {
+        "file": ".agent-alchemy/specs/README.md",
+        "hash": "11945079490085718780"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/business-logic.specification.md",
+        "hash": "8420974322593556688"
+      },
+      {
+        "file": ".hermes/skills/software-development/requesting-code-review/SKILL.md",
+        "hash": "16157260133675053224"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/mobjects.md",
+        "hash": "15811222914195613390"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/scripts/git-credential-token.py",
+        "hash": "5346449867988630159"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/architecture-decisions.specification.md",
+        "hash": "10483007639469090977"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/document-to-action-items/SKILL.md",
+        "hash": "14572000579446306826"
+      },
+      {
+        "file": ".hermes/skills/email/DESCRIPTION.md",
+        "hash": "15018572572753447345"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_read.py",
+        "hash": "16709465477452443018"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/interaction.md",
+        "hash": "12288883039397067244"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/logging/business-specification.md",
+        "hash": "10244864916746511730"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/references/gmail-search-syntax.md",
+        "hash": "18332583223910393662"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/bridge.md",
+        "hash": "17455725707325995020"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/angular-clean-architecture.specification.md",
+        "hash": "16032580991823893853"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/templates/bug-report.md",
+        "hash": "5977023802148918693"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/architecture-decisions.specification.md",
+        "hash": "11419118426642828060"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md",
+        "hash": "17414709673902842360"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/github-api-cheatsheet.md",
+        "hash": "16108906959083463392"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/hubs.md",
+        "hash": "501975804599553173"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/SKILL.md",
+        "hash": "14336575240660480569"
+      },
+      {
+        "file": ".agent-alchemy/content-queue/2024-02-10-example/content-automation/strategy.specification.md",
+        "hash": "7203573900656469473"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/kraken.md",
+        "hash": "17084867297617411248"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/logging/technical-specification.md",
+        "hash": "18377573945437670220"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/dogfood/SKILL.md",
+        "hash": "731045152760673480"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-database-integration.specification.md",
+        "hash": "14059384097246177362"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/mobjects.md",
+        "hash": "15811222914195613390"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/scripts/pptx_edit.py",
+        "hash": "7231671076964737123"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/effects.md",
+        "hash": "11114747164108736426"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/security-architecture.specification.md",
+        "hash": "1235118003614130028"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/voltagent.md",
+        "hash": "6615676794176870768"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/chalkboard.md",
+        "hash": "11403839358050773684"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "9507768089658764754"
+      },
+      {
+        "file": ".hermes/skills/skills/apple/apple-notes/SKILL.md",
+        "hash": "16215897767668050432"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/development/implementation-guide.specification.md",
+        "hash": "16409814107335087921"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/03-novel-innovations.md",
+        "hash": "17039307905664533403"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/dogfood/templates/dogfood-report-template.md",
+        "hash": "15588801290416569023"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/testing-strategy.specification.md",
+        "hash": "11221111602495028085"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/github-apps-research.md",
+        "hash": "5609238999410732250"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/README.md",
+        "hash": "6991006176509685030"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/portal-auth-for-third-party-apps.md",
+        "hash": "2650126356884031196"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/scripts/gh-env.sh",
+        "hash": "8432279551353335580"
+      },
+      {
+        "file": ".agent-alchemy/agents/research/run-agent.sh",
+        "hash": "11382940139336016136"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/README.md",
+        "hash": "16312076073298599643"
+      },
+      {
+        "file": ".agent-alchemy/agents/research/research.agent.md",
+        "hash": "8095220784804578901"
+      },
+      {
+        "file": ".hermes/skills/productivity/docx/scripts/docx_common.py",
+        "hash": "9840246000756370568"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/SUMMARY.md",
+        "hash": "3482388428427366944"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/references/forms.md",
+        "hash": "12085046821255055774"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/QUICK_REFERENCE.md",
+        "hash": "6159358613515529183"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/zapier.md",
+        "hash": "2936118789435814727"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/core.specification.md",
+        "hash": "4017510989534772447"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/data-models.specification.md",
+        "hash": "4203624598773459563"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/codex/SKILL.md",
+        "hash": "15468444968582057933"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/notion/references/block-types.md",
+        "hash": "18065699027673259398"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/zod-rules-engine/technical-specification.md",
+        "hash": "14769899838299660077"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/comic-strip.md",
+        "hash": "5174737989278097954"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/content-curation-automation/automation-config.template.yml",
+        "hash": "14582767032179161333"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/implementation-guide.specification.md",
+        "hash": "18245230323328887037"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/COMPLETION-SUMMARY.md",
+        "hash": "17025790476232994113"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/export-pipeline.md",
+        "hash": "13397057928845091100"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/composio.md",
+        "hash": "10565927555727180039"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/hand-drawn-edu.md",
+        "hash": "1418529674599794540"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/http-service.specification.md",
+        "hash": "7625606581632241102"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/run.sh",
+        "hash": "12274620325774846149"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/typography.md",
+        "hash": "2336819714303533109"
+      },
+      {
+        "file": ".hermes/skills/skills/.curator_state",
+        "hash": "2935029147513679110"
+      },
+      {
+        "file": ".hermes/skills/skills/media/gif-search/SKILL.md",
+        "hash": "10753080684197063555"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/01-positioning-sticky-differentiators.md",
+        "hash": "4616317010436649711"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/EXAMPLE-BLOG-FEATURE.md",
+        "hash": "2324969486957089510"
+      },
+      {
+        "file": ".hermes/skills/media/gif-search/SKILL.md",
+        "hash": "10753080684197063555"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/runwayml.md",
+        "hash": "1265966428088868818"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/implementation-recommendations.md",
+        "hash": "8900156503751059264"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/README.md",
+        "hash": "3412447911340481933"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_merge.py",
+        "hash": "4551040302525057839"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/isometric-map.md",
+        "hash": "3654215208452499791"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_fill_form.py",
+        "hash": "2114147319937331474"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/shaders.md",
+        "hash": "2151762102907899412"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/SKILL.md",
+        "hash": "10225577952167679257"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/templates/bug-report.md",
+        "hash": "5977023802148918693"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/README.md",
+        "hash": "10266742090783153777"
+      },
+      {
+        "file": ".agent-alchemy/agents/seo-marketing/QUICK-REFERENCE.md",
+        "hash": "2314957869427285977"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/zod-rules-engine.specification.md",
+        "hash": "8707661477729993468"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/system-architecture.specification.md",
+        "hash": "14042532659229122516"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/scripts/tsconfig.json",
+        "hash": "2217156129004147731"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/SKILL.md",
+        "hash": "12585885204179648308"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/state-machine.specification.md",
+        "hash": "563610528214334712"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/merge-and-normalize-meta.js",
+        "hash": "5718162158158718472"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/remove-secondary-meta.js",
+        "hash": "17162950408432318194"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/SKILL.md",
+        "hash": "7196963606378267760"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/claymation.md",
+        "hash": "7806491335083036651"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/team-orchestrator.agent.md",
+        "hash": "4764342446797609795"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/validation.specification.md",
+        "hash": "11090735625857136572"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/revolut.md",
+        "hash": "14629620467765660720"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/shapes-and-geometry.md",
+        "hash": "3991783018194394831"
+      },
+      {
+        "file": ".agent-alchemy/specs/skills-registry.json",
+        "hash": "17745169322670370167"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/frameworks-and-libraries.specification.md",
+        "hash": "1593132884472258121"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/spike/SKILL.md",
+        "hash": "12904814249292183668"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/webhooks.md",
+        "hash": "17414709673902842360"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/_raster.py",
+        "hash": "4029575807397909208"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/configuration/implementation-guide.md",
+        "hash": "5557583521328844693"
+      },
+      {
+        "file": ".hermes/skills/research/grounded-citations/scripts/_hermes_home.py",
+        "hash": "3205497761436170350"
+      },
+      {
+        "file": ".agent-alchemy/agents/seo-marketing/SKILL.md",
+        "hash": "9497176194494302845"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/references/code-review.md",
+        "hash": "4391152334484858222"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/replicate.md",
+        "hash": "16374395323342127284"
+      },
+      {
+        "file": ".agent-alchemy/agents/mcp-alchemy-agent.json",
+        "hash": "13540200779239743519"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/research/user-research.specification.md",
+        "hash": "7748849361018775064"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/humanizer/LICENSE",
+        "hash": "4941199414597060317"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/development/documentation-requirements.specification.md",
+        "hash": "8637269566406627999"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/inputs.md",
+        "hash": "15656572348710777162"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/subway-map.md",
+        "hash": "12401399666621558606"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/funnel.md",
+        "hash": "6706934731969882548"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/native-mcp.md",
+        "hash": "3429867142731811546"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/templates/skin.yaml",
+        "hash": "14926626506465429706"
+      },
+      {
+        "file": ".hermes/skills/research/DESCRIPTION.md",
+        "hash": "1793618892910780027"
+      },
+      {
+        "file": ".hermes/skills/productivity/maps/SKILL.md",
+        "hash": "16054212316087290118"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service-signals/README.md",
+        "hash": "11618341464924792222"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/corporate-memphis.md",
+        "hash": "16122962105858757611"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/hermes-agent-skill-authoring/SKILL.md",
+        "hash": "5239982486149902325"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/mistral.ai.md",
+        "hash": "17422590410874787106"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/scripts/gws_bridge.py",
+        "hash": "7637918449873673474"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/project-context-files.md",
+        "hash": "9152849405084541898"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/skill-creation.instructions.md",
+        "hash": "5968081659282238092"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_split.py",
+        "hash": "3668858761425814106"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/aged-academia.md",
+        "hash": "16294315523405160191"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/technical-schematic.md",
+        "hash": "15640502033981080483"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service/README.md",
+        "hash": "11972040870630438076"
+      },
+      {
+        "file": ".agent-alchemy/agents/content-automation/README.md",
+        "hash": "11965248546188249301"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "16267754514737964994"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/references/sdk-development.md",
+        "hash": "6880976341491204378"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/review-output-template.md",
+        "hash": "17268146511796227952"
+      },
+      {
+        "file": ".hermes/skills/software-development/dogfood/templates/dogfood-report-template.md",
+        "hash": "15588801290416569023"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/auth.md",
+        "hash": "13861195052572081131"
+      },
+      {
+        "file": ".hermes/skills/research/grounded-citations/references/citation-formats.md",
+        "hash": "6086727304837557670"
+      },
+      {
+        "file": ".agent-alchemy/specs/example.spec.md",
+        "hash": "8244344421944087936"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/structured-content-template.md",
+        "hash": "5249462707259453112"
+      },
+      {
+        "file": ".agent-alchemy/specs/guardrails/guardrails.json",
+        "hash": "18258240141403373294"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/petdex.md",
+        "hash": "8666981811466639522"
+      },
+      {
+        "file": ".hermes/skills/creative/DESCRIPTION.md",
+        "hash": "16758392580749175973"
+      },
+      {
+        "file": ".agent-alchemy/agents/plan/SKILL.md",
+        "hash": "5745984253637075907"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/01-positioning-sticky-differentiators.md",
+        "hash": "9861873735002598253"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/raycast.md",
+        "hash": "10528994518970483010"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/references/restructuring.md",
+        "hash": "4997973873236536727"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_recalc.py",
+        "hash": "17205135878166607294"
+      },
+      {
+        "file": ".hermes/skills/skills/research/DESCRIPTION.md",
+        "hash": "1793618892910780027"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/hub-spoke.md",
+        "hash": "11696672974193142034"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/coinbase.md",
+        "hash": "5809640883650220746"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/computer-use/SKILL.md",
+        "hash": "4879548913273867542"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/intercom.md",
+        "hash": "14317089158560882874"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/expo.md",
+        "hash": "15690487817479184024"
+      },
+      {
+        "file": ".agent-alchemy/specs/evidence/repo-inventory.md",
+        "hash": "699042778561963094"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/README.md",
+        "hash": "10205429800954855663"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/system-architecture.specification.md",
+        "hash": "1179794435541132530"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/sanity.md",
+        "hash": "4807593360025950924"
+      },
+      {
+        "file": ".hermes/skills/social-media/xurl/SKILL.md",
+        "hash": "7127270706783495335"
+      },
+      {
+        "file": ".hermes/skills/software-development/codebase-inspection/SKILL.md",
+        "hash": "9010452398919755137"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/README.md",
+        "hash": "10205429800954855663"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/visual-effects.md",
+        "hash": "663437402435848731"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/rules-engine/README.md",
+        "hash": "6986794292372520427"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/pop-laboratory.md",
+        "hash": "8608613262711076010"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/05-agent-workflow-one-pager.md",
+        "hash": "11579383719782920487"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/uber.md",
+        "hash": "10153850606228942806"
+      },
+      {
+        "file": ".hermes/skills/software-development/dogfood/SKILL.md",
+        "hash": "731045152760673480"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/csv_to_xlsx.py",
+        "hash": "9744115294682424146"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/success-metrics.specification.md",
+        "hash": "9465698542125419804"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/pixel-art.md",
+        "hash": "14748601793760690787"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "15715039753600528221"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/scripts/setup.sh",
+        "hash": "13661099141917239853"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/IMPLEMENTATION-STATUS.md",
+        "hash": "2278449712818880599"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/framer.md",
+        "hash": "1604570463530312499"
+      },
+      {
+        "file": ".hermes/skills/productivity/google-workspace/references/daily-brief.md",
+        "hash": "1520715788536118924"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/stack.json",
+        "hash": "3606323494047583852"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/posthog.md",
+        "hash": "14798738293026373706"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/cohere.md",
+        "hash": "15230119127943480963"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/bridge.md",
+        "hash": "17455725707325995020"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/code-structure.specification.md",
+        "hash": "17764931195599249194"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/PORT_NOTES.md",
+        "hash": "1174341276442673377"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/cli-guide.md",
+        "hash": "2116443685570628295"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/references/cli-reference.md",
+        "hash": "14724908151974108309"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/scripts/pptx_create.py",
+        "hash": "6985609186384221017"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_10-50-09/analysis-metadata.json",
+        "hash": "313014051828678238"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/styles/morandi-journal.md",
+        "hash": "4940086942681008894"
+      },
+      {
+        "file": ".hermes/skills/skills/autonomous-ai-agents/hermes-agent/references/troubleshooting.md",
+        "hash": "8012478445357534105"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-performance.specification.md",
+        "hash": "5698849125183341999"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/integration-points.specification.md",
+        "hash": "6421843191051142650"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/scripts/_hermes_home.py",
+        "hash": "11875720603863644093"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/cohere.md",
+        "hash": "15230119127943480963"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/google-workspace/references/daily-brief.md",
+        "hash": "1520715788536118924"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/TESTIMONIAL-OUTREACH.md",
+        "hash": "15049463099408336653"
+      },
+      {
+        "file": ".hermes/skills/research/llm-wiki/SKILL.md",
+        "hash": "360622809839132582"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/scripts/pptx_render.py",
+        "hash": "14961004227138910703"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/configuration/README.md",
+        "hash": "5983237788519525325"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/requirements.specification.md",
+        "hash": "45904840778499934"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/research/feasibility-analysis.specification.md",
+        "hash": "15335742672691003309"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/feature-flags/business-specification.md",
+        "hash": "10190082699241319733"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/evidence/dependency-report.md",
+        "hash": "7884709884041229784"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_watermark.py",
+        "hash": "1990556802740832379"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/framer.md",
+        "hash": "1604570463530312499"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research/data-model-research.md",
+        "hash": "2172159081994939019"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/README.md",
+        "hash": "8902087981562455359"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/powerpoint/scripts/pptx_from_template.py",
+        "hash": "4884087717836015637"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/api-specifications.specification.md",
+        "hash": "10197970735940195662"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_restructure.py",
+        "hash": "16295550337482983542"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/binary-comparison.md",
+        "hash": "14568707266106705725"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/updaters-and-trackers.md",
+        "hash": "11094988651076252671"
+      },
+      {
+        "file": ".hermes/skills/creative/architecture-diagram/SKILL.md",
+        "hash": "9168131318355310621"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_stamp.py",
+        "hash": "1913092365083104430"
+      },
+      {
+        "file": ".hermes/skills/skills/research/grounded-citations/references/citation-formats.md",
+        "hash": "6086727304837557670"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/plan/README.md",
+        "hash": "7405039556596857016"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_read.py",
+        "hash": "17504672325245789368"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/api-specifications.specification.md",
+        "hash": "437816350320235862"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/components.md",
+        "hash": "4215178712709819008"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/notifications/README.md",
+        "hash": "11664201613637931240"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/decorations.md",
+        "hash": "16410158094653306214"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/technology-stack.md",
+        "hash": "6878811830641155884"
+      },
+      {
+        "file": ".hermes/skills/note-taking/DESCRIPTION.md",
+        "hash": "10505110265701133553"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/create-spec/SKILL.md",
+        "hash": "9994288115925779780"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/testing-strategy.specification.md",
+        "hash": "13239828186642156257"
+      },
+      {
+        "file": ".agent-alchemy/agents/alchemy-agent/alchemy-agent.agent.md",
+        "hash": "3840166994067175231"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/plan/README.md",
+        "hash": "12471078673115094463"
+      },
+      {
+        "file": ".hermes/skills/research/grounded-citations/SKILL.md",
+        "hash": "9501422145744963121"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/fix-duplicate-meta.js",
+        "hash": "8708085310619219000"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/xlsx/scripts/xlsx_read.py",
+        "hash": "1885297996053767403"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/references/restructuring.md",
+        "hash": "4997973873236536727"
+      },
+      {
+        "file": ".hermes/skills/media/youtube-content/scripts/fetch_transcript.py",
+        "hash": "17602984787231466479"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/code-review/SKILL.md",
+        "hash": "17397854511472806680"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/actions.specification.md",
+        "hash": "18222881531792279803"
+      },
+      {
+        "file": ".hermes/skills/creative/humanizer/LICENSE",
+        "hash": "4941199414597060317"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/clickhouse.md",
+        "hash": "14318628446294889835"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/issue-to-pr.md",
+        "hash": "10547730152698627904"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-testing.specification.md",
+        "hash": "3304513920157041490"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/uber.md",
+        "hash": "10153850606228942806"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/validation.prompt.md",
+        "hash": "14014566177585814100"
+      },
+      {
+        "file": ".hermes/skills/software-development/spike/SKILL.md",
+        "hash": "12904814249292183668"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/error-handling/README.md",
+        "hash": "12785143551514062198"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/seo/assets/05-agent-workflow-one-pager.md",
+        "hash": "2276773246096245495"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/SKILL.md",
+        "hash": "10312685089152214851"
+      },
+      {
+        "file": ".hermes-setup/INTENT.md",
+        "hash": "396370571328997736"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/hashicorp.md",
+        "hash": "8165496268148090061"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/box/SKILL.md",
+        "hash": "7953020571998346619"
+      },
+      {
+        "file": ".hermes/skills/creative/baoyu-infographic/references/layouts/comic-strip.md",
+        "hash": "5174737989278097954"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_10-50-09/remediation-report.md",
+        "hash": "5608292629427753684"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/integration-points.specification.md",
+        "hash": "1784952552823264117"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/LICENSE",
+        "hash": "5189422482492901036"
+      },
+      {
+        "file": ".hermes/skills/research/arxiv/SKILL.md",
+        "hash": "12292984866537772190"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/performance-design.specification.md",
+        "hash": "16865916538498090018"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/scripts/xlsx_read.py",
+        "hash": "1885297996053767403"
+      },
+      {
+        "file": "package.json",
+        "hash": "13102094087859144984"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/rules-engine/business-specification.md",
+        "hash": "4436630577496562847"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/pdf/scripts/pdf_split.py",
+        "hash": "3668858761425814106"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/copilot-spec-integration.SKILL.md",
+        "hash": "4430918545675355954"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/references/search-and-ai.md",
+        "hash": "18273835925909110988"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/devops-deployment.specification.md",
+        "hash": "15862650312303079631"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/architecture/dashboard.specification.md",
+        "hash": "12898266914753739200"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/research/feasibility-analysis.md",
+        "hash": "10848754021780510747"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_stamp.py",
+        "hash": "1913092365083104430"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/retro-pop-grid.md",
+        "hash": "4351743670416510428"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/chalkboard.md",
+        "hash": "11403839358050773684"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/agent-creation/README.md",
+        "hash": "2612984266493769935"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/architecture/ARCHITECTURE-SUMMARY.md",
+        "hash": "12334109642059715949"
+      },
+      {
+        "file": ".hermes/skills/skills/email/himalaya/references/configuration.md",
+        "hash": "6940155549426903647"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_10-50-09/full-analysis.json",
+        "hash": "1376061612541196139"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/together.ai.md",
+        "hash": "12247230783569972073"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/cross-cutting-concerns/technical-specification.md",
+        "hash": "10183607265144506775"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/inspecting-hermes-desktop-dom/SKILL.md",
+        "hash": "17599746264586976166"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/feature-flags/implementation-guide.md",
+        "hash": "10890662942681641066"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/research-and-ideation/SKILL.md",
+        "hash": "12358174766521587247"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/stack/technology-stack.md",
+        "hash": "14692607410630134256"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/coding-standards.specification.md",
+        "hash": "4858793383483124114"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/feasibility-analysis.specification.md",
+        "hash": "2761879464628550951"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/security-architecture.specification.md",
+        "hash": "6664442438160668395"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/README.md",
+        "hash": "9356636498157973061"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/development/development-environment.specification.md",
+        "hash": "9723413829309651228"
+      },
+      {
+        "file": ".hermes/skills/skills/research/arxiv/scripts/search_arxiv.py",
+        "hash": "1282237938777821404"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/WEEK-1-IMPLEMENTATION-SUMMARY.md",
+        "hash": "9193167226799718216"
+      },
+      {
+        "file": ".hermes/skills/creative/ascii-video/references/composition.md",
+        "hash": "1978262031817683022"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/guardrails/engineering-guardrails.md",
+        "hash": "14703684723813841407"
+      },
+      {
+        "file": ".hermes/skills/productivity/xlsx/SKILL.md",
+        "hash": "1628907153288487321"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/content-queue/architecture/ui-components.specification.md",
+        "hash": "5583233057951350833"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/replicate.md",
+        "hash": "16374395323342127284"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/base-prompt.md",
+        "hash": "17506005271924943134"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/research/competitive-analysis.md",
+        "hash": "2843244850291493928"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/content-curation-automation/run.sh",
+        "hash": "13238798872118686990"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/architecture/system-architecture.specification.md",
+        "hash": "5753727761157665259"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/angular/brief.md",
+        "hash": "10435862789546669622"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/REFERENCE.md",
+        "hash": "5055051980856659185"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/research.specification.md",
+        "hash": "9521675711378295912"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/BASELINE-METRICS.md",
+        "hash": "6812108716288880156"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/camera-and-3d.md",
+        "hash": "13908065655092021609"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/ollama.md",
+        "hash": "1153593457487971"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/canvas-research/features/angular-canvas-libraries/architecture/ui-components.specification.md",
+        "hash": "12103122848184435320"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/spacex.md",
+        "hash": "11382977225120104783"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/copilot-agent-alchemy-dev/features/analytics/README.md",
+        "hash": "15174348269896291951"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/development/documentation-requirements.specification.md",
+        "hash": "6534708049253764859"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/spotify.md",
+        "hash": "16878331489244891574"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph-v2/plan/success-metrics.specification.md",
+        "hash": "388651453037181159"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/ascii-video/README.md",
+        "hash": "2895765724920504293"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/references/code-review.md",
+        "hash": "4391152334484858222"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/error-handling/technical-specification.md",
+        "hash": "15289446444671698617"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/scripts/pdf_watermark.py",
+        "hash": "1990556802740832379"
+      },
+      {
+        "file": ".hermes/skills/apple/apple-reminders/SKILL.md",
+        "hash": "5422254875033699704"
+      },
+      {
+        "file": ".hermes/skills/software-development/dogfood/references/issue-taxonomy.md",
+        "hash": "2861484698159562801"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/layouts/dashboard.md",
+        "hash": "3458201063274133324"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/voltagent.md",
+        "hash": "6615676794176870768"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/layouts-and-styles/research-and-ideation/origin-prompt.md",
+        "hash": "1957234059692791683"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/supabase.md",
+        "hash": "7740420097244302444"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/production-quality.md",
+        "hash": "10157339740869807646"
+      },
+      {
+        "file": ".agent-alchemy/content-queue/2026-03-30/social-media-content.md",
+        "hash": "13007591723010991214"
+      },
+      {
+        "file": ".hermes/skills/creative/p5js/references/troubleshooting.md",
+        "hash": "8956138295807388302"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/seo/research/site-review/03-novel-innovations.md",
+        "hash": "10071255200216384410"
+      },
+      {
+        "file": ".hermes/SOUL.md",
+        "hash": "322903198622104765"
+      },
+      {
+        "file": ".hermes/skills/media/songsee/SKILL.md",
+        "hash": "15034948332273150689"
+      },
+      {
+        "file": ".agent-alchemy/specs/standards/testing-guidelines.specification.md",
+        "hash": "3141336029633704914"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/references/ocr-extraction.md",
+        "hash": "10988695975959467995"
+      },
+      {
+        "file": ".hermes/skills/productivity/pdf/tests/test_pdf_skill.py",
+        "hash": "7200290816885384431"
+      },
+      {
+        "file": ".hermes/skills/web/DESCRIPTION.md",
+        "hash": "17883023161118131070"
+      },
+      {
+        "file": ".agent-alchemy/reports/specops-analysis/2026-02-08_11-17-13/issues-detailed.json",
+        "hash": "14860018074837652833"
+      },
+      {
+        "file": ".hermes/skills/skills/apple/imessage/SKILL.md",
+        "hash": "14986614016226206852"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/research/user-research.specification.md",
+        "hash": "5719184174781407989"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/validate-spec-frontmatter-ajv.js",
+        "hash": "16374838529346700938"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/SKILL.md",
+        "hash": "15876904937710211776"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/testing.md",
+        "hash": "6910854737968250468"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/spec-validation/scripts/validate-frontmatter-schema.js",
+        "hash": "17093526263536368572"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/architecture-decisions.specification.md",
+        "hash": "15969589201586870530"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/cyberpunk-neon.md",
+        "hash": "15250849525469846053"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/templates/viewer.html",
+        "hash": "8795753577619570074"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/system-architecture.specification.md",
+        "hash": "597885670011173487"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/marketing-engine/plan/plan.specification.md",
+        "hash": "1801629021771184498"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/scene-planning.md",
+        "hash": "8580713669068773133"
+      },
+      {
+        "file": ".hermes/skills/research/grounded-citations/scripts/sources.py",
+        "hash": "196481099627901117"
+      },
+      {
+        "file": ".agent-alchemy/specs/libraries/angular/common.specification.md",
+        "hash": "12124705350181268214"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/workspace-analysis/references/examples/evidence/repo-inventory.md",
+        "hash": "418152319668854430"
+      },
+      {
+        "file": ".hermes/skills/skills/.usage.json.lock",
+        "hash": "3244421341483603138"
+      },
+      {
+        "file": ".hermes/skills/productivity/notion/references/block-types.md",
+        "hash": "18065699027673259398"
+      },
+      {
+        "file": ".hermes/skills/software-development/github/templates/pr-body-bugfix.md",
+        "hash": "3783015286454727008"
+      },
+      {
+        "file": "nx.json",
+        "hash": "17425463708692996109"
+      },
+      {
+        "file": ".agent-alchemy/agents/README.md",
+        "hash": "16043620307872879843"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/state-machine/technical-specification.md",
+        "hash": "13078002665783975837"
+      },
+      {
+        "file": ".hermes/skills/productivity/box/SKILL.md",
+        "hash": "7953020571998346619"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/notion.md",
+        "hash": "2402841986091560535"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/graphs-and-data.md",
+        "hash": "9385555176942231868"
+      },
+      {
+        "file": ".hermes/skills/autonomous-ai-agents/hermes-agent/templates/plugin.js",
+        "hash": "5901813244276297487"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/templates/pr-body-feature.md",
+        "hash": "17112709061505063399"
+      },
+      {
+        "file": ".hermes/skills/research/arxiv/scripts/search_arxiv.py",
+        "hash": "1282237938777821404"
+      },
+      {
+        "file": ".agent-alchemy/SKILLS/verify-skills/scripts/add-meta-to-skills.js",
+        "hash": "8984107673870078727"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/aged-academia.md",
+        "hash": "16294315523405160191"
+      },
+      {
+        "file": ".hermes/skills/skills/productivity/docx/scripts/docx_revisions.py",
+        "hash": "588195542887091199"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/architecture/architecture-decisions.specification.md",
+        "hash": "14357135580339385425"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/non-functional-requirements.specification.md",
+        "hash": "15995583879550766791"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/IMPLEMENTATION-SUMMARY.md",
+        "hash": "7383184476387530720"
+      },
+      {
+        "file": ".hermes/skills/creative/manim-video/references/equations.md",
+        "hash": "10321861709153652402"
+      },
+      {
+        "file": ".agent-alchemy/specs/stack/angular/inactivity-monitor.md",
+        "hash": "11366335311515842659"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/templates/feature-request.md",
+        "hash": "773284597423194784"
+      },
+      {
+        "file": ".agent-alchemy/specs/frameworks/nestjs/nestjs-websockets.specification.md",
+        "hash": "16577217544892308155"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/popular-web-designs/templates/apple.md",
+        "hash": "6295848941480126234"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service/implementation-guide.md",
+        "hash": "9867230205011186306"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/http-service/technical-specification.md",
+        "hash": "49388497136602146"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/spec-alchemy/features/workspace-graph/plan/architecture-decisions.specification.md",
+        "hash": "16246236969873359196"
+      },
+      {
+        "file": ".hermes/skills/productivity/powerpoint/SKILL.md",
+        "hash": "12585885204179648308"
+      },
+      {
+        "file": ".agent-alchemy/agents/team-orchestrator/README.md",
+        "hash": "8138953130384062947"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/baoyu-infographic/references/styles/subway-map.md",
+        "hash": "12401399666621558606"
+      },
+      {
+        "file": ".hermes-setup/interview/project-intent.md",
+        "hash": "9857227722163805036"
+      },
+      {
+        "file": ".agent-alchemy/agents/architecture/architecture.agent.md",
+        "hash": "4993539323437040165"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/p5js/references/color-systems.md",
+        "hash": "3227312080293672119"
+      },
+      {
+        "file": ".hermes/skills/skills/.usage.json",
+        "hash": "2831605137719605568"
+      },
+      {
+        "file": ".hermes/skills/skills/software-development/github/templates/pr-body-bugfix.md",
+        "hash": "3783015286454727008"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/github-app-onboarding/plan/functional-requirements.specification.md",
+        "hash": "7412568376525308616"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/bmw.md",
+        "hash": "16913752402530223944"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/devops-deployment.specification.md",
+        "hash": "1773153788433440473"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/angular/logging/implementation-guide.md",
+        "hash": "4919387164346769428"
+      },
+      {
+        "file": ".hermes/skills/creative/popular-web-designs/templates/hashicorp.md",
+        "hash": "8165496268148090061"
+      },
+      {
+        "file": ".agent-alchemy/specs/products/agent-alchemy-dev/features/agent-dashboard/architecture/business-logic.specification.md",
+        "hash": "7333214110678762552"
+      },
+      {
+        "file": ".hermes/skills/skills/creative/manim-video/references/production-quality.md",
+        "hash": "10157339740869807646"
+      }
+    ],
+    "projectFileMap": {}
+  },
+  "externalNodesHash": "14019340248685883414"
+}

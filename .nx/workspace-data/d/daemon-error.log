@@ -1,0 +1,26 @@
+Daemon process terminated and closed the connection
+
+Messages from the log:
+    at onErrorNT (node:internal/child_process:483:16)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'spawn /home/agent-runner/.hermes/node/bin/node',
+  path: '/home/agent-runner/.hermes/node/bin/node',
+  spawnargs: [
+    '--conditions',
+    '@marketing-alchemy/source',
+    '--conditions',
+    'development',
+    '/home/agent-runner/work/sandbox/marketing-alchemy/node_modules/nx/dist/src/project-graph/plugins/isolation/plugin-worker.js',
+    '/tmp/.nx/1001/sockets/33dd07fd/p3762-u-cb9b5b1b.sock',
+    '@nx/js/typescript',
+    '/home/agent-runner/work/sandbox/marketing-alchemy'
+  ]
+}
+
+Node.js v22.23.1
+
+
+
+More information: /home/agent-runner/work/sandbox/marketing-alchemy/.nx/workspace-data/d/daemon.log
