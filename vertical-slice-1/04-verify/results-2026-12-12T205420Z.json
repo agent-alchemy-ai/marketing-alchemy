@@ -1,0 +1,180 @@
+{
+  "at": "2026-12-12T20:54:20Z",
+  "live": false,
+  "summary": {
+    "pass": 13,
+    "fail": 0,
+    "pending": 4
+  },
+  "untraced": [],
+  "setup_placeholders": [
+    "ga4MeasurementId",
+    "kitFormId"
+  ],
+  "results": [
+    {
+      "id": "A-1.1",
+      "type": "test",
+      "status": "pass",
+      "seconds": 1.64,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 1.10s"
+      ],
+      "requirement": "R-1"
+    },
+    {
+      "id": "A-1.2",
+      "type": "command",
+      "status": "pending",
+      "when": "after deploy"
+    },
+    {
+      "id": "A-2.1",
+      "type": "test",
+      "status": "pass",
+      "seconds": 1.63,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 1.09s"
+      ],
+      "requirement": "R-2"
+    },
+    {
+      "id": "A-2.3",
+      "type": "command",
+      "status": "pending",
+      "when": "after deploy"
+    },
+    {
+      "id": "A-2.2",
+      "type": "test",
+      "status": "pass",
+      "seconds": 1.63,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 1.11s"
+      ],
+      "requirement": "R-2"
+    },
+    {
+      "id": "A-3.1",
+      "type": "command",
+      "status": "pending",
+      "when": "after deploy, manual test sign-up"
+    },
+    {
+      "id": "A-4.1",
+      "type": "command",
+      "status": "pass",
+      "seconds": 0.04,
+      "tail": [
+        "ok"
+      ],
+      "requirement": "R-4"
+    },
+    {
+      "id": "A-4.2",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.26,
+      "tail": [
+        ".....                                                                    [100%]",
+        "5 passed in 0.02s"
+      ],
+      "requirement": "R-4"
+    },
+    {
+      "id": "A-5.1",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.28,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.02s"
+      ],
+      "requirement": "R-5"
+    },
+    {
+      "id": "A-6.1",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.27,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.02s"
+      ],
+      "requirement": "R-6"
+    },
+    {
+      "id": "A-6.2",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.27,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.03s"
+      ],
+      "requirement": "R-6"
+    },
+    {
+      "id": "A-6.3",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.25,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.02s"
+      ],
+      "requirement": "R-6"
+    },
+    {
+      "id": "A-6.4",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.35,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.03s"
+      ],
+      "requirement": "R-6"
+    },
+    {
+      "id": "A-6.5",
+      "type": "command",
+      "status": "pending",
+      "when": "after GA4 setup"
+    },
+    {
+      "id": "A-7.1",
+      "type": "test",
+      "status": "pass",
+      "seconds": 0.29,
+      "tail": [
+        ".                                                                        [100%]",
+        "1 passed in 0.03s"
+      ],
+      "requirement": "R-7"
+    },
+    {
+      "id": "A-8.1",
+      "type": "command",
+      "status": "pass",
+      "seconds": 0.04,
+      "tail": [
+        "ok"
+      ],
+      "requirement": "R-8"
+    },
+    {
+      "id": "A-9.1",
+      "type": "command",
+      "status": "pass",
+      "seconds": 0.31,
+      "tail": [
+        "ok"
+      ],
+      "requirement": "R-9"
+    }
+  ]
+}
