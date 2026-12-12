@@ -34,3 +34,10 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VEGVsLD5gMwsqzQ7N18687N"}
   asked_at: "2026-12-12T18:30:10Z"
   decided_at: "2026-12-12T19:17:11Z"
+- id: "D4-week"
+  question: "Which time zone should a Monday-to-Sunday week use?"
+  answer_verbatim: "Mountain / Monday to Sunday"
+  interpreted_as: "Week = Monday 00:00 to Sunday 23:59, America/Denver"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VLFBe9VoPpYdYps8s7bdcFU"}
+  asked_at: "2026-12-12T19:18:00Z"
+  decided_at: "2026-12-12T19:30:31Z"
