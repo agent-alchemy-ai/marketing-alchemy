@@ -1,0 +1,62 @@
+apiVersion: specs.platform/v1alpha1
+kind: RefinementPlan
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: refine
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  refinement:
+    decision: revise
+    conditions:
+    - condition: Resolve TERM-daily
+      action: Ask which channels stay daily and which days count (Q8, Q9)
+      step: clarify
+    - condition: Answer the open term questions
+      action: Ask the five open term questions (Q10-Q14)
+      step: clarify
+    - condition: Resolve TERM-daily
+      action: Fix the daily-slot trigger to calendar days; count OUT-1 in steady weeks
+      step: define-problem
+    - condition: Rewrite in defined terms
+      action: Rewrite CAP-1 to CAP-6, CON-1 and CON-6 in the defined terms
+      step: define-scope
+    - condition: Boundaries with a why
+      action: Write inclusions and exclusions as INC/EXC items with because and refs; the founder decides them at
+        the scope review, including who counts as a client and how much skill content may be quoted
+      step: define-scope
+    - condition: Pin down the remaining terms
+      action: Define sample and recording at the term review
+      step: extract-terms
+    - condition: Rewrite in defined terms
+      action: Size ASM-1 and ASM-2 to the new cadence, with replies inside the hours; re-rate RSK-1
+      step: assess-risks
+    - condition: Rewrite in defined terms
+      action: Rewrite SC-1, SC-3 and SC-4 in the defined terms
+      step: define-success
+    - condition: Answer the open term questions
+      action: Record the answers in the glossary; defer the hows
+      step: extract-terms
+    questions:
+    - 'Q8 (refinement, TERM-daily). With 5 hours a week, which channels stay daily, and does daily mean every calendar
+      day or each working day? [default: X every calendar day, scheduled ahead for weekends; 2 Shorts a week; 1
+      blog post every 2 weeks]'
+    - 'Q9 (refinement). Is one recording sitting a week realistic for you? [default: yes, 90 minutes on Monday]'
+    - 'Q10 (TERM-post). What counts as one post on each channel, and on which day does it count? [default: X: a
+      standalone post or the first post of a thread, replies do not count; a Short of 30 to 60 seconds; a blog article
+      of 800+ words; it counts on the day it appears]'
+    - 'Q11 (TERM-design-partner-conversation). What counts as a design-partner conversation started from content?
+      [default: a team, through its product owner, engineering manager or tech lead, asks to try Agent Alchemy on
+      its own work, and the first message cites or follows a post]'
+    - 'Q12 (TERM-marketing-hours). Do replies to comments and messages count toward the 5 hours? [default: yes,
+      capped at 30 minutes a week]'
+    - 'Q13 (TERM-follower). Who counts toward the 200, and what is a blog subscriber? [default: every new follower
+      counts; report the share who are developers, tech leads or product leaders; a blog subscriber is an email
+      signup; count from the day of the first post]'
+    - 'Q14 (TERM-sign-off). When do you sign off, and what happens on a day you cannot? [default: on the weekly
+      batch before scheduling; no sign-off means no post, and the slot counts as missed]'
+    reenter_at: clarify

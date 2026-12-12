@@ -1,0 +1,35 @@
+apiVersion: specs.platform/v1alpha1
+kind: RefinementPlan
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: refine
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  refinement:
+    decision: revise
+    conditions:
+    - condition: Resolve CON-1 vs CON-6
+      action: Ask the founder which channel stays daily and what cadence the others take within 5 hours
+      step: clarify
+    - condition: Resolve CON-1 vs CON-6
+      action: Rewrite CAP-1 and CON-6 to the chosen cadence
+      step: define-scope
+    - condition: RSK-1 mitigation consistent with constraints
+      action: Re-rate RSK-1 against the new cadence and give a mitigation that respects it; update ASM-1 and ASM-2
+      step: assess-risks
+    - condition: One sitting as an assumption
+      action: Restate ASM-1 for the new cadence with a two-week validation
+      step: assess-risks
+    - condition: Resolve CON-1 vs CON-6
+      action: Change SC-1 to measure the new cadence
+      step: define-success
+    questions:
+    - 'With 5 hours a week, what must stay daily, and what can be weekly? [default: X daily; 2 Shorts a week; 1
+      blog post every 2 weeks]'
+    - 'Is one recording sitting a week realistic for you? [default: yes, 90 minutes on Monday]'
+    reenter_at: clarify

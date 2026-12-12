@@ -1,0 +1,115 @@
+apiVersion: specs.platform/v1alpha1
+kind: ClarificationLog
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: clarify
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  spec:
+    clarifications:
+    - question: 'Q1. What result do you want from the first 90 days of marketing? [default: an audience that knows
+        Agent Alchemy exists, plus a few teams willing to try it]'
+      answer: 'Default, made concrete: about 200 new followers or subscribers across the three channels and 5 conversations
+        with teams who might become design partners.'
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q2. Who is the content for? [default: developers and tech leads already using AI coding agents,
+        and the product owners who brief them]'
+      answer: Default. Primary readers are developers and tech leads frustrated that AI agents build the wrong thing
+        from vague prompts; second are product owners and engineering managers.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q3. How much time per week can you actually give to marketing? [default: 5 hours]'
+      answer: 5 hours a week, firm. Building the platform comes first.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q4. Is ''daily posts'' a fixed rule or a wish for consistent presence? [default: fixed, as written]'
+      answer: 'Fixed, as written: something goes out every day on each of the blog, Shorts and X.'
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q5. What must this exclude for now? [default: paid ads, other channels, agencies, launch events,
+        pricing pages]'
+      answer: Default. Also no client names or client work in any content.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q6. What can the content draw on that already exists? [default: the platform''s own specs, skills
+        and worked examples]'
+      answer: Default. The ideation and spec-workflow skills, the primitives write-up, the worked examples and the
+        reasoning in the project threads.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q7. Who approves the plan, and who signs off each post? [default: Chaco for both]'
+      answer: Chaco for both; nothing is published without my review.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q8 (refinement, TERM-daily). With 5 hours a week, which channels stay daily, and does daily mean
+        every calendar day or each working day? [default: X every calendar day, scheduled ahead for weekends; 2
+        Shorts a week; 1 blog post every 2 weeks]'
+      answer: Default. X every calendar day, weekend posts scheduled on Friday; two Shorts a week; one blog post
+        every two weeks. This replaces the Q4 answer.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q9 (refinement). Is one recording sitting a week realistic for you? [default: yes, 90 minutes on
+        Monday]'
+      answer: 'Yes, 90 minutes on Monday mornings: record one walkthrough of the week''s platform work, which the
+        Shorts, X posts and the next blog post are cut from.'
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q10 (TERM-post). What counts as one post on each channel, and on which day does it count? [default:
+        X: a standalone post or the first post of a thread, replies do not count; a Short of 30 to 60 seconds; a
+        blog article of 800+ words; it counts on the day it appears]'
+      answer: Default.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q11 (TERM-design-partner-conversation). What counts as a design-partner conversation started from
+        content? [default: a team, through its product owner, engineering manager or tech lead, asks to try Agent
+        Alchemy on its own work, and the first message cites or follows a post]'
+      answer: Default. Individuals asking for the files do not count.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q12 (TERM-marketing-hours). Do replies to comments and messages count toward the 5 hours? [default:
+        yes, capped at 30 minutes a week]'
+      answer: Yes, capped at 30 minutes. Editing and sign-off get 3 hours instead of 3.5.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q13 (TERM-follower). Who counts toward the 200, and what is a blog subscriber? [default: every
+        new follower counts; report the share who are developers, tech leads or product leaders; a blog subscriber
+        is an email signup; count from the day of the first post]'
+      answer: Default.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q14 (TERM-sign-off). When do you sign off, and what happens on a day you cannot? [default: on the
+        weekly batch before scheduling; no sign-off means no post, and the slot counts as missed]'
+      answer: Default. I would rather miss a slot than publish something I have not read.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    open_questions:
+    - id: Q-1
+      question: Do a blog, a YouTube channel and an X account for Agent Alchemy already exist, and what are their
+        follower counts today?
+      owner: Chaco
+      blocking: false
+    - id: Q-2
+      question: How much of the proprietary skill content may be shown publicly before licensing is decided?
+      owner: Chaco
+      blocking: false
+    - id: Q-3
+      question: Is the Agent Alchemy name cleared for public use on all three channels?
+      owner: Chaco
+      blocking: false
+    approvers:
+    - name: Chaco
+      role: Agent Alchemy founder
+      kind: human
+review:
+  by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  decision: accepted
+  date: '2026-10-13T03:50:54+00:00'

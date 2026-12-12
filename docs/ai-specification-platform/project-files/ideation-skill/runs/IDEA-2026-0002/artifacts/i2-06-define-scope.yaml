@@ -1,0 +1,129 @@
+apiVersion: specs.platform/v1alpha1
+kind: ScopeDefinition
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: define-scope
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  spec:
+    what:
+      capabilities:
+      - id: CAP-1
+        statement: 'The founder can keep a steady weekly rhythm: a post on X every day, two YouTube Shorts a week
+          and a blog post every two weeks'
+        actors:
+        - ACT-1
+        - ACT-7
+        outcome_refs:
+        - OUT-1
+        priority: must
+      - id: CAP-2
+        statement: The founder can turn one 90-minute weekly recording of real platform work into that week's Shorts,
+          X posts and the next blog post
+        actors:
+        - ACT-1
+        - ACT-5
+        outcome_refs:
+        - OUT-1
+        - OUT-2
+        priority: must
+      - id: CAP-3
+        statement: A developer can learn one practical specification pattern from each post
+        actors:
+        - ACT-2
+        outcome_refs:
+        - OUT-3
+        priority: must
+      - id: CAP-4
+        statement: A product leader can ask for a design-partner conversation from any channel
+        actors:
+        - ACT-3
+        outcome_refs:
+        - OUT-4
+        priority: must
+      - id: CAP-5
+        statement: The approver can see and sign off every post before it goes out
+        actors:
+        - ACT-4
+        outcome_refs:
+        - OUT-1
+        priority: must
+      - id: CAP-6
+        statement: The founder can see each week whether cadence, time and audience goals are on track
+        actors:
+        - ACT-1
+        outcome_refs:
+        - OUT-1
+        - OUT-2
+        - OUT-3
+        - OUT-4
+        priority: should
+      inclusions:
+      - Blog posts, YouTube Shorts and X posts about Agent Alchemy and specification-first AI work
+      - Content drawn from the platform's own specs, skills, runs and worked examples
+      - A weekly review of cadence, hours and audience
+      exclusions:
+      - Paid advertising
+      - Channels other than the blog, YouTube Shorts and X during the first 12 weeks
+      - Agencies or freelancers
+      - Launch events, pricing or sales pages
+      - Client names or client work
+      - Anything published without the founder's sign-off
+      done_state: After 12 weeks there is a public body of Agent Alchemy content at the agreed cadence on all three
+        channels, a log showing cadence and hours each week, and a list of design-partner conversations that started
+        from it.
+      final_artifacts:
+      - Content plan (this spec and its origin PRD)
+      - Weekly content calendar
+      - Weekly results log
+    where:
+      contexts:
+      - Developers' X timelines
+      - The YouTube Shorts feed
+      - The Agent Alchemy blog
+      - Links shared in developer communities
+      existing_systems:
+      - Agent Alchemy blog (status open in Q-1)
+      - Agent Alchemy YouTube channel (Q-1)
+      - Agent Alchemy X account (Q-1)
+      - AI Specification Platform project workspace
+      jurisdictions:
+      - Each channel's terms of service
+      - including any AI-content disclosure rules
+      organizational_scope: Chaco alone, with AI drafting agents
+    constraints:
+    - id: CON-1
+      type: time
+      statement: Marketing takes at most 5 founder hours a week
+      source: Clarify Q3
+      negotiable: false
+    - id: CON-2
+      type: organizational
+      statement: Nothing is published without the founder's sign-off
+      source: Clarify Q7 and the human-in-the-loop principle
+      negotiable: false
+    - id: CON-3
+      type: brand
+      statement: Content describes the platform as it is today (early, evolving) and never overclaims
+      source: Ideation principle evidence over eloquence
+      negotiable: false
+    - id: CON-4
+      type: legal
+      statement: Proprietary skill content is not published verbatim until licensing is decided
+      source: 'Skill license: Proprietary (ideation-spec SKILL.md); open question Q-2'
+      negotiable: true
+    - id: CON-5
+      type: business
+      statement: Channels are the blog, YouTube Shorts and X
+      source: The original idea
+      negotiable: true
+    - id: CON-6
+      type: business
+      statement: 'Cadence: X daily, two Shorts a week, one blog post every two weeks'
+      source: Clarify Q8 (replaces Q4)
+      negotiable: true

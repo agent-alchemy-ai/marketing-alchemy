@@ -1,0 +1,32 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: define-scope, version: 1.1.0, title: Define the scope (what, where, limits) }
+spec:
+  responsibility: Draw the edges of the idea, meaning what it does for whom, what it excludes, where it applies and which rules bind it.
+  executor: agent
+  inputs:
+    - { step: clarify }
+    - { step: define-problem }
+    - { step: define-actors }
+    - { step: scan-landscape }
+  output:
+    kind: ScopeDefinition
+    owns: [spec.what, spec.where, spec.constraints]
+  instructions: |
+    What: capabilities as "<actor> can <outcome>" naming actors and outcome_refs with MoSCoW priority (3 to 7), inclusions,
+    exclusions (mandatory), done state (observable afterwards), final artifacts.
+    The why decides the scope: what is not done is as important as what is done. Every capability serves an outcome
+    (no outcome, no capability: that is over-execution) and every outcome has a must or should capability (otherwise the
+    plan under-executes). Write each inclusion and exclusion as a boundary item: id (INC-n, EXC-n), statement, because
+    (the outcome it serves, or the outcome, constraint or risk it protects by not doing it), refs to those ids, and
+    decided_by, the named human who drew the line. Draft them; the reviewer decides them.
+    Where: contexts and channels in actor language, existing systems in play, jurisdictions, organizational scope.
+    Constraints: limits and rules that must be respected, typed, with source and negotiable flag. A real technical
+    boundary is a technical-boundary constraint; it is the only place a technology may be named.
+  checks:
+    - { name: capabilities, type: min_items, path: spec.what.capabilities, min: 1 }
+    - { name: exclusions, type: min_items, path: spec.what.exclusions, min: 1 }
+    - { name: done-state, type: required, paths: [spec.what.done_state] }
+    - { name: no-how, type: forbid_terms, lexicon: how-leak, paths: [spec.what, spec.where], except: [spec.where.existing_systems], reason: scope states what and where, not how }
+  human_review: required   # scope and boundaries emerge here; a human gatekeeps them
+  references: [references/w5-framework.md]

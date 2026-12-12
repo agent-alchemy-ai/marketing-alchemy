@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: create-staff-workflows, version: 1.0.0, title: "Create the staff workflows" }
+spec:
+  responsibility: Write the internal workflows staff follow.
+  output: { kind: StaffWorkflows, owns: [spec.staff_workflows] }
+  instructions: |
+    One workflow per team or role; tasks reference step ids.
+  checks:
+    - { type: min_items, path: spec.staff_workflows, min: 1 }
+  human_review: none

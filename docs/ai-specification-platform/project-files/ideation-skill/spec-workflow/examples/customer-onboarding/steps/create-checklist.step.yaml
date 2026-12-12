@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: create-checklist, version: 1.0.0, title: "Create the customer checklist" }
+spec:
+  responsibility: Write the checklist the customer follows.
+  output: { kind: CustomerChecklist, owns: [spec.customer_checklist] }
+  instructions: |
+    Plain language, one action per line, in the order of the steps.
+  checks:
+    - { type: min_items, path: spec.customer_checklist, min: 1 }
+  human_review: none

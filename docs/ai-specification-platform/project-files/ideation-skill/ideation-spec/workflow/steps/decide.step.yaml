@@ -1,0 +1,38 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: decide, version: 1.0.0, title: Human decision }
+spec:
+  responsibility: Have the named approver decide whether the idea proceeds and record why.
+  executor: human
+  inputs:
+    - { step: evaluate }
+  output:
+    kind: Decision
+    owns: [approval]
+  instructions: |
+    Present the one-liner, the recommendation and score, failed hard gates and conditions, the top three risks, the
+    riskiest untested assumptions and any blocking questions. The approver chooses approved, approved-with-conditions,
+    revise or rejected and gives a rationale; they may overrule the recommendation and say why. decided_by.kind is human.
+    The workflow routes on the decision: approved goes to handoff, revise goes to refine, rejected ends the run.
+    Whatever the outcome, the engine writes a Product Decision Record (PDR-<idea id>-<nnn>) from these fields, recording the
+    recommendation, whether the approver followed it, and each condition as COND-n; a re-decision supersedes the last one.
+  checks:
+    - { name: hitl-rules, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py validate {subject}" }
+    - { name: human-decided, type: equals, path: approval.decided_by.kind, value: human }
+  human_review: required
+  allow_carry: false
+  # Every decision leaves a Product Decision Record (PDR) in <run>/decisions/, linked from metadata.lineage.decisions.
+  decision_record:
+    question: Should {subject} proceed to the next phase, and on what conditions?
+    stage: idea
+    options: [approved, approved-with-conditions, revise, rejected]
+    outcome: approval.decision
+    decided_by: approval.decided_by
+    date: approval.date
+    rationale: approval.rationale
+    conditions: approval.conditions
+    recommendation: evaluation.result.recommendation
+    recommended_by: evaluation.evaluated_by
+    basis: evaluation.result
+    agrees: { go: approved, go-with-conditions: approved-with-conditions, revise: revise, no-go: rejected }
+  references: [references/evaluation-gate.md]

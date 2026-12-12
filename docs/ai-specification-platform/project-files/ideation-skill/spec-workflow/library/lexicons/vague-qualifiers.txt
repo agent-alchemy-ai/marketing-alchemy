@@ -1,0 +1,64 @@
+# Vague-qualifier lexicon: words that read as precise but leave the meaning to the reader.
+# One regular expression per line, matched case-insensitively on word boundaries.
+# Used by the terms_resolved check: a match is allowed only when a glossary term (text or alias) covers it,
+# so the word stays but its meaning is pinned down. Domain workflows may add their own lexicon alongside.
+#
+# Relevance and fitness
+relevant
+appropriate(ly)?
+adequate(ly)?
+suitable
+sufficient(ly)?
+reasonable
+practical
+useful
+meaningful
+valuable
+interesting
+# Quality and effort
+high[- ]quality|quality
+real work
+filler
+generic
+low[- ]effort
+overclaim\w*
+best
+optimal
+robust
+seamless(ly)?
+intuitive
+user[- ]friendly
+easy|easily
+simple
+# Cadence and time
+daily|every day
+weekly|every week
+regular(ly)?
+steady
+consistent(ly)?
+sustainabl[ey]
+frequent(ly)?
+often
+timely
+soon
+asap
+quick(ly)?
+fast
+on schedule
+on track
+in time
+# Quantity
+some
+several
+many
+few
+various
+(?<!at )most
+enough
+# Open-ended
+etc\.?
+and so on
+as needed
+as appropriate
+if possible
+where possible

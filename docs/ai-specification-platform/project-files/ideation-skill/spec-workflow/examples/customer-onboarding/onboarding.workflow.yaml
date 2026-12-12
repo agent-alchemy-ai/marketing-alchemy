@@ -1,0 +1,22 @@
+# A non-software workflow on the same engine: design a customer onboarding process.
+# Stages follow the "guide AI through stages" example: clarify purpose, define the customer, identify information,
+# list steps, decide automation vs human review, create the customer checklist and staff workflows, then review.
+apiVersion: specs.platform/v1alpha1
+kind: WorkflowDefinition
+metadata: { id: customer-onboarding, version: 1.0.0, title: Customer onboarding design, domain: operations }
+spec:
+  purpose: Design a complete, reviewable onboarding process for a small professional-services firm.
+  subject: { kind: OnboardingDesign, schema: onboarding-design.schema.json }
+  limits: { max_iterations: 3 }
+  phases:
+    - id: understand
+      subject_status: draft
+      steps: [steps/clarify-purpose.step.yaml, steps/define-customer.step.yaml, steps/identify-information.step.yaml]
+    - id: design
+      subject_status: draft
+      steps: [steps/list-steps.step.yaml, steps/split-automation.step.yaml, steps/create-checklist.step.yaml, steps/create-staff-workflows.step.yaml]
+    - id: review
+      subject_status: in-review
+      steps: [steps/review.step.yaml]
+  routes:
+    review: { select: review.next }

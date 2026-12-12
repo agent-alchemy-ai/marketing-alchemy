@@ -1,0 +1,44 @@
+apiVersion: specs.platform/v1alpha1
+kind: SuccessCriteria
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: define-success
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  spec:
+    success_criteria:
+    - id: SC-1
+      statement: The agreed cadence holds
+      measure: weeks with 7 X posts, 2 Shorts and the fortnightly blog post on schedule, divided by weeks elapsed
+      threshold: at least 10 of 12 weeks
+      outcome_ref: OUT-1
+      evaluator: metric
+    - id: SC-2
+      statement: Marketing stays within the time appetite
+      measure: founder hours on marketing per week, from the weekly log
+      threshold: 5 hours or less in at least 10 of 12 weeks
+      outcome_ref: OUT-2
+      evaluator: metric
+    - id: SC-3
+      statement: An audience forms
+      measure: new followers plus subscribers across the three channels since day 1
+      threshold: at least 200 by day 90
+      outcome_ref: OUT-3
+      evaluator: metric
+    - id: SC-4
+      statement: Teams ask to try Agent Alchemy
+      measure: design-partner conversations that started from content
+      threshold: at least 5 by day 90
+      outcome_ref: OUT-4
+      evaluator: human
+    - id: SC-5
+      statement: Posts show real work, not filler
+      measure: share of a weekly sample of posts that trace to a named spec, run or example and make no overclaim
+      threshold: every sampled post
+      outcome_ref: OUT-3
+      evaluator: llm-judge

@@ -1,0 +1,51 @@
+# Library step: reusable in any workflow. Reference it from a phase by relative path. The workflow must declare
+# a lexicon named `vague` (spec-workflow/library/lexicons/vague-qualifiers.txt, or its own) and list its
+# `statements`, the subject paths the check scans. The subject schema must allow a top-level `glossary`.
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: extract-terms, version: 1.0.0, title: Pin down the words }
+spec:
+  responsibility: Account for every noun, verb and qualifier the spec's statements rely on, and ask the W's that apply to each.
+  executor: either
+  inputs: []
+  output:
+    kind: Glossary
+    owns: [glossary, plain_words]
+  instructions: |
+    Read every statement the workflow lists in `statements`. Underline the terms: nouns (actors, objects, scopes),
+    verbs (actions, events) and qualifiers (relevant, daily, real, steady). Skip words already defined in a parent spec
+    or the domain language; set inherited_from instead of re-asking.
+
+    For each term ask only the W's that apply to its role (platform/term-analysis.md has the matrix):
+      actor     who exactly, who is excluded, where
+      object    what it is and contains, who creates and owns it, when it exists
+      scope     who belongs, what its boundaries are, when membership starts and ends
+      action    who does it to what, what triggers it, where it happens, why
+      event     which kinds count, who causes it, when it is detected
+      qualifier relevant to whom, by what rule or measure, over what window
+    Put two statements' answers side by side: when one term's answers contradict another statement (a cadence that
+    does not fit a time limit), mark the cell blocking and name both ids in refs.
+
+    Ask at most 7 questions per round, qualifiers and blocking terms first, each with a default. Humans answer; never
+    invent an answer. Record answered cells with answered_by and date, keep unanswered ones open, and in phases that
+    exclude the how, mark how cells deferred with a next_phase_question. Write a definition once what is answered.
+    Every vague word in a statement needs a defined term covering it (text or alias). Then account for every other
+    content word: it is a glossary term, a word the spec defines elsewhere (the workflow's defined_elsewhere, such as
+    actor names), or a plain word that means its ordinary dictionary sense here. List plain words in plain_words and
+    have the reviewer confirm them by name; a word wrongly called plain is how scope slips in unnoticed. Words that name
+    the platform's own concepts (spec, skill, run, agent) are terms with inherited_from set.
+
+    The why is the basis for value. Each term's used_by must reach a statement that serves an outcome or binds the work.
+    When an answer moves the scope boundary (it adds work, or rules work out), set scope: in or out on that cell and name
+    the INC-* or EXC-* boundary item it changes in refs; the boundary itself is decided by a human in the scope step.
+    Do not edit the statements here; the conditions go to the gate, and refinement rewrites them in defined terms.
+  questions:
+    - Which words in these statements would two readers understand differently?
+    - For each term, which of who, what, when, where and why apply, and what are the answers?
+    - Does any answer contradict another statement?
+  checks:
+    - { name: terms-found, type: min_items, path: glossary, min: 1 }
+    - { name: words-pinned, type: terms_resolved, lexicon: vague, require: [what], allow_blocking: true }
+    - { name: every-word-accounted-for, type: terms_resolved, coverage: full, stopwords: stopwords }
+  human_review: required
+  references: []

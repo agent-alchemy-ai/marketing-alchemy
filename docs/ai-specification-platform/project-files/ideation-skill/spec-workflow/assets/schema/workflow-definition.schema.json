@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.platform/schemas/workflow-definition/v1alpha1",
+  "title": "WorkflowDefinition",
+  "description": "A workflow: the subject spec it builds, phases (composites of steps), routes including loops, and limits.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "const": "WorkflowDefinition" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "version", "title"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "version": { "type": "string" },
+        "title": { "type": "string" },
+        "extends": { "type": "string", "description": "Optional base workflow this one specializes." },
+        "domain": { "type": "string" }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["subject", "phases"],
+      "properties": {
+        "purpose": { "type": "string" },
+        "subject": {
+          "type": "object",
+          "required": ["kind", "schema"],
+          "properties": {
+            "kind": { "type": "string" },
+            "apiVersion": { "type": "string" },
+            "schema": { "type": "string", "description": "Path to the subject's JSON Schema, relative to the workflow file." },
+            "template": { "type": "string", "description": "Optional starting values used by scaffold." }
+          }
+        },
+        "lexicons": { "type": "object", "additionalProperties": { "type": "string" } },
+        "defined_elsewhere": { "type": "array", "items": { "type": "string" }, "description": "Paths whose words count as already defined for full term coverage, e.g. spec.who.actors[].name ([] fans out over a list)." },
+        "statements": { "type": "array", "items": { "type": "string" }, "description": "Subject paths holding the statements the spec relies on (capabilities, constraints, criteria). Checks such as terms_resolved scan these when they name no paths." },
+        "phases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "steps"],
+            "properties": {
+              "id": { "type": "string" },
+              "purpose": { "type": "string" },
+              "subject_status": { "type": "string", "description": "Subject metadata.status while this phase runs." },
+              "steps": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+              "exit_checks": { "type": "array", "items": { "type": "object", "required": ["type"], "description": "Same shape as a step check (see step-definition.schema.json)." } }
+            }
+          }
+        },
+        "routes": {
+          "type": "object",
+          "description": "Overrides of the default sequential order, keyed by step id.",
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "next": { "type": "string" },
+              "status": { "type": "string" },
+              "select": { "type": "string", "description": "Path in the step's artifact content whose value picks the route." },
+              "cases": {
+                "type": "object",
+                "additionalProperties": {
+                  "oneOf": [
+                    { "type": "string" },
+                    { "type": "object", "required": ["next"], "properties": { "next": { "type": "string" }, "status": { "type": "string" } } }
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "limits": { "type": "object", "properties": { "max_iterations": { "type": "integer", "minimum": 1 } } }
+      }
+    }
+  }
+}

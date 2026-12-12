@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: split-automation, version: 1.0.0, title: "Decide automation vs human review" }
+spec:
+  responsibility: Decide for each step whether it is automated, human-reviewed or manual, and why.
+  output: { kind: AutomationPlan, owns: [spec.automation] }
+  instructions: |
+    Anything touching sensitive information or money is human-reviewed at minimum.
+  checks:
+    - { type: min_items, path: spec.automation, min: 1 }
+  human_review: required

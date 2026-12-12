@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: review, version: 1.0.0, title: "Review the process" }
+spec:
+  responsibility: Review the whole process for missing steps, risks and unclear instructions and decide whether to revisit a step.
+  output: { kind: ProcessReview, owns: [review] }
+  instructions: |
+    Record findings by kind. Set next to end when nothing needs fixing, or to the step id to revisit.
+  checks:
+    - { type: required, paths: [review.next] }
+  human_review: required

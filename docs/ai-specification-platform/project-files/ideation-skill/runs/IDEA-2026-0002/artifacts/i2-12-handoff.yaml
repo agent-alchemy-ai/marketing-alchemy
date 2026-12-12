@@ -1,0 +1,48 @@
+apiVersion: specs.platform/v1alpha1
+kind: Handoff
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: handoff
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  handoff:
+    next_phase: experiment
+    outputs:
+    - ideation-spec.yaml
+    - origin-prd.md
+    - events.jsonl
+    must_preserve:
+    - OUT-1
+    - OUT-2
+    - OUT-3
+    - OUT-4
+    - ACT-1
+    - ACT-2
+    - ACT-3
+    - ACT-6
+    - CAP-1
+    - CAP-2
+    - CAP-4
+    - CAP-5
+    - CON-1
+    - CON-2
+    - CON-3
+    - CON-4
+    - CON-6
+    - SC-1
+    - SC-2
+    - SC-3
+    - SC-4
+    - SC-5
+    next_phase_questions:
+    - How is the Monday recording captured and cut into Shorts and X posts, and with which tools?
+    - How do drafting agents receive the week's specs and the brand rules, and how does the founder edit and sign
+      off?
+    - Where are hours, cadence and audience numbers logged so the week 4 review can read them?
+    - How is each post tagged with the spec, run or example it came from, so SC-5 can be judged?
+    - What does the blog live on, and how do readers ask for a design-partner conversation?

@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: list-steps, version: 1.0.0, title: "List the required steps" }
+spec:
+  responsibility: List the onboarding steps in order and who performs each.
+  output: { kind: StepList, owns: [spec.steps] }
+  instructions: |
+    Give each step an id (S1, S2, ...), a name and an owner: customer or staff.
+  checks:
+    - { type: min_items, path: spec.steps, min: 2 }
+  human_review: none

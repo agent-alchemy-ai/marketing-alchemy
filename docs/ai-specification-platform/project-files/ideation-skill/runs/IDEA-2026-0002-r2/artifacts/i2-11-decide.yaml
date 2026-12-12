@@ -1,0 +1,33 @@
+apiVersion: specs.platform/v1alpha1
+kind: Decision
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: decide
+  iteration: 2
+  produced_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+content:
+  approval:
+    decision: approved-with-conditions
+    decided_by:
+      name: Chaco (simulated by Claude)
+      role: Agent Alchemy founder
+      kind: human
+    date: '2026-10-10'
+    rationale: The cadence fits the time I have, every word the plan relies on means one thing, and the order of
+      cuts is agreed in advance. The remaining low scores need evidence we only get by publishing, so run it as
+      a four-week experiment.
+    conditions:
+    - Log hours and cadence every week from day 1 (SC-1, SC-2)
+    - 'Week 4 review: test ASM-1 to ASM-4 and decide whether Shorts stay'
+    - Answer Q-1 (channel status and day-1 counts) before the first post
+review:
+  by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  decision: accepted
+  date: '2026-10-13T03:51:03+00:00'

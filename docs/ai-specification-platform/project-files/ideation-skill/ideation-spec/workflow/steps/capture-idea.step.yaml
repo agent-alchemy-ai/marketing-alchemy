@@ -1,0 +1,23 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: capture-idea, version: 1.0.0, title: Capture the idea }
+spec:
+  responsibility: Record the idea exactly as given and classify what kind of initiative it is.
+  executor: agent
+  inputs: []
+  output:
+    kind: IdeaBrief
+    owns: [metadata, spec.summary]
+  instructions: |
+    1. Copy the rough idea verbatim into spec.summary.rough_idea. Never edit it later.
+    2. Restate it in one sentence as spec.summary.one_liner and draft spec.summary.problem_statement as
+       "<actor> struggles to <job> because <obstacle>, which causes <consequence>". It is a draft; define-problem sharpens it.
+    3. Classify spec.summary.trying_to (build, plan, improve, decide) and metadata.initiative_type
+       (new-product, modernization, feature).
+    4. Fill metadata: title, created, updated, owner (the accountable human), authors, sensitivity, tags, lineage.
+       If the owner is unknown, put the requester and flag it for clarify.
+    5. Do not ask questions here and do not analyze. Capturing is the whole job.
+  checks:
+    - { name: verbatim-idea, type: required, paths: [spec.summary.rough_idea, spec.summary.one_liner, metadata.title, metadata.initiative_type, metadata.owner.name] }
+  human_review: none
+  references: [references/w5-framework.md]

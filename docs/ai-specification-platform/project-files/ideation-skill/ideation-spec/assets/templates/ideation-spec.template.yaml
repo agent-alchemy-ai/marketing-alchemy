@@ -1,0 +1,125 @@
+# Ideation spec: the origin specification for an initiative.
+# Fill every <PLACEHOLDER>. Delete optional blocks you do not need rather than leaving them empty.
+# Rule of thumb for every field: who, what, why, when, where. Never how.
+# YAML: inside { } or [ ], wrap any value containing a comma, colon or question mark in double quotes.
+apiVersion: specs.platform/v1alpha1
+kind: IdeationSpec
+
+metadata:
+  id: <SPEC_ID>                       # IDEA-YYYY-NNNN, stable for the life of the initiative
+  title: <TITLE>
+  version: 0.1.0                      # bump minor on content change, major when scope changes
+  status: draft                       # draft > clarifying > in-review > approved | approved-with-conditions | revise | rejected
+  initiative_type: <INITIATIVE_TYPE>  # new-product | modernization | feature
+  created: <TODAY>
+  updated: <TODAY>
+  owner: { name: <OWNER_NAME>, role: <OWNER_ROLE>, kind: human }   # the accountable human
+  authors:
+    - { name: <AUTHOR_NAME>, role: <AUTHOR_ROLE>, kind: human }
+  sensitivity: internal               # public | internal | confidential | restricted
+  tags: []
+  lineage: { parent_spec: null, supersedes: null, related: [] }
+
+spec:
+  summary:
+    rough_idea: |
+      <ROUGH_IDEA>
+    trying_to: build                  # build | plan | improve | decide
+    one_liner: <ONE_SENTENCE_ELEVATOR_PITCH>
+    problem_statement: <ACTOR> struggles to <JOB> because <OBSTACLE>, which causes <CONSEQUENCE>.
+
+  why:
+    problem_evidence:
+      - { id: EV-1, claim: <CLAIM>, type: assumption, strength: weak, source: <SOURCE> }
+    cost_of_inaction: <WHAT_HAPPENS_IF_WE_DO_NOTHING>
+    strategic_alignment: <WHICH_GOAL_OR_STRATEGY_THIS_SERVES>
+    desired_outcomes:
+      - { id: OUT-1, outcome: <CHANGE_IN_THE_WORLD>, metric: <METRIC>, baseline: <BASELINE>, target: <TARGET>, timeframe: <TIMEFRAME> }
+
+  who:
+    actors:
+      - id: ACT-1
+        name: <PRIMARY_ACTOR>
+        type: primary                 # primary | secondary | stakeholder | approver | negative | system | agent
+        description: <WHO_THEY_ARE_AND_CONTEXT>
+        size_or_reach: <HOW_MANY_HOW_OFTEN>
+        jobs: [<JOB_TO_BE_DONE>]
+        pains: [<PAIN>]
+        gains: [<GAIN>]
+        wants: [<WHAT_THEY_ASK_FOR_IN_THEIR_WORDS>]
+        value_proposition: For <ACTOR> who <NEED>, this <CATEGORY> <KEY_BENEFIT>, unlike <ALTERNATIVE>.
+        benefits: [<MEASURABLE_BENEFIT>]
+        current_alternative: <WHAT_THEY_DO_TODAY>
+
+  what:
+    capabilities:
+      - { id: CAP-1, statement: <ACTOR> can <OUTCOME_ORIENTED_ABILITY>, actors: [ACT-1], outcome_refs: [OUT-1], priority: must }
+    inclusions: [<IN_SCOPE>]
+    exclusions: [<OUT_OF_SCOPE_NON_GOAL>]
+    done_state: <WHAT_EXISTS_IN_THE_WORLD_WHEN_THIS_IS_COMPLETE>
+    final_artifacts: [origin PRD, ideation spec]
+
+  when:
+    why_now: <WHY_THIS_MATTERS_NOW>
+    trigger_moments: [<MOMENT_THE_ACTOR_HITS_THE_PROBLEM>]
+    target_window: <TARGET_WINDOW>
+    deadlines: []
+    appetite: <HOW_MUCH_TIME_OR_MONEY_THIS_IS_WORTH>
+
+  where:
+    contexts: [<CHANNEL_PLATFORM_LOCATION_OR_WORKFLOW_STEP>]
+    existing_systems: []              # modernization and feature: systems in play
+    jurisdictions: []
+    organizational_scope: <TEAMS_OR_BUSINESS_UNITS>
+
+  constraints:
+    - { id: CON-1, type: business, statement: <CONSTRAINT>, source: <WHO_OR_WHAT_IMPOSES_IT>, negotiable: false }
+
+  assumptions:
+    - { id: ASM-1, statement: <ASSUMPTION>, risk_if_wrong: high, validation: <HOW_WE_WILL_TEST_IT>, status: untested }
+
+  risks:
+    - { id: RSK-1, category: value, description: <RISK>, likelihood: medium, impact: high, mitigation: <MITIGATION> }
+
+  sensitive_information:
+    present: false
+    categories: []
+    handling: <HANDLING_RULES_OR_NONE>
+
+  landscape:
+    existing_features: []             # feature and modernization: what exists today and its gap
+    alternatives:
+      - { name: Do nothing, type: do-nothing, strengths: [no cost], weaknesses: [<COST_OF_INACTION>], verified: true }
+      - { name: <COMPETITOR>, type: direct-competitor, strengths: [], weaknesses: [], source: <URL_OR_REFERENCE>, verified: false }
+    differentiation: <WHY_THIS_WINS_FOR_THE_PRIMARY_ACTOR>
+
+  success_criteria:
+    - { id: SC-1, statement: <OBSERVABLE_RESULT>, measure: <MEASURE>, threshold: <THRESHOLD>, outcome_ref: OUT-1, evaluator: metric }
+
+  approvers:
+    - { name: <APPROVER_NAME>, role: <APPROVER_ROLE>, kind: human }
+
+  open_questions: []
+  clarifications: []
+
+# Filled by the gate step (scripts/ideation.py score), reviewed by a human.
+# evaluation:
+#   gate: ideation-gate/v1
+#   evaluated_by: [{ name: ..., role: ..., kind: agent }]
+#   date: ...
+#   scores: { problem_validity: {score: 0-5, rationale: ..., evidence_refs: [EV-1]}, value: ..., actor_clarity: ...,
+#             differentiation: ..., viability: ..., feasibility_signal: ..., risk_posture: ..., strategic_fit: ..., spec_quality: ... }
+
+# Filled only by a human decision.
+# approval:
+#   decision: approved | approved-with-conditions | revise | rejected
+#   decided_by: { name: ..., role: ..., kind: human }
+#   date: ...
+#   rationale: ...
+#   conditions: []
+
+# handoff:
+#   next_phase: requirements
+#   outputs: [ideation-spec.yaml, origin-prd.md]
+#   must_preserve: [OUT-1, ACT-1, CAP-1, CON-1, SC-1]
+#   next_phase_questions: [<HOW_QUESTION_DEFERRED_ON_PURPOSE>]

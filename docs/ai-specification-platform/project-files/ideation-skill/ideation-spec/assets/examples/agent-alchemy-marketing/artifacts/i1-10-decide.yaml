@@ -1,0 +1,32 @@
+apiVersion: specs.platform/v1alpha1
+kind: Decision
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: decide
+  iteration: 1
+  produced_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+content:
+  approval:
+    decision: revise
+    decided_by:
+      name: Chaco (simulated by Claude)
+      role: Agent Alchemy founder
+      kind: human
+    date: '2026-10-10'
+    rationale: The gate says go-with-conditions, but I am overruling to revise. Approving a plan whose two fixed
+      rules contradict (CON-1 and CON-6) means it fails in week two by design. Decide the cadence now, then approve.
+    conditions:
+    - 'Resolve the conflict between CON-1 (5 hours) and CON-6 (daily on every channel): choose what stays daily'
+    - Make the top risk's mitigation (RSK-1) consistent with the constraints
+    - Say how a week's content comes from one sitting (ASM-1) as an assumption with a validation, not a promise
+review:
+  by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  decision: accepted
+  date: '2026-10-10T16:55:12+00:00'

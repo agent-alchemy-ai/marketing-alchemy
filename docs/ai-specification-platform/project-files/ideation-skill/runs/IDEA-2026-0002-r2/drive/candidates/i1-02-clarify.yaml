@@ -1,0 +1,68 @@
+apiVersion: specs.platform/v1alpha1
+kind: ClarificationLog
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: clarify
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  note: Answers were given by Claude standing in for Chaco (simulated human in the loop) for a worked example.
+content:
+  spec:
+    clarifications:
+    - question: 'Q1. What result do you want from the first 90 days of marketing? [default: an audience that knows
+        Agent Alchemy exists, plus a few teams willing to try it]'
+      answer: 'Default, made concrete: about 200 new followers or subscribers across the three channels and 5 conversations
+        with teams who might become design partners.'
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q2. Who is the content for? [default: developers and tech leads already using AI coding agents,
+        and the product owners who brief them]'
+      answer: Default. Primary readers are developers and tech leads frustrated that AI agents build the wrong thing
+        from vague prompts; second are product owners and engineering managers.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q3. How much time per week can you actually give to marketing? [default: 5 hours]'
+      answer: 5 hours a week, firm. Building the platform comes first.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q4. Is ''daily posts'' a fixed rule or a wish for consistent presence? [default: fixed, as written]'
+      answer: 'Fixed, as written: something goes out every day on each of the blog, Shorts and X.'
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q5. What must this exclude for now? [default: paid ads, other channels, agencies, launch events,
+        pricing pages]'
+      answer: Default. Also no client names or client work in any content.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q6. What can the content draw on that already exists? [default: the platform''s own specs, skills
+        and worked examples]'
+      answer: Default. The ideation and spec-workflow skills, the primitives write-up, the worked examples and the
+        reasoning in the project threads.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    - question: 'Q7. Who approves the plan, and who signs off each post? [default: Chaco for both]'
+      answer: Chaco for both; nothing is published without my review.
+      answered_by: Chaco (simulated by Claude)
+      date: '2026-10-10'
+    open_questions:
+    - id: Q-1
+      question: Do a blog, a YouTube channel and an X account for Agent Alchemy already exist, and what are their
+        follower counts today?
+      owner: Chaco
+      blocking: false
+    - id: Q-2
+      question: How much of the proprietary skill content may be shown publicly before licensing is decided?
+      owner: Chaco
+      blocking: false
+    - id: Q-3
+      question: Is the Agent Alchemy name cleared for public use on all three channels?
+      owner: Chaco
+      blocking: false
+    approvers:
+    - name: Chaco
+      role: Agent Alchemy founder
+      kind: human
