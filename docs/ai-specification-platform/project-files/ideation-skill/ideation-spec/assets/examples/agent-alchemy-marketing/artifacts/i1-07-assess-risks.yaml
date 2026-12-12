@@ -1,0 +1,80 @@
+apiVersion: specs.platform/v1alpha1
+kind: RiskAssessment
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: assess-risks
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  spec:
+    assumptions:
+    - id: ASM-1
+      statement: One sitting a week yields enough material for 7 blog posts, 7 Shorts and 7 X posts
+      risk_if_wrong: high
+      validation: Time the first two weekly sittings and count usable pieces
+      status: untested
+    - id: ASM-2
+      statement: With drafting agents, a daily post on all three channels fits in 5 hours a week
+      risk_if_wrong: high
+      validation: Log hours per channel for the first two weeks
+      status: untested
+    - id: ASM-3
+      statement: The target developers and product leaders are reachable on X and YouTube Shorts
+      risk_if_wrong: medium
+      validation: Compare follows, replies and clicks by channel at week 4
+      status: untested
+    - id: ASM-4
+      statement: Showing real spec runs is interesting enough to follow
+      risk_if_wrong: medium
+      validation: Engagement on run-based posts versus opinion posts at week 4
+      status: untested
+    risks:
+    - id: RSK-1
+      category: delivery
+      description: Daily output on three channels exceeds 5 hours a week and the cadence collapses within weeks
+      likelihood: high
+      impact: high
+      mitigation: Track hours from day 1; cut cadence before cutting quality
+    - id: RSK-2
+      category: ethical
+      description: Heavily AI-drafted daily posts read as filler and erode trust (ACT-6)
+      likelihood: medium
+      impact: high
+      mitigation: Founder edits every post; say plainly when content is AI-assisted; prefer fewer real posts
+    - id: RSK-3
+      category: compliance
+      description: Publishing proprietary skill content or breaking a channel's AI-content disclosure rules
+      likelihood: low
+      impact: high
+      mitigation: CON-4; check each channel's rules before the first post
+    - id: RSK-4
+      category: privacy
+      description: A client name or client detail slips into a post
+      likelihood: low
+      impact: high
+      mitigation: Exclusion in scope; sign-off checklist item
+    - id: RSK-5
+      category: value
+      description: Content attracts general AI enthusiasts rather than the developers and product leaders who could
+        become design partners
+      likelihood: medium
+      impact: medium
+      mitigation: Track who engages and who asks for conversations (OUT-4)
+    - id: RSK-6
+      category: adoption
+      description: Shorts get little reach for a new channel with no history
+      likelihood: medium
+      impact: medium
+      mitigation: Review at week 4 and drop or reshape the weakest channel
+    sensitive_information:
+      present: true
+      categories:
+      - Unreleased platform roadmap
+      - Proprietary skill content
+      - Client names and work
+      handling: Describe the platform's ideas, not its proprietary files verbatim; never name clients; founder sign-off
+        on every post.

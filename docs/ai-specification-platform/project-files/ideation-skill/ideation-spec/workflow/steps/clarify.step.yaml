@@ -1,0 +1,40 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: clarify, version: 1.0.0, title: Clarify with the humans }
+spec:
+  responsibility: Ask the people who own the idea the questions whose answers most change it, and record their answers.
+  executor: either
+  inputs:
+    - { step: capture-idea, use: the idea and its classification }
+    - { step: refine, required: false, use: on a loop, the questions the refinement plan raised }
+  output:
+    kind: ClarificationLog
+    owns: [spec.clarifications, spec.open_questions, spec.approvers]
+  instructions: |
+    Ask at most 7 questions per round, highest impact first, each with a default in brackets so the human can reply
+    "defaults". Never ask how. Record every answer in spec.clarifications with answered_by and date. Unanswered items
+    become open questions; mark blocking: true when the answer could flip go/no-go. Record who approves in spec.approvers.
+    Add initiative-type probes: modernization (preserve, retire, change; end-of-life dates; operators), feature (flows and
+    users touched; usage and support data; who loses something), new product (earliest adopter; what they give up).
+    On a loop, ask the refinement plan's questions first.
+  questions:
+    - What are we trying to build, plan, improve, or decide?
+    - Who is the work for? Who pays, uses, approves, operates, or could be harmed?
+    - What problem does it solve, and how do we know it is real?
+    - Why does it matter, and why now? What happens if we do nothing?
+    - What should exist when the work is complete?
+    - What must be included? What must be excluded?
+    - When does the problem occur, when is this needed, and what is it worth?
+    - Where does it happen (channels, places, systems, jurisdictions, teams)?
+    - What constraints are fixed?
+    - What assumptions are we making?
+    - What risks should be reviewed?
+    - What information is sensitive or should be protected?
+    - What final artifact should AI help produce?
+    - Who needs to approve the result?
+    - What do people use today instead, including doing nothing?
+  checks:
+    - { name: answers-recorded, type: min_items, path: spec.clarifications, min: 1 }
+    - { name: approver-named, type: min_items, path: spec.approvers, min: 1 }
+  human_review: required
+  references: [references/clarifying-questions.md]

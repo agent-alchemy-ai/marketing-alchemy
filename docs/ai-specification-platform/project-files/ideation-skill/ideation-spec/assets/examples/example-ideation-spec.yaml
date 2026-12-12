@@ -1,0 +1,254 @@
+# Worked example: the ideation phase of the AI Specification Platform, specified with its own skill.
+# Evidence and numbers marked as assumptions are illustrative and must be validated.
+apiVersion: specs.platform/v1alpha1
+kind: IdeationSpec
+metadata:
+  id: IDEA-2026-0001
+  title: Ideation specs as the origin of every initiative
+  version: 0.2.0
+  status: in-review
+  initiative_type: new-product
+  created: 2026-10-09
+  updated: 2026-10-09
+  owner: { name: Chaco, role: Platform founder, kind: human }
+  authors:
+    - { name: Chaco, role: Platform founder, kind: human }
+    - { name: Ideation facilitator, role: AI assistant, kind: agent }
+  sensitivity: internal
+  tags: [ideation, prd, spec-primitive]
+  lineage: { parent_spec: null, supersedes: null, related: [] }
+
+spec:
+  summary:
+    rough_idea: |
+      Ideation is typically the beginning of a software project or a new feature. It is the most important
+      driver and the one specification most developers or product owners spend the least time on. Drive a
+      specific prompt or skill that covers the who, what, why, when and where without the how, plus
+      constraints, actors and their value proposition, a comparison with existing features or competitors,
+      and an evaluation proving the idea is valuable and valid before moving forward.
+    trying_to: build
+    one_liner: Every initiative on the platform starts from an evaluated, human-approved ideation spec that later phases build on and are judged against.
+    problem_statement: >-
+      Product owners and developers starting an initiative skip or rush ideation because it has no structure
+      or payoff, which causes later phases and AI assistants to work from vague intent, build the wrong
+      thing, and leave nothing to judge outputs against.
+
+  why:
+    problem_evidence:
+      - { id: EV-1, claim: "Ideation is the specification teams spend the least time on, despite driving everything after it", type: expert-opinion, strength: moderate, source: Chaco's experience leading software projects }
+      - { id: EV-2, claim: Practitioner guidance for AI-assisted planning recommends asking clarifying questions before drafting and keeping humans responsible for decisions, type: market-research, strength: moderate, source: Annotated AI planning handbook pages shared in the project thread }
+      - { id: EV-3, claim: Spec-driven tooling that emerged in 2025 treats the what and why as the input to AI coding agents, type: competitor, strength: moderate, source: "https://developer.microsoft.com/blog/spec-driven-development-spec-kit/" }
+      - { id: EV-4, claim: Initiatives that start without an approved ideation spec need more rework in later phases, type: assumption, strength: weak, source: To be measured on the first platform pilots }
+    cost_of_inaction: >-
+      Each initiative keeps starting from a chat message or a ticket title. AI assistants fill the gaps with
+      plausible guesses, rework appears in requirements and build, and there is no agreed definition of
+      success to evaluate AI outputs against.
+    strategic_alignment: Makes specifications a the durable platform primitive that governs agents, skills, tools, context, artifacts and events; ideation is the root of every spec lineage.
+    desired_outcomes:
+      - { id: OUT-1, outcome: "Initiatives enter requirements with an approved, evaluated origin spec", metric: share of initiatives with an approved ideation spec before requirements, baseline: 0%, target: 90%, timeframe: first two quarters after launch }
+      - { id: OUT-2, outcome: Weak ideas are stopped or reshaped before investment, metric: share of ideation gates ending in revise or no-go, baseline: unknown, target: 20 to 40 percent, timeframe: first two quarters }
+      - { id: OUT-3, outcome: Later phases can be judged against ideation intent, metric: share of downstream specs that trace to ideation IDs, baseline: 0%, target: 95%, timeframe: first two quarters }
+
+  who:
+    actors:
+      - id: ACT-1
+        name: Product owner
+        type: primary
+        description: Person accountable for a product, modernization or feature, often time-poor and pressed to start building.
+        size_or_reach: Every initiative has one
+        jobs: ["When a new idea lands, I want to turn it into something the team and AI can act on, so the right thing gets built"]
+        pains: [Blank-page start, Stakeholders disagree late about scope, AI assistants invent requirements]
+        gains: [A shareable origin PRD in one sitting, Confidence the idea is worth it before committing people]
+        wants: [A prompt that asks the right questions, A PRD template that is not a chore]
+        value_proposition: For product owners who must turn rough ideas into direction, the ideation spec is a guided, evaluated origin document that makes a go or no-go decision defensible in one sitting, unlike blank PRD templates or ad hoc chat prompts.
+        benefits: [Origin PRD drafted in under two hours of human time, Fewer late scope disputes]
+        current_alternative: Slide decks, tickets, a blank PRD template, or a chat with an assistant
+      - id: ACT-2
+        name: Developer or tech lead
+        type: secondary
+        description: Consumes the ideation output to plan delivery and to brief AI coding agents.
+        jobs: [Understand what to build and why before deciding how]
+        pains: [Requirements that already dictate a solution, Unclear success criteria]
+        gains: [Clear exclusions, Explicit deferred how questions]
+        wants: [Less ambiguity at kickoff]
+        value_proposition: For developers who receive new work, the ideation spec states the intent, boundaries and success measures without prescribing the solution, unlike tickets that mix requirements and design.
+        benefits: [Design starts from explicit intent and open how questions]
+      - id: ACT-3
+        name: Approver or sponsor
+        type: approver
+        description: Funds or authorizes the initiative and owns the go or no-go decision.
+        jobs: [Decide which ideas get investment]
+        pains: [Decisions made on enthusiasm rather than evidence]
+        gains: ["A scored, comparable gate result across ideas"]
+        value_proposition: For sponsors deciding where to invest, the gate gives a comparable, evidence-graded recommendation with a recorded human decision.
+      - id: ACT-4
+        name: Downstream platform agents
+        type: agent
+        description: Requirements, design, build and evaluation agents that consume the approved spec.
+        jobs: [Read intent in a predictable structure, Trace outputs to the outcomes and actors they serve]
+        pains: [Free-form prose that must be re-interpreted every phase]
+        gains: [Stable IDs and a validated structure]
+        value_proposition: For platform agents, the ideation spec is a validated, machine-readable contract with stable trace IDs.
+      - id: ACT-5
+        name: Teams who prefer to start building
+        type: negative
+        description: People who experience a mandatory ideation step as overhead.
+        jobs: [Start delivering quickly]
+        pains: [Process that feels like paperwork]
+        gains: [A short path for small changes]
+        value_proposition: For teams eager to build, a proportionate ideation step that is quick for small ideas and catches bad ones before they waste effort.
+
+  what:
+    capabilities:
+      - { id: CAP-1, statement: A product owner can turn a rough idea into a clarified ideation spec through guided questions with suggested defaults, actors: [ACT-1], outcome_refs: [OUT-1], priority: must }
+      - { id: CAP-2, statement: "A product owner can compare the idea against existing features, alternatives and doing nothing from the actor's point of view", actors: [ACT-1, ACT-3], outcome_refs: [OUT-2], priority: must }
+      - { id: CAP-3, statement: "An approver can see a scored, evidence-graded gate recommendation and record a decision with rationale", actors: [ACT-3], outcome_refs: [OUT-2], priority: must }
+      - { id: CAP-4, statement: Downstream agents and people can rely on stable trace IDs and a validated structure from the approved spec, actors: [ACT-2, ACT-4], outcome_refs: [OUT-3], priority: must }
+      - { id: CAP-5, statement: A team can take a lighter path for small features while keeping the same structure, actors: [ACT-5, ACT-1], outcome_refs: [OUT-1], priority: should }
+    inclusions:
+      - { id: INC-1, statement: "New products, modernizations and features", because: "Every initiative type needs an origin spec before requirements", refs: [OUT-1], decided_by: { name: Chaco, role: Platform founder, kind: human }, date: '2026-10-09' }
+      - { id: INC-2, statement: "Clarifying questions, landscape comparison, evaluation gate, human decision, origin PRD", because: "These are what stop weak ideas and give later phases something to be judged against", refs: [OUT-2, OUT-3], decided_by: { name: Chaco, role: Platform founder, kind: human }, date: '2026-10-09' }
+    exclusions:
+      - { id: EXC-1, statement: "Requirements detail, acceptance tests and design decisions, which belong to later phases", because: "Naming the how now anchors the team on a solution before the problem is proven", refs: [CON-1], decided_by: { name: Chaco, role: Platform founder, kind: human }, date: '2026-10-09' }
+      - { id: EXC-2, statement: "Choosing technologies, vendors or models", because: "A technology choice is a how; it belongs to design", refs: [CON-1], decided_by: { name: Chaco, role: Platform founder, kind: human }, date: '2026-10-09' }
+      - { id: EXC-3, statement: "Portfolio prioritization: ranking one idea against the others", because: "The gate judges one idea against its own why; ranking ideas against each other is a separate decision", refs: [OUT-2], decided_by: { name: Chaco, role: Platform founder, kind: human }, date: '2026-10-09' }
+    done_state: Any initiative on the platform has an approved ideation spec and a rendered origin PRD, and the next phase's spec points back to it by ID.
+    final_artifacts: [ideation spec, origin PRD, landscape matrix]
+
+  when:
+    why_now: AI assistants now generate requirements and code quickly, so vague intent turns into wrong output faster than before; the platform is defining its spec primitives now.
+    trigger_moments: [A new product idea, A modernization is proposed because of cost or end-of-life, A feature request arrives from customers or sales]
+    target_window: Before the platform's first pilot initiatives
+    deadlines: []
+    appetite: A few weeks of founder time for the first version
+
+  where:
+    contexts: [Start of every platform workflow, Product owners working alone or in a workshop, Review meetings with approvers]
+    existing_systems: [AI Specification Platform project workspace]
+    jurisdictions: []
+    organizational_scope: Any team using the platform
+
+  constraints:
+    - { id: CON-1, type: business, statement: The ideation step must not require the how; design choices are deferred, source: Platform principle set by Chaco, negotiable: false }
+    - { id: CON-2, type: organizational, statement: A human makes and records the gate decision, source: Human-in-the-loop principle, negotiable: false }
+    - { id: CON-3, type: technical-boundary, statement: The spec must be machine-readable and validatable so other platform primitives can consume it, source: Specs-as-primitive principle, negotiable: false }
+
+  assumptions:
+    - { id: ASM-1, statement: Product owners will spend one to two focused hours on ideation if it produces a usable PRD, risk_if_wrong: high, validation: Time three pilot initiatives end to end, status: untested }
+    - { id: ASM-2, statement: A scored gate changes decisions rather than rubber-stamping them, risk_if_wrong: high, validation: Track the share of revise and no-go outcomes and approver overrides on pilots, status: untested }
+    - { id: ASM-3, statement: Downstream phases will actually use the trace IDs, risk_if_wrong: medium, validation: Check traceability on the first requirements specs, status: untested }
+
+  risks:
+    - { id: RSK-1, category: adoption, description: The step feels like paperwork and teams bypass it, likelihood: medium, impact: high, mitigation: Defaults on every question and a light path for small features (CAP-5) }
+    - { id: RSK-2, category: value, description: Gate scores become a ritual that every idea passes, likelihood: medium, impact: medium, mitigation: "Independent evaluator, hard gates, monitor pass rate (OUT-2)" }
+    - { id: RSK-3, category: ethical, description: AI-fabricated evidence or competitor claims mislead approvers, likelihood: medium, impact: high, mitigation: "Typed evidence, verified flags, validator warnings, human review" }
+    - { id: RSK-4, category: usability, description: Too many questions overwhelm the product owner, likelihood: medium, impact: medium, mitigation: Rounds of at most seven questions ordered by impact }
+    - { id: RSK-5, category: viability, description: Teams already invested in other spec-driven toolkits see no reason to switch, likelihood: medium, impact: medium, mitigation: Keep the format open and exportable as Markdown }
+
+  sensitive_information:
+    present: true
+    categories: [Unreleased product strategy, Customer names in evidence]
+    handling: Default sensitivity internal; describe customers by segment, not name, unless the spec is confidential.
+
+  landscape:
+    existing_features: []
+    alternatives:
+      - { name: Do nothing (ad hoc chat prompts and tickets), type: do-nothing, strengths: [No overhead], weaknesses: [Vague intent, Nothing to evaluate against], verified: true }
+      - { name: Blank PRD templates, type: substitute, strengths: [Familiar], weaknesses: [No guidance, No gate, Mixes what and how], verified: true }
+      - { name: GitHub Spec Kit, type: indirect-competitor, strengths: [Open source, Clarify-before-plan flow, Focus on what and why], weaknesses: [Begins at the feature specification; no explicit value or competitor evaluation gate observed], source: "https://developer.microsoft.com/blog/spec-driven-development-spec-kit/", verified: true }
+      - { name: Spec-driven AI IDEs, type: indirect-competitor, strengths: [Requirements generated inside the coding tool], weaknesses: [Start from requirements rather than idea validation], source: To be cited, verified: false }
+      - { name: AI PRD writing assistants, type: indirect-competitor, strengths: [Fast prose drafts], weaknesses: [Prose not a validated contract; gate and traceability unclear], source: To be cited, verified: false }
+    differentiation: The only option observed so far that treats ideation as a validated, evaluated, human-approved specification whose IDs later phases and evaluators trace to, rather than a prose document or a coding-tool input.
+
+  success_criteria:
+    - { id: SC-1, statement: Pilot initiatives reach an approved ideation spec, measure: approved specs divided by pilot initiatives, threshold: at least 90 percent, outcome_ref: OUT-1, evaluator: metric }
+    - { id: SC-2, statement: The gate sometimes says no, measure: share of revise or no-go outcomes on pilots, threshold: between 20 and 40 percent, outcome_ref: OUT-2, evaluator: metric }
+    - { id: SC-3, statement: Requirements specs trace to ideation IDs, measure: share of requirement items citing a CAP or SC identifier, threshold: at least 95 percent, outcome_ref: OUT-3, evaluator: llm-judge }
+    - { id: SC-4, statement: Product owners find the step worth it, measure: post-pilot rating from product owners, threshold: average 4 of 5 or higher, outcome_ref: OUT-1, evaluator: human }
+
+  approvers:
+    - { name: Chaco, role: Platform founder, kind: human }
+
+  open_questions:
+    - { id: Q-1, question: "Which three initiatives will pilot the ideation step?", owner: Chaco, blocking: false }
+    - { id: Q-2, question: "Should small features use a reduced field set, and where is the threshold?", owner: Chaco, blocking: false }
+
+  clarifications:
+    - { question: "What must ideation exclude?", answer: The how, answered_by: Chaco, date: 2026-10-09 }
+    - { question: "Who decides at the gate?", answer: "A human; AI recommends", answered_by: Chaco, date: 2026-10-09 }
+
+glossary:
+  - id: TERM-initiative
+    text: initiative
+    part: noun
+    role: object
+    definition: A new product, a modernization or a feature that a team proposes to start; one initiative gets one ideation spec.
+    examples: [a new partner portal, retiring the legacy billing system, bulk export for invoices]
+    counter_examples: [a bug fix, a dependency upgrade with no change in behaviour]
+    w:
+      who: { status: answered, answer: Proposed by a product owner; approved by the named approver., answered_by: Chaco, date: '2026-10-09' }
+      what: { status: answered, answer: One of three types (new product, modernization, feature)., answered_by: Chaco, date: '2026-10-09' }
+      when: { status: answered, answer: Starts when someone asks for work that changes what users can do., answered_by: Chaco, date: '2026-10-09' }
+    used_by: [CAP-5, SC-1]
+    status: defined
+  - id: TERM-approved
+    text: approved
+    aliases: [human-approved]
+    part: qualifier
+    role: qualifier
+    definition: A named human recorded approved or approved-with-conditions in the spec's approval section.
+    w:
+      who: { status: answered, answer: The approver named in spec.approvers; never an agent., answered_by: Chaco, date: '2026-10-09' }
+      what: { status: answered, answer: approved or approved-with-conditions; revise and rejected do not count., answered_by: Chaco, date: '2026-10-09' }
+    used_by: [SC-1, CON-2]
+    status: defined
+  - id: TERM-spec
+    text: spec
+    aliases: [ideation spec, specs]
+    part: noun
+    role: object
+    definition: A versioned, schema-validated document that states desired state and governs the work done against it.
+    inherited_from: Agent Alchemy platform language (platform/primitives.md)
+    w:
+      what: { status: answered, answer: The Specification primitive., answered_by: Chaco, date: '2026-10-09' }
+    used_by: [CAP-1, CAP-4, OUT-1, CON-3]
+    status: defined
+  - id: TERM-gate
+    text: gate
+    aliases: [gates, evaluation gate]
+    part: noun
+    role: event
+    definition: The scored evaluation an idea passes before a human decides; it recommends go, go-with-conditions, revise or no-go.
+    inherited_from: ideation domain language (references/evaluation-gate.md)
+    w:
+      who: { status: answered, answer: An evaluator agent scores; a named human decides., answered_by: Chaco, date: '2026-10-09' }
+      what: { status: answered, answer: Nine weighted dimensions plus hard gates., answered_by: Chaco, date: '2026-10-09' }
+    used_by: [CAP-3, OUT-2, SC-2, CON-2]
+    status: defined
+plain_words:
+  words: [acceptance, actor, against, anchors, each, give, its, naming, needs, now, own, problem, proven, ranking, separate, solution, something, stop, type, alternatives, any, assistants, average, back, because, belong, can, cap, causes, choices, choosing, citing, clarified, clarifying, compare, comparison, consume, decision, defaults, deferred, design, detail, divided, doing, ending, enter, evaluated, evaluation, evidence-graded, existing, features, find, guided, higher, human, id, ideas, ideation, identifier, intent, investment, items, judged, keeping, landscape, later, launch, leave, lighter, machine-readable, makes, many, models, modernizations, must, new, no-go, origin, outcomes, outputs, path, payoff, people, percent, phases, pilot, point, portfolio, post-pilot, prd, primitives, prioritization, quarters, questions, rating, rationale, reach, recommendation, record, rely, rendered, require, requirements, reshaped, revise, rough, rush, says, sc, scored, see, share, skip, small, sometimes, stable, step, stopped, structure, suggested, take, technologies, tests, thing, trace, turn, unknown, vague, validated, validatable, vendors, view, weak, while, worth, wrong]
+  confirmed_by: { name: Chaco, role: Platform founder, kind: human }
+  date: '2026-10-09'
+evaluation:
+  gate: ideation-gate/v1
+  evaluated_by: [{ name: Ideation evaluator, role: AI assistant, kind: agent }]
+  date: 2026-10-09
+  scores:
+    problem_validity:   { score: 3, rationale: Expert observation and practitioner guidance support the problem but there is no measured data yet, evidence_refs: [EV-1, EV-2, EV-3] }
+    value:              { score: 3, rationale: Benefits are clear and outcomes have targets but none is measured, evidence_refs: [OUT-1, OUT-2, OUT-3, ACT-1] }
+    actor_clarity:      { score: 5, rationale: "Primary, secondary, approver, agent and negative actors each have jobs, pains, gains and a value proposition", evidence_refs: [ACT-1, ACT-2, ACT-3, ACT-4, ACT-5] }
+    differentiation:    { score: 3, rationale: Clear against do-nothing and templates; two competitor rows are unverified, evidence_refs: [CAP-3, CAP-4] }
+    viability:          { score: 4, rationale: Directly serves the platform strategy with a small appetite, evidence_refs: [CON-3] }
+    feasibility_signal: { score: 4, rationale: Nothing known blocks it within constraints; comparable spec-driven tools exist, evidence_refs: [EV-3] }
+    risk_posture:       { score: 4, rationale: "Adoption, value, usability, viability and ethical risks named with mitigations", evidence_refs: [RSK-1, RSK-2, RSK-3, RSK-4, RSK-5] }
+    strategic_fit:      { score: 5, rationale: Ideation is the root of the spec-as-primitive strategy with a strong why-now, evidence_refs: [OUT-3] }
+    spec_quality:       { score: 4, rationale: Complete and traceable; competitor sources still to be cited, evidence_refs: [SC-1, SC-2, SC-3, SC-4] }
+
+handoff:
+  next_phase: experiment
+  outputs: [ideation-spec.yaml, origin-prd.md, landscape matrix]
+  must_preserve: [OUT-1, OUT-2, OUT-3, ACT-1, ACT-3, ACT-4, CAP-1, CAP-2, CAP-3, CAP-4, CON-1, CON-2, CON-3, SC-1, SC-2, SC-3, SC-4]
+  next_phase_questions:
+    - How should the platform store, version and resolve specs by ID?
+    - How should the clarify loop run across chat, documents and workshops?
+    - Which evaluator setup gives independent gate scoring?

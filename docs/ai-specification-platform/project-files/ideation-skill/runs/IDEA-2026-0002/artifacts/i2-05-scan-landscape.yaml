@@ -1,0 +1,78 @@
+apiVersion: specs.platform/v1alpha1
+kind: LandscapeAnalysis
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: scan-landscape
+  iteration: 2
+  created: '2026-10-10T16:55:24+00:00'
+  produced_by:
+    name: specflow
+    role: carry forward
+    kind: agent
+  carried_forward: true
+content:
+  spec:
+    landscape:
+      existing_features:
+      - name: The platform's own worked examples
+        description: IDEA-2026-0001 and the customer-onboarding example already show spec workflows end to end
+        gap: Written for people inside the project, not shaped for any public channel
+      alternatives:
+      - name: Do nothing (build first, market at launch)
+        type: do-nothing
+        strengths:
+        - All time goes to building
+        weaknesses:
+        - No audience or design partners at launch
+        - The story is told by others first
+        verified: true
+        source: Clarify Q1 and EV-3
+      - name: Post when inspired
+        type: substitute
+        strengths:
+        - No planning overhead
+        weaknesses:
+        - Inconsistent presence, the pattern EV-2 describes
+        - No way to tell what is working
+        verified: true
+        source: EV-2
+      - name: Weekly questions-to-content routine from the book
+        type: substitute
+        strengths:
+        - Simple weekly rhythm
+        - Grounded in real audience questions
+        weaknesses:
+        - Assumes a stream of customer questions that a pre-launch product does not have yet
+        verified: true
+        source: Agentic Specification Systems, page photographed with the note
+      - name: AI clip repurposing services (for example Opus Clip)
+        type: indirect-competitor
+        strengths:
+        - Turn one long recording into many short vertical clips
+        weaknesses:
+        - Need a long recording to start from
+        - Clips still need founder review for accuracy
+        verified: true
+        source: https://www.opus.pro/blog/youtube-shorts-at-scale
+      - name: Social scheduling and drafting services (for example Typefully)
+        type: indirect-competitor
+        strengths:
+        - Draft and queue X posts and threads ahead of time
+        weaknesses:
+        - Schedule what exists; do not decide what to say
+        verified: true
+        source: https://typefully.com/schedule-threads-posts
+      - name: Hire a freelancer or agency
+        type: build-vs-buy
+        strengths:
+        - Frees founder time
+        weaknesses:
+        - Excluded for now (clarify Q5)
+        - Outsiders cannot yet speak for an unreleased platform
+        verified: true
+        source: Clarify Q5
+      differentiation: 'The plan is itself an Agent Alchemy specification: each week''s content is drafted from
+        the platform''s real specs and runs, and the planning artifacts are themselves publishable. The tools above
+        help produce or schedule posts; none decides what to say or ties each post to real work, so they are complements,
+        not substitutes.'

@@ -1,0 +1,23 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: evaluate, version: 1.0.0, title: Evaluate validity and value }
+spec:
+  responsibility: Score the idea against the ideation gate and recommend go, go-with-conditions, revise or no-go.
+  executor: agent
+  inputs:
+    - { step: define-success, use: the assembled subject is the thing evaluated }
+  output:
+    kind: GateEvaluation
+    owns: [evaluation]
+  instructions: |
+    Act as an independent evaluator, ideally a fresh context or a different model from the author
+    (assets/prompts/ideation-gate-evaluator.md). Score the nine dimensions 0 to 5 with a one-sentence rationale citing IDs,
+    preferring the lower score when unsure. Then run scripts/ideation.py score on the subject and copy its result
+    (weighted score, hard gates, recommendation, conditions) into evaluation.result. Record yourself in evaluated_by
+    with kind agent. You recommend; you do not decide.
+  checks:
+    - { name: gate-scored, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py score {subject}" }
+    - { name: recommendation, type: required, paths: [evaluation.result.recommendation] }
+  human_review: none
+  allow_carry: false
+  references: [references/evaluation-gate.md, assets/prompts/ideation-gate-evaluator.md]

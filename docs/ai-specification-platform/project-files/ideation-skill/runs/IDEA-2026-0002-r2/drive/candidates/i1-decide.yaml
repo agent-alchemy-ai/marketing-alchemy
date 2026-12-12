@@ -1,0 +1,29 @@
+apiVersion: specs.platform/v1alpha1
+kind: Decision
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: decide
+  iteration: 1
+  produced_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+content:
+  approval:
+    decision: revise
+    decided_by:
+      name: Chaco (simulated by Claude)
+      role: Agent Alchemy founder
+      kind: human
+    date: '2026-10-10'
+    rationale: The gate says revise and I agree. Daily posts on three channels inside 5 hours means about 14 minutes
+      a piece, 'daily' means two different things in the spec, and none of the boundaries says why it is there.
+      Pin the words down and give every boundary its why, then approve.
+    conditions:
+    - 'Resolve TERM-daily: CON-1 (5 hours) cannot hold 21 pieces a week; choose what stays daily'
+    - Say whether daily means calendar days or working days (CON-6 against the daily-slot trigger)
+    - 'Answer the open term questions: post, design-partner conversation, marketing hours, followers, sign-off'
+    - Rewrite the capabilities, constraints and success criteria in the defined terms
+    - Give every inclusion and exclusion its why, and let me decide each one at the scope review
+    - Pin down sample, client, proprietary skill content and one sitting

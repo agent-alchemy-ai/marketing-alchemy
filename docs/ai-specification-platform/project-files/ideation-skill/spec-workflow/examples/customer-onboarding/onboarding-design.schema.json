@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OnboardingDesign",
+  "description": "Subject spec for designing a customer onboarding process (a non-software workflow).",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "const": "OnboardingDesign" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "version", "status"],
+      "properties": {
+        "id": { "type": "string" }, "version": { "type": "string" }, "status": { "type": "string" },
+        "title": { "type": "string" },
+        "owner": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" }, "role": { "type": "string" }, "kind": { "enum": ["human", "agent"] } } }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "properties": {
+        "purpose": { "type": "object", "required": ["statement", "outcomes"], "properties": { "statement": { "type": "string" }, "outcomes": { "type": "array", "minItems": 1, "items": { "type": "string" } } } },
+        "customer": { "type": "object", "required": ["segments"], "properties": { "segments": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["name", "needs"], "properties": { "name": { "type": "string" }, "needs": { "type": "array", "items": { "type": "string" } } } } } } },
+        "information": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["item", "why", "sensitive"], "properties": { "item": { "type": "string" }, "why": { "type": "string" }, "sensitive": { "type": "boolean" } } } },
+        "steps": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["id", "name", "owner"], "properties": { "id": { "type": "string" }, "name": { "type": "string" }, "owner": { "enum": ["customer", "staff"] } } } },
+        "automation": { "type": "array", "items": { "type": "object", "required": ["step", "mode", "reason"], "properties": { "step": { "type": "string" }, "mode": { "enum": ["automated", "human-reviewed", "manual"] }, "reason": { "type": "string" } } } },
+        "customer_checklist": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "staff_workflows": { "type": "array", "minItems": 1, "items": { "type": "object", "required": ["name", "tasks"], "properties": { "name": { "type": "string" }, "tasks": { "type": "array", "items": { "type": "string" } } } } }
+      }
+    },
+    "review": {
+      "type": "object",
+      "required": ["findings", "next"],
+      "properties": {
+        "findings": { "type": "array", "items": { "type": "object", "required": ["kind", "note"], "properties": { "kind": { "enum": ["missing-step", "risk", "unclear-instruction", "ok"] }, "note": { "type": "string" } } } },
+        "next": { "type": "string", "description": "end, or the step id to revisit" }
+      }
+    }
+  }
+}

@@ -1,0 +1,731 @@
+apiVersion: specs.platform/v1alpha1
+kind: IdeationSpec
+metadata:
+  id: IDEA-2026-0002
+  version: 0.2.0
+  status: approved-with-conditions
+  title: Initial marketing for Agent Alchemy on a founder's limited time
+  initiative_type: new-product
+  created: '2026-10-10'
+  updated: '2026-10-10'
+  owner:
+    name: Chaco
+    role: Agent Alchemy founder
+    kind: human
+  authors:
+  - name: Chaco
+    role: Agent Alchemy founder
+    kind: human
+  - name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  sensitivity: internal
+  tags:
+  - marketing
+  - content
+  - go-to-market
+  - agent-alchemy
+  - dogfood
+  lineage:
+    parent_spec: null
+    supersedes: null
+    related:
+    - IDEA-2026-0001
+    decisions:
+    - PDR-IDEA-2026-0002-001
+    - PDR-IDEA-2026-0002-002
+spec:
+  summary:
+    rough_idea: 'Idea: Limited time to create content. Need to start initial marketing initiatives for Agent Alchemy
+
+      (blog, YouTube shorts, X); daily posts.
+
+      '
+    trying_to: plan
+    one_liner: Start a sustainable stream of Agent Alchemy content on a blog, YouTube Shorts and X that a time-poor
+      founder can keep up every day.
+    problem_statement: The Agent Alchemy founder struggles to start marketing the platform because there is little
+      time left after building it, which causes the product to stay invisible to the developers and product leaders
+      it is for.
+  clarifications:
+  - question: 'Q1. What result do you want from the first 90 days of marketing? [default: an audience that knows
+      Agent Alchemy exists, plus a few teams willing to try it]'
+    answer: 'Default, made concrete: about 200 new followers or subscribers across the three channels and 5 conversations
+      with teams who might become design partners.'
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q2. Who is the content for? [default: developers and tech leads already using AI coding agents, and
+      the product owners who brief them]'
+    answer: Default. Primary readers are developers and tech leads frustrated that AI agents build the wrong thing
+      from vague prompts; second are product owners and engineering managers.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q3. How much time per week can you actually give to marketing? [default: 5 hours]'
+    answer: 5 hours a week, firm. Building the platform comes first.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q4. Is ''daily posts'' a fixed rule or a wish for consistent presence? [default: fixed, as written]'
+    answer: 'Fixed, as written: something goes out every day on each of the blog, Shorts and X.'
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q5. What must this exclude for now? [default: paid ads, other channels, agencies, launch events,
+      pricing pages]'
+    answer: Default. Also no client names or client work in any content.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q6. What can the content draw on that already exists? [default: the platform''s own specs, skills
+      and worked examples]'
+    answer: Default. The ideation and spec-workflow skills, the primitives write-up, the worked examples and the
+      reasoning in the project threads.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q7. Who approves the plan, and who signs off each post? [default: Chaco for both]'
+    answer: Chaco for both; nothing is published without my review.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q8 (refinement). With 5 hours a week, what must stay daily, and what can be weekly? [default: X daily;
+      2 Shorts a week; 1 blog post every 2 weeks]'
+    answer: Default. X stays daily because it is the cheapest daily touch; two Shorts a week; one blog post every
+      two weeks. This replaces the Q4 answer.
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  - question: 'Q9 (refinement). Is one recording sitting a week realistic for you? [default: yes, 90 minutes on
+      Monday]'
+    answer: 'Yes, 90 minutes on Monday mornings: record one walkthrough of the week''s platform work, which the
+      Shorts, X posts and the next blog post are cut from.'
+    answered_by: Chaco (simulated by Claude)
+    date: '2026-10-10'
+  open_questions:
+  - id: Q-1
+    question: Do a blog, a YouTube channel and an X account for Agent Alchemy already exist, and what are their
+      follower counts today?
+    owner: Chaco
+    blocking: false
+  - id: Q-2
+    question: How much of the proprietary skill content may be shown publicly before licensing is decided?
+    owner: Chaco
+    blocking: false
+  - id: Q-3
+    question: Is the Agent Alchemy name cleared for public use on all three channels?
+    owner: Chaco
+    blocking: false
+  approvers:
+  - name: Chaco
+    role: Agent Alchemy founder
+    kind: human
+  why:
+    problem_evidence:
+    - id: EV-1
+      claim: The founder has limited time to create content while building the platform
+      type: observation
+      strength: strong
+      source: Chaco's handwritten note, 2026-10-10; 5 hours a week confirmed in clarify Q3
+    - id: EV-2
+      claim: Small teams publish inconsistently when they lack a simple weekly process for turning questions into
+        content
+      type: market-research
+      strength: moderate
+      source: Agentic Specification Systems, page photographed with the note (the book's own marketing example)
+    - id: EV-3
+      claim: Agent Alchemy has no public content stream yet, so the people it is for cannot find it
+      type: observation
+      strength: moderate
+      source: 'Clarify Q1 and Q6: the material exists only inside the project; channel status is open question Q-1'
+    - id: EV-4
+      claim: Developers who use AI coding agents follow practitioners on X and short video
+      type: assumption
+      strength: weak
+      source: To be checked against the first four weeks of channel data
+    cost_of_inaction: The platform keeps maturing in private. When it is ready there is no audience, no design partners
+      and no public record of the thinking behind it, and spec-driven development gets defined by other people's
+      products first.
+    strategic_alignment: Puts the specification-first story in front of the developers and product leaders Agent
+      Alchemy is for, and uses the platform's own workflow to plan it, so the marketing doubles as a demonstration.
+    desired_outcomes:
+    - id: OUT-1
+      outcome: Agent Alchemy keeps a steady public presence
+      metric: share of planned days on which the planned posts went out
+      baseline: 0 (no cadence yet)
+      target: 90 percent
+      timeframe: first 12 weeks
+    - id: OUT-2
+      outcome: Marketing stays within the founder's time
+      metric: founder hours spent on marketing per week
+      baseline: not tracked
+      target: 5 hours or less
+      timeframe: every week of the first 12
+    - id: OUT-3
+      outcome: An audience forms around spec-driven AI work
+      metric: new followers and subscribers across blog, Shorts and X
+      baseline: counts on day 1 (Q-1)
+      target: 200
+      timeframe: 90 days
+    - id: OUT-4
+      outcome: Teams ask to try Agent Alchemy
+      metric: design-partner conversations started from content
+      baseline: 0
+      target: 5
+      timeframe: 90 days
+  when:
+    why_now: The platform's primitives, ideation skill and first worked examples were defined this week, so there
+      is a concrete story to tell, and spec-driven development is an active conversation among developers right
+      now.
+    trigger_moments:
+    - A new skill
+    - example or primitive is finished
+    - Each working day (the daily slot)
+    - A question from a reader or a design partner
+    target_window: 12 weeks starting the week of 2026-10-12
+    deadlines: []
+    appetite: 5 founder hours a week for 12 weeks, set by Chaco
+  who:
+    actors:
+    - id: ACT-1
+      name: Founder-creator
+      type: primary
+      description: Chaco, who builds Agent Alchemy and is the only person who can speak for it, with 5 hours a week
+        for marketing.
+      size_or_reach: One person
+      jobs:
+      - When I finish a piece of the platform, I want it to reach the people it is for, so building it in private
+        does not waste the head start
+      pains:
+      - A blank page every day
+      - Context switching away from building
+      - Not knowing which channel is working
+      gains:
+      - A week of content from one sitting
+      - Visible progress toward design partners
+      wants:
+      - Something that fits around building
+      - Content that shows the real work rather than hype
+      value_proposition: For a founder with five hours a week who must start marketing, the Agent Alchemy content
+        plan is a weekly routine that turns the week's real platform work into posts for three channels. Unlike
+        posting when inspired, it keeps a steady presence without eating build time.
+      benefits:
+      - Daily presence within 5 hours a week
+      - A public record of the platform's thinking
+      current_alternative: Posting occasionally when there is time, or not posting at all
+    - id: ACT-2
+      name: Developer or tech lead using AI coding agents
+      type: secondary
+      description: Engineers who already brief AI agents and see them build the wrong thing from vague prompts.
+      size_or_reach: Large and growing; exact size not measured
+      jobs:
+      - When an agent produces the wrong thing I want a better way to state intent so I stop redoing its work
+      pains:
+      - Vague prompts
+      - Rework
+      - Specs that are either missing or dictate the solution
+      gains:
+      - A concrete pattern they can try this week
+      - Examples from real runs
+      wants:
+      - Short practical posts
+      - No vendor hype
+      value_proposition: For developers whose AI agents build the wrong thing, Agent Alchemy content is a daily,
+        practical feed of specification patterns shown on real runs. Unlike generic AI tips, every post comes from
+        a working spec workflow they can inspect.
+      benefits:
+      - Patterns they can apply immediately
+      - A way to try the platform early
+      current_alternative: Generic prompt-engineering threads and vendor blogs
+    - id: ACT-3
+      name: Product owner or engineering manager
+      type: secondary
+      description: People accountable for what gets built, who brief both people and AI agents.
+      jobs:
+      - When a new initiative starts I want it framed well so teams and agents build the right thing
+      pains:
+      - Ideas start as a chat message
+      - Nothing to judge AI output against
+      gains:
+      - A repeatable ideation and specification practice
+      wants:
+      - Evidence it works on real initiatives
+      value_proposition: For product leaders who start initiatives, Agent Alchemy content shows a repeatable way
+        to turn ideas into evaluated specifications. Unlike PRD templates, it shows the gate and the human decision
+        at work.
+      benefits:
+      - A practice they can pilot
+      - A path to a design-partner conversation
+    - id: ACT-4
+      name: Approver
+      type: approver
+      description: Chaco approves the plan and signs off every post before it goes out.
+      jobs:
+      - Decide what is published under the Agent Alchemy name
+      pains:
+      - Content that overclaims what the platform does
+      gains:
+      - Every post traceable to real work
+      value_proposition: For the approver, each post traces to a real artifact and a recorded sign-off.
+    - id: ACT-5
+      name: Content drafting agents
+      type: agent
+      description: AI agents running Agent Alchemy skills that draft posts, scripts and blog outlines from the week's
+        specs for the founder to edit.
+      jobs:
+      - Draft content from approved source material within brand rules
+      pains:
+      - Source material without clear intent or limits
+      gains:
+      - A content spec with audience
+      - message and exclusions
+      value_proposition: For drafting agents, the content plan is a specification they can be held to.
+    - id: ACT-6
+      name: Readers put off by low-effort AI content
+      type: negative
+      description: People who unfollow or distrust accounts that post generic or obviously machine-written material.
+      jobs:
+      - Filter their feeds for signal
+      pains:
+      - Daily filler
+      - Overclaiming
+      gains:
+      - Fewer
+      - better posts
+      value_proposition: For skeptical readers, every post shows real work and says plainly what is AI-assisted.
+    - id: ACT-7
+      name: Publishing channels
+      type: system
+      description: The blog, YouTube Shorts and X, each with its own format limits, terms and audience behavior.
+      jobs:
+      - Carry the content to readers
+      pains:
+      - Content that ignores the channel's format limits or terms
+      gains:
+      - Content that fits the format and earns engagement
+      value_proposition: Content shaped to each channel's format rather than one post copied everywhere.
+  landscape:
+    existing_features:
+    - name: The platform's own worked examples
+      description: IDEA-2026-0001 and the customer-onboarding example already show spec workflows end to end
+      gap: Written for people inside the project, not shaped for any public channel
+    alternatives:
+    - name: Do nothing (build first, market at launch)
+      type: do-nothing
+      strengths:
+      - All time goes to building
+      weaknesses:
+      - No audience or design partners at launch
+      - The story is told by others first
+      verified: true
+      source: Clarify Q1 and EV-3
+    - name: Post when inspired
+      type: substitute
+      strengths:
+      - No planning overhead
+      weaknesses:
+      - Inconsistent presence, the pattern EV-2 describes
+      - No way to tell what is working
+      verified: true
+      source: EV-2
+    - name: Weekly questions-to-content routine from the book
+      type: substitute
+      strengths:
+      - Simple weekly rhythm
+      - Grounded in real audience questions
+      weaknesses:
+      - Assumes a stream of customer questions that a pre-launch product does not have yet
+      verified: true
+      source: Agentic Specification Systems, page photographed with the note
+    - name: AI clip repurposing services (for example Opus Clip)
+      type: indirect-competitor
+      strengths:
+      - Turn one long recording into many short vertical clips
+      weaknesses:
+      - Need a long recording to start from
+      - Clips still need founder review for accuracy
+      verified: true
+      source: https://www.opus.pro/blog/youtube-shorts-at-scale
+    - name: Social scheduling and drafting services (for example Typefully)
+      type: indirect-competitor
+      strengths:
+      - Draft and queue X posts and threads ahead of time
+      weaknesses:
+      - Schedule what exists; do not decide what to say
+      verified: true
+      source: https://typefully.com/schedule-threads-posts
+    - name: Hire a freelancer or agency
+      type: build-vs-buy
+      strengths:
+      - Frees founder time
+      weaknesses:
+      - Excluded for now (clarify Q5)
+      - Outsiders cannot yet speak for an unreleased platform
+      verified: true
+      source: Clarify Q5
+    differentiation: 'The plan is itself an Agent Alchemy specification: each week''s content is drafted from the
+      platform''s real specs and runs, and the planning artifacts are themselves publishable. The tools above help
+      produce or schedule posts; none decides what to say or ties each post to real work, so they are complements,
+      not substitutes.'
+  what:
+    capabilities:
+    - id: CAP-1
+      statement: 'The founder can keep a steady weekly rhythm: a post on X every day, two YouTube Shorts a week
+        and a blog post every two weeks'
+      actors:
+      - ACT-1
+      - ACT-7
+      outcome_refs:
+      - OUT-1
+      priority: must
+    - id: CAP-2
+      statement: The founder can turn one 90-minute weekly recording of real platform work into that week's Shorts,
+        X posts and the next blog post
+      actors:
+      - ACT-1
+      - ACT-5
+      outcome_refs:
+      - OUT-1
+      - OUT-2
+      priority: must
+    - id: CAP-3
+      statement: A developer can learn one practical specification pattern from each post
+      actors:
+      - ACT-2
+      outcome_refs:
+      - OUT-3
+      priority: must
+    - id: CAP-4
+      statement: A product leader can ask for a design-partner conversation from any channel
+      actors:
+      - ACT-3
+      outcome_refs:
+      - OUT-4
+      priority: must
+    - id: CAP-5
+      statement: The approver can see and sign off every post before it goes out
+      actors:
+      - ACT-4
+      outcome_refs:
+      - OUT-1
+      priority: must
+    - id: CAP-6
+      statement: The founder can see each week whether cadence, time and audience goals are on track
+      actors:
+      - ACT-1
+      outcome_refs:
+      - OUT-1
+      - OUT-2
+      - OUT-3
+      - OUT-4
+      priority: should
+    inclusions:
+    - Blog posts, YouTube Shorts and X posts about Agent Alchemy and specification-first AI work
+    - Content drawn from the platform's own specs, skills, runs and worked examples
+    - A weekly review of cadence, hours and audience
+    exclusions:
+    - Paid advertising
+    - Channels other than the blog, YouTube Shorts and X during the first 12 weeks
+    - Agencies or freelancers
+    - Launch events, pricing or sales pages
+    - Client names or client work
+    - Anything published without the founder's sign-off
+    done_state: After 12 weeks there is a public body of Agent Alchemy content at the agreed cadence on all three
+      channels, a log showing cadence and hours each week, and a list of design-partner conversations that started
+      from it.
+    final_artifacts:
+    - Content plan (this spec and its origin PRD)
+    - Weekly content calendar
+    - Weekly results log
+  where:
+    contexts:
+    - Developers' X timelines
+    - The YouTube Shorts feed
+    - The Agent Alchemy blog
+    - Links shared in developer communities
+    existing_systems:
+    - Agent Alchemy blog (status open in Q-1)
+    - Agent Alchemy YouTube channel (Q-1)
+    - Agent Alchemy X account (Q-1)
+    - AI Specification Platform project workspace
+    jurisdictions:
+    - Each channel's terms of service
+    - including any AI-content disclosure rules
+    organizational_scope: Chaco alone, with AI drafting agents
+  constraints:
+  - id: CON-1
+    type: time
+    statement: Marketing takes at most 5 founder hours a week
+    source: Clarify Q3
+    negotiable: false
+  - id: CON-2
+    type: organizational
+    statement: Nothing is published without the founder's sign-off
+    source: Clarify Q7 and the human-in-the-loop principle
+    negotiable: false
+  - id: CON-3
+    type: brand
+    statement: Content describes the platform as it is today (early, evolving) and never overclaims
+    source: Ideation principle evidence over eloquence
+    negotiable: false
+  - id: CON-4
+    type: legal
+    statement: Proprietary skill content is not published verbatim until licensing is decided
+    source: 'Skill license: Proprietary (ideation-spec SKILL.md); open question Q-2'
+    negotiable: true
+  - id: CON-5
+    type: business
+    statement: Channels are the blog, YouTube Shorts and X
+    source: The original idea
+    negotiable: true
+  - id: CON-6
+    type: business
+    statement: 'Cadence: X daily, two Shorts a week, one blog post every two weeks'
+    source: Clarify Q8 (replaces Q4)
+    negotiable: true
+  assumptions:
+  - id: ASM-1
+    statement: One 90-minute recording a week yields 7 X posts, 2 Shorts and half a blog post of usable material
+    risk_if_wrong: high
+    validation: Count usable pieces from the first two Monday recordings
+    status: untested
+  - id: ASM-2
+    statement: With drafting agents, the agreed cadence fits in 5 hours a week (90 minutes recording, about 3.5
+      hours editing and sign-off)
+    risk_if_wrong: high
+    validation: Log hours per channel for the first two weeks; if over, drop to one Short a week before touching
+      X
+    status: untested
+  - id: ASM-3
+    statement: The target developers and product leaders are reachable on X and YouTube Shorts
+    risk_if_wrong: medium
+    validation: Compare follows, replies and clicks by channel at week 4
+    status: untested
+  - id: ASM-4
+    statement: Showing real spec runs is interesting enough to follow
+    risk_if_wrong: medium
+    validation: Engagement on run-based posts versus opinion posts at week 4
+    status: untested
+  risks:
+  - id: RSK-1
+    category: delivery
+    description: The agreed cadence still exceeds 5 hours a week and posting stops
+    likelihood: medium
+    impact: high
+    mitigation: Hours logged from day 1; a pre-agreed order of cuts (second Short, then blog to monthly) keeps X
+      daily and CON-1 intact
+  - id: RSK-2
+    category: ethical
+    description: Heavily AI-drafted daily posts read as filler and erode trust (ACT-6)
+    likelihood: medium
+    impact: high
+    mitigation: Founder edits every post; say plainly when content is AI-assisted; prefer fewer real posts
+  - id: RSK-3
+    category: compliance
+    description: Publishing proprietary skill content or breaking a channel's AI-content disclosure rules
+    likelihood: low
+    impact: high
+    mitigation: CON-4; check each channel's rules before the first post
+  - id: RSK-4
+    category: privacy
+    description: A client name or client detail slips into a post
+    likelihood: low
+    impact: high
+    mitigation: Exclusion in scope; sign-off checklist item
+  - id: RSK-5
+    category: value
+    description: Content attracts general AI enthusiasts rather than the developers and product leaders who could
+      become design partners
+    likelihood: medium
+    impact: medium
+    mitigation: Track who engages and who asks for conversations (OUT-4)
+  - id: RSK-6
+    category: adoption
+    description: Shorts get little reach for a new channel with no history
+    likelihood: medium
+    impact: medium
+    mitigation: Review at week 4 and drop or reshape the weakest channel
+  sensitive_information:
+    present: true
+    categories:
+    - Unreleased platform roadmap
+    - Proprietary skill content
+    - Client names and work
+    handling: Describe the platform's ideas, not its proprietary files verbatim; never name clients; founder sign-off
+      on every post.
+  success_criteria:
+  - id: SC-1
+    statement: The agreed cadence holds
+    measure: weeks with 7 X posts, 2 Shorts and the fortnightly blog post on schedule, divided by weeks elapsed
+    threshold: at least 10 of 12 weeks
+    outcome_ref: OUT-1
+    evaluator: metric
+  - id: SC-2
+    statement: Marketing stays within the time appetite
+    measure: founder hours on marketing per week, from the weekly log
+    threshold: 5 hours or less in at least 10 of 12 weeks
+    outcome_ref: OUT-2
+    evaluator: metric
+  - id: SC-3
+    statement: An audience forms
+    measure: new followers plus subscribers across the three channels since day 1
+    threshold: at least 200 by day 90
+    outcome_ref: OUT-3
+    evaluator: metric
+  - id: SC-4
+    statement: Teams ask to try Agent Alchemy
+    measure: design-partner conversations that started from content
+    threshold: at least 5 by day 90
+    outcome_ref: OUT-4
+    evaluator: human
+  - id: SC-5
+    statement: Posts show real work, not filler
+    measure: share of a weekly sample of posts that trace to a named spec, run or example and make no overclaim
+    threshold: every sampled post
+    outcome_ref: OUT-3
+    evaluator: llm-judge
+evaluation:
+  gate: ideation-gate/v1
+  evaluated_by:
+  - name: Ideation evaluator
+    role: AI assistant (same session as author)
+    kind: agent
+  date: '2026-10-10'
+  scores:
+    problem_validity:
+      score: 3
+      rationale: The time constraint is directly observed (EV-1) and the inconsistency pattern is documented (EV-2),
+        but audience reach is an assumption (EV-4)
+      evidence_refs:
+      - EV-1
+      - EV-2
+      - EV-3
+    value:
+      score: 3
+      rationale: Clear benefit to the founder and two audiences with targets, none measured yet; audience target
+        is the owner's choice, not derived
+      evidence_refs:
+      - OUT-1
+      - OUT-3
+      - OUT-4
+      - ACT-1
+      - ACT-2
+    actor_clarity:
+      score: 5
+      rationale: Primary, two secondary, approver, agent, negative and system actors, each with jobs, pains, gains
+        and a value proposition
+      evidence_refs:
+      - ACT-1
+      - ACT-2
+      - ACT-3
+      - ACT-4
+      - ACT-5
+      - ACT-6
+      - ACT-7
+    differentiation:
+      score: 3
+      rationale: Honest that tools are complements; the dogfood angle (content from real runs) is distinctive but
+        untested
+      evidence_refs:
+      - CAP-3
+      - ASM-4
+    viability:
+      score: 3
+      rationale: Cheap, no spend, fits the go-to-market need; business case rests on untested reach
+      evidence_refs:
+      - CON-1
+      - ASM-3
+    feasibility_signal:
+      score: 4
+      rationale: 'The constraints are now compatible: CON-6 is negotiable and sized to CON-1, with a pre-agreed
+        order of cuts; ASM-1 and ASM-2 remain untested'
+      evidence_refs:
+      - CON-1
+      - CON-6
+      - ASM-1
+      - ASM-2
+    risk_posture:
+      score: 4
+      rationale: Top risk re-rated with a mitigation that respects the constraints; ethical, privacy and compliance
+        risks mitigated by sign-off and CON-4
+      evidence_refs:
+      - RSK-1
+      - RSK-2
+      - RSK-3
+      - RSK-4
+    strategic_fit:
+      score: 5
+      rationale: Directly advances finding design partners, with a strong why-now (primitives and skills just defined)
+      evidence_refs:
+      - OUT-4
+    spec_quality:
+      score: 4
+      rationale: No contradictions left, traceable IDs, measurable criteria, no how; OUT-1 still counts days while
+        SC-1 counts weeks
+      evidence_refs:
+      - SC-1
+      - OUT-1
+      - CON-6
+  result:
+    weighted_score: 72.0
+    hard_gates:
+      problem_evidenced: true
+      primary_actor_with_value_prop: true
+      measurable_success_criteria: true
+      exclusions_stated: true
+      no_blocking_open_questions: true
+      accountable_owner: true
+      no_how_leakage: true
+      critical_dimensions_at_least_3: true
+    recommendation: go-with-conditions
+    conditions:
+    - raise problem_validity (scored 3/5)
+    - raise value (scored 3/5)
+    - raise differentiation (scored 3/5)
+    - raise viability (scored 3/5)
+  pre_mortem:
+  - The Monday recording slipped twice and the week had nothing to cut from (ASM-1)
+  - X posts drifted into generic AI commentary (RSK-2)
+  - Followers grew but nobody asked for a conversation (RSK-5)
+approval:
+  decision: approved-with-conditions
+  decided_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  date: '2026-10-10'
+  rationale: The cadence now fits the time I have, and the order of cuts is agreed in advance. The remaining low
+    scores are about evidence we can only get by publishing, so run it as a four-week experiment rather than wait.
+  conditions:
+  - Log hours and cadence every week from day 1 (SC-1, SC-2)
+  - 'Week 4 review: test ASM-1 to ASM-4 and decide whether Shorts stay'
+  - Answer Q-1 (channel status and day-1 counts) before the first post
+handoff:
+  next_phase: experiment
+  outputs:
+  - ideation-spec.yaml
+  - origin-prd.md
+  - events.jsonl
+  must_preserve:
+  - OUT-1
+  - OUT-2
+  - OUT-3
+  - OUT-4
+  - ACT-1
+  - ACT-2
+  - ACT-3
+  - ACT-6
+  - CAP-1
+  - CAP-2
+  - CAP-4
+  - CAP-5
+  - CON-1
+  - CON-2
+  - CON-3
+  - CON-4
+  - CON-6
+  - SC-1
+  - SC-2
+  - SC-3
+  - SC-4
+  - SC-5
+  next_phase_questions:
+  - How is the Monday recording captured and cut into Shorts and X posts, and with which tools?
+  - How do drafting agents receive the week's specs and the brand rules, and how does the founder edit and sign
+    off?
+  - Where are hours, cadence and audience numbers logged so the week 4 review can read them?
+  - How is each post tagged with the spec, run or example it came from, so SC-5 can be judged?
+  - What does the blog live on, and how do readers ask for a design-partner conversation?

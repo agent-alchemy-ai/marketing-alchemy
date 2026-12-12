@@ -1,0 +1,299 @@
+<title>Agent Alchemy Ideation Run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a run ledger. Sticky contents rail on wide screens, one reading column, steps on a numbered rail. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#17201e; --muted:#5b6762; --line:#d9e0dc;
+  --verdigris:#24766b; --verdigris-soft:#dcefeb; --copper:#a5562a; --copper-soft:#f5e3d7;
+  --ok:#2c7a4b; --ok-soft:#e0f1e6; --bad:#b03a2e; --bad-soft:#f8e1de; --human:#6a4fa3; --human-soft:#ebe5f6;
+  --code-bg:#eef2ef;
+  --f-display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --f-body:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0f1514; --surface:#161e1c; --ink:#e4ebe8; --muted:#97a6a0; --line:#2a3633;
+  --verdigris:#5cc2b2; --verdigris-soft:#173430; --copper:#e39465; --copper-soft:#3a2518;
+  --ok:#6cc890; --ok-soft:#173222; --bad:#f08a7e; --bad-soft:#3a1d1a; --human:#b9a2ec; --human-soft:#2a2340;
+  --code-bg:#121a18; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#0f1514; --surface:#161e1c; --ink:#e4ebe8; --muted:#97a6a0; --line:#2a3633;
+  --verdigris:#5cc2b2; --verdigris-soft:#173430; --copper:#e39465; --copper-soft:#3a2518;
+  --ok:#6cc890; --ok-soft:#173222; --bad:#f08a7e; --bad-soft:#3a1d1a; --human:#b9a2ec; --human-soft:#2a2340;
+  --code-bg:#121a18; color-scheme:dark }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.6 var(--f-body);}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:28px 80px;display:grid;grid-template-columns:200px minmax(0,1fr);gap:48px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top,0px) + 24px);align-self:start;font-size:13px}
+nav.toc .brand{font:700 15px/1.2 var(--f-display);color:var(--verdigris);margin-bottom:14px;letter-spacing:.01em}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:4px;counter-reset:t}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding:3px 0 3px 10px;border-left:2px solid var(--line)}
+nav.toc a:hover,nav.toc a:focus-visible{color:var(--ink);border-left-color:var(--verdigris);outline:none}
+main{min-width:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.05;font-weight:700;letter-spacing:-.01em}
+h2{font-size:28px;line-height:1.15;font-weight:700;margin-bottom:6px}
+h3{font-size:17px;font-weight:500}
+section{padding-block:44px 8px;border-top:1px solid var(--line)}
+section:first-of-type{border-top:0;padding-top:0}
+.eyebrow{font:500 11px/1 var(--f-mono);text-transform:uppercase;letter-spacing:.12em;color:var(--copper);margin-bottom:10px}
+.lede{max-width:66ch;color:var(--muted);margin:8px 0 20px}
+p{max-width:70ch}
+code{font-family:var(--f-mono);font-size:.88em}
+a{color:var(--verdigris)}
+.hero{display:grid;gap:22px}
+.note{border-radius:4px;overflow:hidden;border:1px solid var(--line);max-width:760px;transform:rotate(-.6deg);box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.note img{display:block;width:100%;height:auto}
+blockquote.verbatim{margin:0;max-width:62ch;font:400 17px/1.55 var(--f-mono);color:var(--ink);border-left:3px solid var(--copper);padding:4px 0 4px 16px}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:6px}
+.stat{display:grid}
+.stat b{font:700 26px/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted)}
+.callout{background:var(--human-soft);border:1px solid color-mix(in srgb,var(--human) 35%,transparent);border-radius:8px;padding:12px 16px;max-width:76ch;font-size:14px}
+.callout b{color:var(--human)}
+.diagram{overflow-x:auto;margin:10px 0 4px}
+.diagram svg{min-width:640px;width:100%;height:auto;display:block}
+.diagram .node{fill:var(--surface);stroke:var(--line);stroke-width:1.5}
+.diagram .node.idea{stroke:var(--verdigris)} .diagram .node.eval{stroke:var(--copper)} .diagram .node.human{stroke:var(--human)}
+.diagram text{fill:var(--ink);font:500 13px var(--f-body)}
+.diagram text.s{fill:var(--muted);font:400 11px var(--f-mono)}
+.diagram .arr{stroke:var(--muted);stroke-width:1.5;fill:none}
+.diagram .arr.loop{stroke:var(--copper);stroke-dasharray:5 4}
+.diagram .arrhead{fill:var(--muted)} .diagram .arrhead.loop{fill:var(--copper)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.tbl table th,.tbl table td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl table tr:last-child td,.tbl table tr:last-child th{border-bottom:0}
+.tbl thead th{font:500 11px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:var(--bg)}
+td.q{width:46%;color:var(--muted)}
+.chip{display:inline-block;font:500 11px/1 var(--f-mono);padding:4px 7px;border-radius:999px;white-space:nowrap;border:1px solid transparent}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.bad{background:var(--bad-soft);color:var(--bad)}
+.chip.muted{background:var(--code-bg);color:var(--muted);border-color:var(--line)} .chip.human{background:var(--human-soft);color:var(--human)}
+.chip.ph-idea,.chip.ph-define{background:var(--verdigris-soft);color:var(--verdigris)}
+.chip.ph-eval,.chip.ph-refine,.chip.ph-close{background:var(--copper-soft);color:var(--copper)}
+.steps{display:grid;gap:0;margin-top:18px}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px}
+.step .rail{position:relative;display:flex;justify-content:center}
+.step .rail::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--line)}
+.step .num{position:relative;margin-top:16px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:2px solid var(--verdigris);font:500 12px var(--f-mono);color:var(--verdigris);font-variant-numeric:tabular-nums}
+.step.carried .num{border-style:dashed;border-color:var(--muted);color:var(--muted)}
+.step .body{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-block:8px}
+.step.carried .body{background:transparent}
+.step header{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline;justify-content:space-between}
+.sid{font-size:15px;color:var(--ink)} .it{font:400 12px var(--f-mono);color:var(--muted);margin-left:6px}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.resp{color:var(--muted);font-size:13.5px;margin:6px 0 4px;font-style:italic}
+.what{margin:6px 0 10px}
+.io{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0;font-size:13px}
+.io div{min-width:0} .io dt{font:500 10.5px var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)} .io dd{margin:0;overflow-wrap:anywhere}
+.who{color:var(--ink)}
+.rej{margin-top:12px;background:var(--bad-soft);border-radius:8px;padding:10px 12px;font-size:13px}
+.rej ul{margin:6px 0 0;padding-left:18px;color:var(--ink);overflow-wrap:anywhere}
+details{margin-top:12px}
+summary{cursor:pointer;font-size:13px;color:var(--verdigris)}
+summary:focus-visible{outline:2px solid var(--verdigris);outline-offset:2px}
+pre.code{background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow:auto;max-height:440px;font:400 12px/1.5 var(--f-mono);margin:8px 0 0}
+.scores td,.scores th{vertical-align:middle!important}
+.scores th{font-weight:500;white-space:nowrap}
+.scores .w{font:400 11px var(--f-mono);color:var(--muted);margin-left:4px}
+.bars{display:grid;gap:3px;width:140px}
+.bar{display:block;height:7px;border-radius:4px;width:calc(var(--v) / 5 * 100%);min-width:2px}
+.bar.i1{background:var(--copper)} .bar.i2{background:var(--verdigris)}
+td.n{font:500 14px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.up{color:var(--ok);font-size:12px}
+td.why{font-size:13px;color:var(--muted);min-width:260px}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:10px 0}
+.legend i{display:inline-block;width:12px;height:7px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.gate-head{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0 18px}
+.gate-card{flex:1 1 260px;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface);min-width:0}
+.gate-card .score{font:700 34px/1 var(--f-display);font-variant-numeric:tabular-nums}
+.gate-card.i1 .score{color:var(--copper)} .gate-card.i2 .score{color:var(--verdigris)}
+.gate-card p{font-size:14px;margin:8px 0 0}
+.hard{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px}
+.tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.tabs button{font:500 13px var(--f-body);background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible{outline:2px solid var(--verdigris);outline-offset:2px}
+.events td{font-size:13px} .events td.t{font:400 12px var(--f-mono);color:var(--muted)} .events td.det{color:var(--muted);overflow-wrap:anywhere;min-width:220px}
+.events tr.bad td{background:color-mix(in srgb,var(--bad-soft) 55%,transparent)}
+.prd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 22px 22px;max-height:760px;overflow:auto}
+.prd h1{font-size:26px;margin:16px 0 10px} .prd h2{font-size:21px;margin:26px 0 8px} .prd h3{font-size:16px;margin:18px 0 6px}
+.prd table{margin:8px 0;font-size:13px;display:block;overflow-x:auto}
+.prd th,.prd td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+.prd th{background:var(--bg)} .prd blockquote{color:var(--muted);border-left:3px solid var(--line);margin:8px 0;padding-left:12px}
+td.fid{font:500 13px var(--f-mono);color:var(--copper);white-space:nowrap}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:14px}
+.file{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--surface);min-width:0}
+.file code{display:block;overflow-wrap:anywhere;color:var(--verdigris);margin-bottom:4px}
+.file span{font-size:13px;color:var(--muted)}
+.copy-list{max-width:72ch;padding-left:20px} .copy-list li{margin-bottom:6px}
+@media (max-width:900px){ .wrap{grid-template-columns:minmax(0,1fr);gap:20px;padding-inline:16px} nav.toc{position:static} nav.toc ol{display:flex;flex-wrap:wrap;gap:6px} nav.toc a{border:1px solid var(--line);border-radius:999px;padding:3px 10px} }
+@media (max-width:560px){ .step{grid-template-columns:30px minmax(0,1fr);gap:8px} .step .num{width:28px;height:28px;font-size:11px} .step .body{padding:12px} }
+@media (prefers-reduced-motion:no-preference){ .note{transition:transform .4s ease} .note:hover{transform:rotate(0)} }
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <div class="brand">IDEA-2026-0002</div>
+  <ol>
+    <li><a href="#idea">The idea</a></li>
+    <li><a href="#loop">The loop</a></li>
+    <li><a href="#questions">Questions asked</a></li>
+    <li><a href="#steps">Every step</a></li>
+    <li><a href="#gate">The gate</a></li>
+    <li><a href="#events">Event log</a></li>
+    <li><a href="#spec">Final spec and PRD</a></li>
+    <li><a href="#lessons">What to copy</a></li>
+    <li><a href="#friction">Friction found</a></li>
+    <li><a href="#files">Files</a></li>
+  </ol>
+</nav>
+
+<main>
+<section id="idea" class="hero">
+  <div class="eyebrow">ideation-spec v2.0.0 · spec-workflow engine · run IDEA-2026-0002</div>
+  <h1>One handwritten note, run through every ideation step</h1>
+  <div class="note"><img alt="Handwritten note on a page of Agentic Specification Systems: Idea: Limited time to create content. Need to start initial marketing initiatives for Agent Alchemy (blog, YouTube shorts, X); daily posts." src="data:image/jpeg;base64,{{NOTE}}"></div>
+  <blockquote class="verbatim">Idea: Limited time to create content. Need to start initial marketing initiatives for Agent Alchemy (blog, YouTube shorts, X); daily posts.</blockquote>
+  <p>The note holds one constraint (limited time) and one rule (daily posts), and the two turn out to conflict. The workflow found that conflict at the gate, a human sent the idea back, and the second loop settled a cadence that fits. The result is an approved-with-conditions IdeationSpec, an origin PRD, and an event log of every check, passed or failed.</p>
+  <div class="stats">
+    <div class="stat"><b>{{NSTEPS}}</b><span>steps completed</span></div>
+    <div class="stat"><b>2</b><span>iterations</span></div>
+    <div class="stat"><b>{{S1}} → {{S2}}</b><span>gate score</span></div>
+    <div class="stat"><b>{{NEV}}</b><span>events recorded</span></div>
+    <div class="stat"><b>{{NREJ}}</b><span>rejections, each named</span></div>
+  </div>
+  <div class="callout"><b>The human in this run was simulated.</b> Claude answered the clarify and decide steps standing in for Chaco, and every such record says <code>Chaco (simulated by Claude)</code>. The questions, defaults and judgment calls are real; the answers are reasonable choices, not Chaco's. In a real run the person answers.</div>
+</section>
+
+<section id="loop">
+  <div class="eyebrow">workflow</div>
+  <h2>The loop this run took</h2>
+  <p class="lede">Twelve step definitions in five phases. Iteration 1 went straight through to the gate; the decision sent it to refine, which re-entered at clarify. Iteration 2 carried three define steps forward, rewrote three, and passed the gate to handoff.</p>
+  <div class="diagram">
+  <svg viewBox="0 0 900 250" role="img" aria-label="Ideation loop: idea, define, eval, then refine back to idea, or handoff">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrhead" d="M0 0L10 5L0 10z"/></marker>
+      <marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrhead loop" d="M0 0L10 5L0 10z"/></marker>
+    </defs>
+    <rect class="node idea" x="20" y="40" width="170" height="78" rx="10"/>
+    <text x="36" y="66">1 · Idea</text><text class="s" x="36" y="88">capture-idea</text><text class="s" x="36" y="104">clarify (human)</text>
+    <rect class="node idea" x="240" y="40" width="200" height="78" rx="10"/>
+    <text x="256" y="66">2 · Define</text><text class="s" x="256" y="88">problem · actors · landscape</text><text class="s" x="256" y="104">scope · risks · success</text>
+    <rect class="node eval" x="490" y="40" width="170" height="78" rx="10"/>
+    <text x="506" y="66">3 · Eval</text><text class="s" x="506" y="88">evaluate (agent)</text><text class="s" x="506" y="104">decide (human)</text>
+    <rect class="node human" x="710" y="40" width="170" height="78" rx="10"/>
+    <text x="726" y="66">Close · handoff</text><text class="s" x="726" y="88">origin PRD</text><text class="s" x="726" y="104">iteration 2</text>
+    <rect class="node eval" x="370" y="168" width="200" height="62" rx="10"/>
+    <text x="386" y="194">4 · Refine</text><text class="s" x="386" y="214">reenter_at: clarify</text>
+    <path class="arr" d="M190 79H236" marker-end="url(#ah)"/>
+    <path class="arr" d="M440 79H486" marker-end="url(#ah)"/>
+    <path class="arr" d="M660 79H706" marker-end="url(#ah)"/>
+    <text class="s" x="676" y="156">approved with conditions (i2)</text>
+    <path class="arr loop" d="M575 118V199H574" marker-end="url(#ahl)"/>
+    <text class="s" x="584" y="192">revise (i1)</text>
+    <path class="arr loop" d="M370 199H105V122" marker-end="url(#ahl)"/>
+    <text class="s" x="150" y="190">iteration 2 · v0.2.0</text>
+  </svg>
+  </div>
+</section>
+
+<section id="questions">
+  <div class="eyebrow">human in the loop</div>
+  <h2>Questions asked, and the answers chosen</h2>
+  <p class="lede">Each question carries a default in brackets so the owner can reply with a word. Q8 and Q9 came from the refinement plan in iteration 2; Q8 replaces Q4.</p>
+  <div class="tbl"><table><thead><tr><th>Question (default)</th><th>Answer</th></tr></thead><tbody>{{QA}}</tbody></table></div>
+</section>
+
+<section id="steps">
+  <div class="eyebrow">21 completions</div>
+  <h2>Every step: what it owns, what it checked, what it produced</h2>
+  <p class="lede">Each card shows the step's single responsibility from its StepDefinition, the subject sections it may write, its checks, and every rejection the engine raised before accepting it. Open a card's artifact to see exactly what was submitted. Dashed numbers are carried forward.</p>
+  <div class="steps">{{CARDS}}</div>
+</section>
+
+<section id="gate">
+  <div class="eyebrow">ideation-gate/v1</div>
+  <h2>The gate recommends; a human decides</h2>
+  <div class="gate-head">
+    <div class="gate-card i1"><div class="eyebrow">iteration 1</div><div class="score">{{S1}}</div><p><b>Recommendation:</b> go-with-conditions.<br><b>Decision:</b> revise. &ldquo;Approving a plan whose two fixed rules contradict (CON-1 and CON-6) means it fails in week two by design.&rdquo;</p></div>
+    <div class="gate-card i2"><div class="eyebrow">iteration 2</div><div class="score">{{S2}}</div><p><b>Recommendation:</b> go-with-conditions.<br><b>Decision:</b> approved with conditions. &ldquo;The remaining low scores are about evidence we can only get by publishing, so run it as a four-week experiment.&rdquo;</p></div>
+  </div>
+  <div class="legend"><span><i style="background:var(--copper)"></i>iteration 1</span><span><i style="background:var(--verdigris)"></i>iteration 2</span><span>scores 0 to 5, weight beside each dimension</span></div>
+  <div class="tbl scores"><table><thead><tr><th>Dimension</th><th>Score</th><th>i1</th><th>i2</th><th>Iteration 2 rationale</th></tr></thead><tbody>{{SCORES}}</tbody></table></div>
+  <ul class="hard">{{HARD}}</ul>
+</section>
+
+<section id="events">
+  <div class="eyebrow">evidence · events.jsonl</div>
+  <h2>Event log</h2>
+  <p class="lede">The engine appends an event for every completion, accepted or rejected. Attempt 1 ended when a defect from an earlier step surfaced at the define phase's exit and no step could fix it; the run was restarted and that log was saved before the restart cleared it.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="ev2" id="tab-ev2">Final run</button>
+    <button role="tab" aria-selected="false" data-tab="ev1" id="tab-ev1">Attempt 1</button>
+  </div>
+  <div class="tbl events" data-panel="ev2"><table><thead><tr><th>Time</th><th>Event</th><th>Step</th><th>It.</th><th>Detail</th></tr></thead><tbody>{{EV2}}</tbody></table></div>
+  <div class="tbl events" data-panel="ev1" hidden><table><thead><tr><th>Time</th><th>Event</th><th>Step</th><th>It.</th><th>Detail</th></tr></thead><tbody>{{EV1}}</tbody></table></div>
+</section>
+
+<section id="spec">
+  <div class="eyebrow">outputs</div>
+  <h2>The final IdeationSpec and origin PRD</h2>
+  <p class="lede">The PRD is rendered from the spec by <code>ideation.py render</code> in the handoff step's checks. The spec is the source of truth.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="prd" id="tab-prd">origin-prd.md</button>
+    <button role="tab" aria-selected="false" data-tab="yaml" id="tab-yaml">ideation-spec.yaml</button>
+  </div>
+  <div class="prd" data-panel="prd">{{PRD}}</div>
+  <pre class="code" data-panel="yaml" hidden style="max-height:760px">{{SPEC}}</pre>
+</section>
+
+<section id="lessons">
+  <div class="eyebrow">inspiration</div>
+  <h2>What to copy from this run</h2>
+  <ol class="copy-list">
+    <li>Ask for the real budget of time or money, and ask whether each stated rule is fixed or a wish. A clash between two fixed constraints is the most valuable thing ideation can find.</li>
+    <li>Keep the owner's beliefs as assumption evidence and as assumptions with a concrete validation.</li>
+    <li>Always name a negative actor. Here it produced a risk and a success criterion.</li>
+    <li>Let the human overrule the gate in either direction, with the reason written down.</li>
+    <li>When the remaining doubts can only be answered by doing, hand off to an experiment rather than requirements.</li>
+    <li>Write YAML in block style for any value that contains a comma.</li>
+  </ol>
+</section>
+
+<section id="friction">
+  <div class="eyebrow">gaps the run exposed</div>
+  <h2>Friction found in the skill and engine</h2>
+  <p class="lede">None of these blocked the run, but each cost a retry, a workaround, or a defect that reached the final spec.</p>
+  <div class="tbl"><table><thead><tr><th>#</th><th>What happened</th><th>Suggested fix</th></tr></thead><tbody>{{FRICTION}}</tbody></table></div>
+</section>
+
+<section id="files">
+  <div class="eyebrow">project files</div>
+  <h2>Where everything lives</h2>
+  <div class="files">
+    <div class="file"><code>ideation-skill/runs/IDEA-2026-0002/</code><span>The real run folder: subject.yaml, origin-prd.md, run.yaml, events.jsonl, events-attempt-1.jsonl, transcript.log and 21 step artifacts.</span></div>
+    <div class="file"><code>ideation-spec/references/worked-example-marketing.md</code><span>The run written up as a reference the skill carries: questions, each step, the gate, lessons and friction.</span></div>
+    <div class="file"><code>ideation-spec/assets/examples/agent-alchemy-marketing/</code><span>A copy of the run's spec, PRD, events and artifacts inside the skill, included in ideation-spec.zip.</span></div>
+  </div>
+</section>
+</main>
+</div>
+
+<script>
+document.querySelectorAll('.tabs').forEach(function(group){
+  var buttons = group.querySelectorAll('button');
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      buttons.forEach(function(b){
+        var on = b === btn;
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        var panel = group.parentElement.querySelector('[data-panel="' + b.dataset.tab + '"]');
+        if (panel) panel.hidden = !on;
+      });
+    });
+  });
+});
+</script>

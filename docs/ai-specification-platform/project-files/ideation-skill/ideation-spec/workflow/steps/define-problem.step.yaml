@@ -1,0 +1,25 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: define-problem, version: 1.0.0, title: Define the problem (why, when) }
+spec:
+  responsibility: State why the problem matters, with graded evidence, desired outcomes, and when it occurs.
+  executor: agent
+  inputs:
+    - { step: capture-idea }
+    - { step: clarify, use: answers are the primary evidence source }
+  output:
+    kind: ProblemDefinition
+    owns: [spec.why, spec.when]
+  instructions: |
+    Why: list problem evidence with type and strength (beliefs are type assumption, never strong), the cost of inaction,
+    strategic alignment, and desired outcomes as changes for an actor or the business with metric, baseline, target and
+    timeframe. Outcomes are not outputs. Use five whys if the problem is a solution in disguise.
+    When: why now, trigger moments when actors hit the problem, target window, real deadlines, and appetite (what the
+    idea is worth, set by the business, not an estimate). Never describe how.
+  checks:
+    - { name: evidence, type: min_items, path: spec.why.problem_evidence, min: 1 }
+    - { name: outcomes, type: min_items, path: spec.why.desired_outcomes, min: 1 }
+    - { name: why-now, type: required, paths: [spec.why.cost_of_inaction, spec.when.why_now] }
+    - { name: no-how, type: forbid_terms, lexicon: how-leak, paths: [spec.why, spec.when], reason: ideation states why and when, not how }
+  human_review: none
+  references: [references/w5-framework.md]

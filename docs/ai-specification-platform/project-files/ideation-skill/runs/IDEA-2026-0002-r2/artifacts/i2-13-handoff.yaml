@@ -1,0 +1,75 @@
+apiVersion: specs.platform/v1alpha1
+kind: Handoff
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: handoff
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  handoff:
+    next_phase: experiment
+    outputs:
+    - ideation-spec.yaml
+    - origin-prd.md
+    - events.jsonl
+    must_preserve:
+    - OUT-1
+    - OUT-2
+    - OUT-3
+    - OUT-4
+    - ACT-1
+    - ACT-2
+    - ACT-3
+    - ACT-6
+    - CAP-1
+    - CAP-2
+    - CAP-4
+    - CAP-5
+    - CON-1
+    - CON-2
+    - CON-3
+    - CON-4
+    - CON-6
+    - SC-1
+    - SC-2
+    - SC-3
+    - SC-4
+    - SC-5
+    - PDR-IDEA-2026-0002-002
+    - TERM-daily
+    - TERM-post
+    - TERM-sustainable
+    - TERM-steady
+    - TERM-week
+    - TERM-practical-pattern
+    - TERM-on-track
+    - TERM-overclaim
+    - TERM-real-work
+    - TERM-filler
+    - TERM-design-partner-conversation
+    - TERM-marketing-hours
+    - TERM-follower
+    - TERM-sign-off
+    - TERM-sample
+    - TERM-client
+    - TERM-proprietary-content
+    - TERM-recording
+    - TERM-cadence
+    - TERM-spec
+    - TERM-run
+    - TERM-skill
+    - TERM-example
+    next_phase_questions:
+    - How are posts scheduled, and where is each post tagged with the spec, run or example it came from?
+    - How do readers ask for a conversation on each channel, and where are conversations logged?
+    - Where are hours logged each day so the Monday review can read them?
+    - How is the target-audience share estimated from follower profiles?
+    - How does the founder review and approve a batch, and with which checklist?
+    - How is the recording captured and cut into Shorts and X posts?
+    - How is the Monday recording captured and cut into Shorts and X posts, and with which tools?
+    - How do drafting agents receive the week's specs and the brand rules, and how does the founder edit and sign
+      off?

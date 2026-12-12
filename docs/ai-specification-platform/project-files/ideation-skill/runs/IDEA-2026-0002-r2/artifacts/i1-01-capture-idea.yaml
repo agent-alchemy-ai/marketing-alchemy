@@ -1,0 +1,55 @@
+apiVersion: specs.platform/v1alpha1
+kind: IdeaBrief
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: capture-idea
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+inputs:
+- Handwritten note on a page of Agentic Specification Systems (photo, 2026-10-10)
+content:
+  metadata:
+    title: Initial marketing for Agent Alchemy on a founder's limited time
+    initiative_type: new-product
+    created: '2026-10-10'
+    updated: '2026-10-10'
+    owner:
+      name: Chaco
+      role: Agent Alchemy founder
+      kind: human
+    authors:
+    - name: Chaco
+      role: Agent Alchemy founder
+      kind: human
+    - name: Ideation facilitator
+      role: AI assistant
+      kind: agent
+    sensitivity: internal
+    tags:
+    - marketing
+    - content
+    - go-to-market
+    - agent-alchemy
+    - dogfood
+    lineage:
+      parent_spec: null
+      supersedes: null
+      related:
+      - IDEA-2026-0001
+  spec:
+    summary:
+      rough_idea: 'Idea: Limited time to create content. Need to start initial marketing initiatives for Agent Alchemy
+
+        (blog, YouTube shorts, X); daily posts.
+
+        '
+      trying_to: plan
+      one_liner: Start a sustainable stream of Agent Alchemy content on a blog, YouTube Shorts and X that a time-poor
+        founder can keep up every day.
+      problem_statement: The Agent Alchemy founder struggles to start marketing the platform because there is little
+        time left after building it, which causes the product to stay invisible to the developers and product leaders
+        it is for.

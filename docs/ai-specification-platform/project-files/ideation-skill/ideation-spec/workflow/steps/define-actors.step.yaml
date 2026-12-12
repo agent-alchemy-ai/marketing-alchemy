@@ -1,0 +1,23 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: define-actors, version: 1.0.0, title: Define the actors and their value }
+spec:
+  responsibility: Name every actor type and state what each one needs and gains from the idea.
+  executor: agent
+  inputs:
+    - { step: clarify }
+    - { step: define-problem, use: outcomes the value must connect to }
+  output:
+    kind: ActorValueMap
+    owns: [spec.who]
+  instructions: |
+    Cover primary, secondary, stakeholder, approver, negative (who loses or could be harmed), system and agent actors.
+    For each primary and secondary actor: jobs (job-story form), pains, gains, wants in their words, benefits (measurable),
+    current alternative, size or reach, and a value proposition:
+    "For <actor> who <need>, the <initiative> is a <category> that <benefit>. Unlike <alternative>, it <differentiation>."
+    No "users". Never describe how.
+  checks:
+    - { name: actors, type: min_items, path: spec.who.actors, min: 1 }
+    - { name: no-how, type: forbid_terms, lexicon: how-leak, paths: [spec.who], reason: actors and value, not solutions }
+  human_review: none
+  references: [references/actors-and-value.md]

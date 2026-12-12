@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: clarify-purpose, version: 1.0.0, title: "Clarify the purpose" }
+spec:
+  responsibility: State why onboarding exists and which outcomes it must produce.
+  output: { kind: OnboardingPurpose, owns: [spec.purpose] }
+  instructions: |
+    Write one purpose statement and the outcomes a finished onboarding produces for the client and the firm.
+  checks:
+    - { type: min_items, path: spec.purpose.outcomes, min: 1 }
+  human_review: required

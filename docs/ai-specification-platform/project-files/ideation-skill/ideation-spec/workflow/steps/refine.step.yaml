@@ -1,0 +1,20 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: refine, version: 1.0.0, title: Plan the refinement }
+spec:
+  responsibility: Turn the decision's conditions into concrete changes and pick the step where the next loop re-enters.
+  executor: agent
+  inputs:
+    - { step: evaluate }
+    - { step: decide }
+  output:
+    kind: RefinementPlan
+    schema: ../refinement-plan.schema.json
+  instructions: |
+    For every condition from the gate and the approver, write the action that would satisfy it and the step that owns
+    the affected section. List any new questions for the humans. Set reenter_at to the earliest step that must change
+    (usually clarify when answers are missing, or a define step when only analysis is missing). Steps after it that need
+    no change can be carried forward with `specflow.py complete RUN --carry`. Do not edit the spec here.
+  checks: []
+  human_review: optional
+  references: [references/evaluation-gate.md]

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.platform/schemas/step-definition/v1alpha1",
+  "title": "StepDefinition",
+  "description": "One unit of work with a single responsibility: what it reads, which subject paths it owns, how it is checked, and whether a human must review it. A step never knows its neighbours; routing belongs to the workflow.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "const": "StepDefinition" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "version"],
+      "properties": { "id": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "version": { "type": "string" }, "title": { "type": "string" } }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["responsibility", "output", "instructions"],
+      "properties": {
+        "responsibility": { "type": "string", "minLength": 10 },
+        "executor": { "enum": ["agent", "human", "either"], "default": "agent" },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["step"],
+            "properties": { "step": { "type": "string" }, "required": { "type": "boolean" }, "use": { "type": "string" } }
+          }
+        },
+        "output": {
+          "type": "object",
+          "required": ["kind"],
+          "properties": {
+            "kind": { "type": "string" },
+            "owns": { "type": "array", "items": { "type": "string" }, "description": "Dotted subject paths this step alone may write." },
+            "schema": { "type": "string", "description": "Schema for content that is not part of the subject." }
+          }
+        },
+        "instructions": { "type": "string" },
+        "questions": { "type": "array", "items": { "type": "string" } },
+        "checks": { "type": "array", "items": { "$ref": "#/$defs/check" } },
+        "human_review": { "enum": ["none", "optional", "required"] },
+        "allow_carry": { "type": "boolean", "default": true, "description": "Whether a loop iteration may re-confirm this step's previous output unchanged." },
+        "references": { "type": "array", "items": { "type": "string" } },
+        "decision_record": {
+          "type": "object",
+          "required": ["outcome", "decided_by", "rationale"],
+          "description": "Declares that this step makes a product decision. When it completes, the engine writes a ProductDecisionRecord (PDR) to <run>/decisions/, appends its id to the subject's metadata.lineage.decisions and emits decision.recorded. Values are dotted subject paths, read as they stood when the step completed.",
+          "properties": {
+            "question": { "type": "string", "description": "What is being decided; {subject} is replaced by the subject id." },
+            "stage": { "type": "string", "description": "Where on the idea-to-deployment path this decision sits (idea, requirements, design, release, ...). Default idea." },
+            "options": { "type": "array", "items": { "type": "string" } },
+            "outcome": { "type": "string" },
+            "decided_by": { "type": "string", "description": "Path to the person who decided; must be kind human." },
+            "date": { "type": "string" },
+            "rationale": { "type": "string" },
+            "conditions": { "type": "string", "description": "Path to a list of condition statements." },
+            "recommendation": { "type": "string", "description": "Path to the advisor's recommendation, if any." },
+            "recommended_by": { "type": "string" },
+            "basis": { "type": "string", "description": "Path to the figures behind the recommendation." },
+            "agrees": { "type": "object", "additionalProperties": { "type": "string" }, "description": "Recommendation value -> the outcome that follows it (go: approved)." }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "check": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["required", "min_items", "equals", "forbid_terms", "terms_resolved", "command"] },
+        "name": { "type": "string" },
+        "severity": { "enum": ["error", "warn"] },
+        "paths": { "type": "array", "items": { "type": "string" } },
+        "path": { "type": "string" },
+        "min": { "type": "integer" },
+        "value": {},
+        "lexicon": { "type": "string" },
+        "except": { "type": "array", "items": { "type": "string" } },
+        "reason": { "type": "string" },
+        "glossary": { "type": "string", "description": "terms_resolved: path of the glossary in the subject (default glossary)." },
+        "require": { "type": "array", "items": { "enum": ["who", "what", "when", "where", "why", "how"] }, "description": "terms_resolved: W's that must not be open on any term covering a vague word." },
+        "coverage": { "enum": ["vague", "full"], "description": "terms_resolved: vague (default) checks lexicon words; full also requires every content word to be a glossary term, an also_defined word or a human-confirmed plain word." },
+        "stopwords": { "type": "string", "description": "terms_resolved, coverage full: name of the workflow lexicon of function words to skip." },
+        "plain": { "type": "string", "description": "terms_resolved, coverage full: path of the plain-words list (default plain_words)." },
+        "also_defined": { "type": "array", "items": { "type": "string" }, "description": "terms_resolved, coverage full: paths whose words count as defined elsewhere in the spec, e.g. spec.who.actors[].name." },
+        "allow_blocking": { "type": "boolean", "description": "terms_resolved: report open blocking term cells as warnings instead of errors (the gate decides)." },
+        "run": { "type": "string", "description": "Command; placeholders {subject} {artifact} {run} {workflow_dir} {step_dir}. Exit 0 passes." }
+      }
+    }
+  }
+}

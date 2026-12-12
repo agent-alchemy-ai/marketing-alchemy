@@ -1,0 +1,79 @@
+apiVersion: specs.platform/v1alpha1
+kind: ProblemDefinition
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: define-problem
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  spec:
+    why:
+      problem_evidence:
+      - id: EV-1
+        claim: The founder has limited time to create content while building the platform
+        type: observation
+        strength: strong
+        source: Chaco's handwritten note, 2026-10-10; 5 hours a week confirmed in clarify Q3
+      - id: EV-2
+        claim: Small teams publish inconsistently when they lack a simple weekly process for turning questions into
+          content
+        type: market-research
+        strength: moderate
+        source: Agentic Specification Systems, page photographed with the note (the book's own marketing example)
+      - id: EV-3
+        claim: Agent Alchemy has no public content stream yet, so the people it is for cannot find it
+        type: observation
+        strength: moderate
+        source: 'Clarify Q1 and Q6: the material exists only inside the project; channel status is open question
+          Q-1'
+      - id: EV-4
+        claim: Developers who use AI coding agents follow practitioners on X and short video
+        type: assumption
+        strength: weak
+        source: To be checked against the first four weeks of channel data
+      cost_of_inaction: The platform keeps maturing in private. When it is ready there is no audience, no design
+        partners and no public record of the thinking behind it, and spec-driven development gets defined by other
+        people's products first.
+      strategic_alignment: Puts the specification-first story in front of the developers and product leaders Agent
+        Alchemy is for, and uses the platform's own workflow to plan it, so the marketing doubles as a demonstration.
+      desired_outcomes:
+      - id: OUT-1
+        outcome: Agent Alchemy keeps a steady public presence
+        metric: share of planned days on which the planned posts went out
+        baseline: 0 (no cadence yet)
+        target: 90 percent
+        timeframe: first 12 weeks
+      - id: OUT-2
+        outcome: Marketing stays within the founder's time
+        metric: founder hours spent on marketing per week
+        baseline: not tracked
+        target: 5 hours or less
+        timeframe: every week of the first 12
+      - id: OUT-3
+        outcome: An audience forms around spec-driven AI work
+        metric: new followers and subscribers across blog, Shorts and X
+        baseline: counts on day 1 (Q-1)
+        target: 200
+        timeframe: 90 days
+      - id: OUT-4
+        outcome: Teams ask to try Agent Alchemy
+        metric: design-partner conversations started from content
+        baseline: 0
+        target: 5
+        timeframe: 90 days
+    when:
+      why_now: The platform's primitives, ideation skill and first worked examples were defined this week, so there
+        is a concrete story to tell, and spec-driven development is an active conversation among developers right
+        now.
+      trigger_moments:
+      - A new skill
+      - example or primitive is finished
+      - Each working day (the daily slot)
+      - A question from a reader or a design partner
+      target_window: 12 weeks starting the week of 2026-10-12
+      deadlines: []
+      appetite: 5 founder hours a week for 12 weeks, set by Chaco

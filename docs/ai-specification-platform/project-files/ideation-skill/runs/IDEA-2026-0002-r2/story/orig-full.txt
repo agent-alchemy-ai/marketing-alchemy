@@ -1,0 +1,132 @@
+TERMS     0 in glossary, 131 error(s), 0 warning(s)
+  ERROR    spec.summary.one_liner: 'sustainable' is not defined in the glossary
+  ERROR    spec.summary.one_liner: 'every day' is not defined in the glossary
+  ERROR    spec.why.desired_outcomes[0].outcome: 'steady' is not defined in the glossary
+  ERROR    spec.why.desired_outcomes[1].timeframe: 'every week' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'steady' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'weekly' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'every day' is not defined in the glossary
+  ERROR    spec.what.capabilities[1].statement: 'weekly' is not defined in the glossary
+  ERROR    spec.what.capabilities[2].statement: 'practical' is not defined in the glossary
+  ERROR    spec.what.capabilities[5].statement: 'on track' is not defined in the glossary
+  ERROR    spec.what.inclusions[2]: 'weekly' is not defined in the glossary
+  ERROR    spec.constraints[2].statement: 'overclaims' is not defined in the glossary
+  ERROR    spec.constraints[5].statement: 'daily' is not defined in the glossary
+  ERROR    spec.success_criteria[0].measure: 'on schedule' is not defined in the glossary
+  ERROR    spec.success_criteria[1].measure: 'weekly' is not defined in the glossary
+  ERROR    spec.success_criteria[4].statement: 'real work' is not defined in the glossary
+  ERROR    spec.success_criteria[4].statement: 'filler' is not defined in the glossary
+  ERROR    spec.success_criteria[4].measure: 'weekly' is not defined in the glossary
+  ERROR    spec.success_criteria[4].measure: 'overclaim' is not defined in the glossary
+  ERROR    'advertising' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[0]
+  ERROR    'agencies' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[2]
+  ERROR    'agreed' is neither a glossary term nor a confirmed plain word: spec.what.done_state (+1 more)
+  ERROR    'all' is neither a glossary term nor a confirmed plain word: spec.what.done_state
+  ERROR    'any' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[3].statement
+  ERROR    'anything' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[5]
+  ERROR    'appetite' is neither a glossary term nor a confirmed plain word: spec.success_criteria[1].statement
+  ERROR    'ask' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].outcome (+2 more)
+  ERROR    'audience' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].outcome (+3 more)
+  ERROR    'because' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'body' is neither a glossary term nor a confirmed plain word: spec.what.done_state
+  ERROR    'building' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'cadence' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].baseline (+6 more)
+  ERROR    'can' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+6 more)
+  ERROR    'causes' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'client' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[4] (+1 more)
+  ERROR    'conversations' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].metric (+3 more)
+  ERROR    'counts' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].baseline
+  ERROR    'daily' is neither a glossary term nor a confirmed plain word: spec.constraints[5].statement
+  ERROR    'day' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+8 more)
+  ERROR    'decided' is neither a glossary term nor a confirmed plain word: spec.constraints[3].statement
+  ERROR    'describes' is neither a glossary term nor a confirmed plain word: spec.constraints[2].statement
+  ERROR    'design-partner' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].metric (+3 more)
+  ERROR    'divided' is neither a glossary term nor a confirmed plain word: spec.success_criteria[0].measure
+  ERROR    'drawn' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1]
+  ERROR    'each' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[2].statement (+2 more)
+  ERROR    'early' is neither a glossary term nor a confirmed plain word: spec.constraints[2].statement
+  ERROR    'elapsed' is neither a glossary term nor a confirmed plain word: spec.success_criteria[0].measure
+  ERROR    'events' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[3]
+  ERROR    'every' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+6 more)
+  ERROR    'evolving' is neither a glossary term nor a confirmed plain word: spec.constraints[2].statement
+  ERROR    'examples' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1] (+1 more)
+  ERROR    'filler' is neither a glossary term nor a confirmed plain word: spec.success_criteria[4].statement
+  ERROR    'followers' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].metric (+1 more)
+  ERROR    'forms' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].outcome (+1 more)
+  ERROR    'fortnightly' is neither a glossary term nor a confirmed plain word: spec.success_criteria[0].measure
+  ERROR    'founder' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+10 more)
+  ERROR    'freelancers' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[2]
+  ERROR    'goals' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[5].statement
+  ERROR    'goes' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[4].statement
+  ERROR    'holds' is neither a glossary term nor a confirmed plain word: spec.success_criteria[0].statement
+  ERROR    'hours' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[1].metric (+6 more)
+  ERROR    'invisible' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'keep' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+2 more)
+  ERROR    'launch' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[3]
+  ERROR    'leaders' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement (+1 more)
+  ERROR    'learn' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[2].statement
+  ERROR    'left' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'licensing' is neither a glossary term nor a confirmed plain word: spec.constraints[3].statement
+  ERROR    'list' is neither a glossary term nor a confirmed plain word: spec.what.done_state
+  ERROR    'little' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'log' is neither a glossary term nor a confirmed plain word: spec.what.done_state (+1 more)
+  ERROR    'make' is neither a glossary term nor a confirmed plain word: spec.success_criteria[4].measure
+  ERROR    'marketing' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement (+5 more)
+  ERROR    'minute' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[1].statement
+  ERROR    'most' is neither a glossary term nor a confirmed plain word: spec.constraints[0].statement
+  ERROR    'named' is neither a glossary term nor a confirmed plain word: spec.success_criteria[4].measure
+  ERROR    'names' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[4]
+  ERROR    'new' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].metric (+1 more)
+  ERROR    'overclaims' is neither a glossary term nor a confirmed plain word: spec.constraints[2].statement (+1 more)
+  ERROR    'own' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1]
+  ERROR    'pages' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[3]
+  ERROR    'paid' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[0]
+  ERROR    'pattern' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[2].statement
+  ERROR    'percent' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].target
+  ERROR    'planned' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].metric (+1 more)
+  ERROR    'plus' is neither a glossary term nor a confirmed plain word: spec.success_criteria[2].measure
+  ERROR    'posts' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].metric (+14 more)
+  ERROR    'practical' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[2].statement
+  ERROR    'presence' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].outcome
+  ERROR    'pricing' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[3]
+  ERROR    'proprietary' is neither a glossary term nor a confirmed plain word: spec.constraints[3].statement
+  ERROR    'public' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].outcome (+1 more)
+  ERROR    'real' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[1].statement (+1 more)
+  ERROR    'recording' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[1].statement
+  ERROR    'review' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[2]
+  ERROR    'rhythm' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[0].statement
+  ERROR    'runs' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1] (+1 more)
+  ERROR    'sales' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[3]
+  ERROR    'sample' is neither a glossary term nor a confirmed plain word: spec.success_criteria[4].measure (+1 more)
+  ERROR    'schedule' is neither a glossary term nor a confirmed plain word: spec.success_criteria[0].measure
+  ERROR    'see' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[4].statement (+1 more)
+  ERROR    'showing' is neither a glossary term nor a confirmed plain word: spec.what.done_state (+1 more)
+  ERROR    'sign' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[4].statement
+  ERROR    'sign-off' is neither a glossary term nor a confirmed plain word: spec.what.exclusions[5] (+1 more)
+  ERROR    'skills' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1] (+1 more)
+  ERROR    'specs' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[1] (+1 more)
+  ERROR    'spec-driven' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].outcome
+  ERROR    'specification-first' is neither a glossary term nor a confirmed plain word: spec.what.inclusions[0]
+  ERROR    'spent' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[1].metric
+  ERROR    'start' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+4 more)
+  ERROR    'stay' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement (+2 more)
+  ERROR    'steady' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].outcome (+1 more)
+  ERROR    'stream' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner
+  ERROR    'struggles' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement
+  ERROR    'subscribers' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].metric (+1 more)
+  ERROR    'sustainable' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner
+  ERROR    'takes' is neither a glossary term nor a confirmed plain word: spec.constraints[0].statement
+  ERROR    'teams' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].outcome (+1 more)
+  ERROR    'time' is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement (+3 more)
+  ERROR    'time-poor' is neither a glossary term nor a confirmed plain word: spec.summary.one_liner
+  ERROR    'today' is neither a glossary term nor a confirmed plain word: spec.constraints[2].statement
+  ERROR    'trace' is neither a glossary term nor a confirmed plain word: spec.success_criteria[4].measure
+  ERROR    'tracked' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[1].baseline (+1 more)
+  ERROR    'try' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].outcome (+1 more)
+  ERROR    'turn' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[1].statement
+  ERROR    'verbatim' is neither a glossary term nor a confirmed plain word: spec.constraints[3].statement
+  ERROR    'weeks' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].timeframe (+17 more)
+  ERROR    'weekly' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[0].statement (+4 more)
+  ERROR    'went' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].metric
+  ERROR    'whether' is neither a glossary term nor a confirmed plain word: spec.what.capabilities[5].statement
+  ERROR    'work' is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].outcome (+5 more)

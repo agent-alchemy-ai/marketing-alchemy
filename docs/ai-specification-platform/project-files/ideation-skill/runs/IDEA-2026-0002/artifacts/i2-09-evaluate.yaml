@@ -1,0 +1,116 @@
+apiVersion: specs.platform/v1alpha1
+kind: GateEvaluation
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: evaluate
+  iteration: 2
+  produced_by:
+    name: Ideation evaluator
+    role: AI assistant (same session as author)
+    kind: agent
+content:
+  evaluation:
+    gate: ideation-gate/v1
+    evaluated_by:
+    - name: Ideation evaluator
+      role: AI assistant (same session as author)
+      kind: agent
+    date: '2026-10-10'
+    scores:
+      problem_validity:
+        score: 3
+        rationale: The time constraint is directly observed (EV-1) and the inconsistency pattern is documented (EV-2),
+          but audience reach is an assumption (EV-4)
+        evidence_refs:
+        - EV-1
+        - EV-2
+        - EV-3
+      value:
+        score: 3
+        rationale: Clear benefit to the founder and two audiences with targets, none measured yet; audience target
+          is the owner's choice, not derived
+        evidence_refs:
+        - OUT-1
+        - OUT-3
+        - OUT-4
+        - ACT-1
+        - ACT-2
+      actor_clarity:
+        score: 5
+        rationale: Primary, two secondary, approver, agent, negative and system actors, each with jobs, pains, gains
+          and a value proposition
+        evidence_refs:
+        - ACT-1
+        - ACT-2
+        - ACT-3
+        - ACT-4
+        - ACT-5
+        - ACT-6
+        - ACT-7
+      differentiation:
+        score: 3
+        rationale: Honest that tools are complements; the dogfood angle (content from real runs) is distinctive
+          but untested
+        evidence_refs:
+        - CAP-3
+        - ASM-4
+      viability:
+        score: 3
+        rationale: Cheap, no spend, fits the go-to-market need; business case rests on untested reach
+        evidence_refs:
+        - CON-1
+        - ASM-3
+      feasibility_signal:
+        score: 4
+        rationale: 'The constraints are now compatible: CON-6 is negotiable and sized to CON-1, with a pre-agreed
+          order of cuts; ASM-1 and ASM-2 remain untested'
+        evidence_refs:
+        - CON-1
+        - CON-6
+        - ASM-1
+        - ASM-2
+      risk_posture:
+        score: 4
+        rationale: Top risk re-rated with a mitigation that respects the constraints; ethical, privacy and compliance
+          risks mitigated by sign-off and CON-4
+        evidence_refs:
+        - RSK-1
+        - RSK-2
+        - RSK-3
+        - RSK-4
+      strategic_fit:
+        score: 5
+        rationale: Directly advances finding design partners, with a strong why-now (primitives and skills just
+          defined)
+        evidence_refs:
+        - OUT-4
+      spec_quality:
+        score: 4
+        rationale: No contradictions left, traceable IDs, measurable criteria, no how; OUT-1 still counts days while
+          SC-1 counts weeks
+        evidence_refs:
+        - SC-1
+        - OUT-1
+        - CON-6
+    result:
+      weighted_score: 72.0
+      hard_gates:
+        problem_evidenced: true
+        primary_actor_with_value_prop: true
+        measurable_success_criteria: true
+        exclusions_stated: true
+        no_blocking_open_questions: true
+        accountable_owner: true
+        no_how_leakage: true
+        critical_dimensions_at_least_3: true
+      recommendation: go-with-conditions
+      conditions:
+      - raise problem_validity (scored 3/5)
+      - raise value (scored 3/5)
+      - raise differentiation (scored 3/5)
+      - raise viability (scored 3/5)
+    pre_mortem:
+    - The Monday recording slipped twice and the week had nothing to cut from (ASM-1)
+    - X posts drifted into generic AI commentary (RSK-2)
+    - Followers grew but nobody asked for a conversation (RSK-5)

@@ -1,0 +1,372 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.platform/schemas/ideation-spec/v1alpha1",
+  "title": "IdeationSpec",
+  "description": "The origin specification of an initiative (new product, modernization, or feature). Captures the who, what, why, when and where without the how, plus actors and value, constraints, landscape, risks, an evaluation gate and a human approval. It is the input contract for the requirements / origin PRD phase.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "additionalProperties": false,
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Z]{1,4}-[0-9]+$" },
+    "nonEmpty": { "type": "string", "minLength": 3 },
+    "level": { "enum": ["low", "medium", "high"] },
+    "term_cell": {"type": "object", "properties": {"status": {"enum": ["answered", "open", "deferred", "n/a"], "description": "answered (with answer), open (asked, not yet answered), deferred (a how, carried to the next phase), n/a (this W does not apply to the term)"}, "question": {"type": "string"}, "answer": {"type": "string"}, "answered_by": {"type": "string"}, "date": {"type": "string"}, "blocking": {"type": "boolean", "description": "true when the answer could change go/no-go or contradicts another statement"}, "next_phase_question": {"type": "string", "description": "For deferred cells: the question handed to the next phase."}, "refs": {"type": "array", "items": {"type": "string"}, "description": "Ids the answer rests on or conflicts with (CON-*, Q*, ASM-*, ...)."}, "scope": {"enum": ["in", "out"], "description": "This answer moves the scope boundary: in (adds work) or out (rules work out). refs must name the INC-* or EXC-* boundary item a human decided."}}},
+    "boundary": {"oneOf": [{"type": "string", "minLength": 3}, {"type": "object", "required": ["statement"], "properties": {"id": {"type": "string", "pattern": "^(INC|EXC)-[0-9]+$"}, "statement": {"type": "string", "minLength": 3}, "because": {"type": "string", "description": "The why: which outcome this serves (inclusion) or protects by not doing it (exclusion)."}, "refs": {"type": "array", "items": {"type": "string"}, "description": "Ids the reason rests on: OUT-*, CON-*, RSK-*, ASM-*, EV-*."}, "decided_by": {"$ref": "#/$defs/person"}, "date": {"type": "string"}}}]},
+    "term": {"type": "object", "required": ["id", "text", "part", "role"], "description": "One word or phrase a spec relies on, with the W's asked of it. Nouns name actors, objects and scopes; verbs name actions and events; qualifiers (relevant, daily, real) are where vagueness usually hides.", "properties": {"id": {"type": "string", "pattern": "^TERM-[a-z0-9-]+$"}, "text": {"type": "string", "minLength": 1, "description": "The term as it appears in the statements."}, "aliases": {"type": "array", "items": {"type": "string"}, "description": "Other surface forms that mean the same thing (daily, every day)."}, "part": {"enum": ["noun", "verb", "qualifier", "phrase"]}, "role": {"enum": ["actor", "object", "scope", "action", "event", "qualifier", "measure", "time"]}, "definition": {"type": "string", "description": "What the term means in this spec, in words a newcomer understands."}, "examples": {"type": "array", "items": {"type": "string"}}, "counter_examples": {"type": "array", "items": {"type": "string"}}, "w": {"type": "object", "additionalProperties": false, "properties": {"who": {"$ref": "#/$defs/term_cell"}, "what": {"$ref": "#/$defs/term_cell"}, "when": {"$ref": "#/$defs/term_cell"}, "where": {"$ref": "#/$defs/term_cell"}, "why": {"$ref": "#/$defs/term_cell"}, "how": {"$ref": "#/$defs/term_cell"}}}, "used_by": {"type": "array", "items": {"type": "string"}, "description": "Ids of the statements that rely on the term (CAP-*, SC-*, CON-*, OUT-*, ...)."}, "inherited_from": {"type": "string", "description": "A DomainLanguage or parent spec the definition comes from, when it was not defined here."}, "status": {"enum": ["proposed", "defined", "contested"], "default": "proposed"}, "serves": {"type": "array", "items": {"type": "string"}, "description": "Computed or stated: the outcomes (OUT-*) the term's statements serve, so every word traces to a why."}}},
+    "person": {
+      "type": "object",
+      "required": ["name", "role"],
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "kind": { "enum": ["human", "agent"], "default": "human" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["id", "claim", "type", "strength"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "claim": { "$ref": "#/$defs/nonEmpty" },
+        "source": { "type": "string" },
+        "type": { "enum": ["data", "interview", "support-ticket", "survey", "observation", "market-research", "competitor", "regulation", "expert-opinion", "assumption"] },
+        "strength": { "enum": ["strong", "moderate", "weak"] }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": ["score", "rationale"],
+      "properties": {
+        "score": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "rationale": { "$ref": "#/$defs/nonEmpty" },
+        "evidence_refs": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "const": "IdeationSpec" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "title", "version", "status", "initiative_type", "created", "owner"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^IDEA-[0-9]{4}-[0-9]{4}$" },
+        "title": { "$ref": "#/$defs/nonEmpty" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "status": { "enum": ["draft", "clarifying", "in-review", "approved", "approved-with-conditions", "revise", "rejected", "superseded"] },
+        "initiative_type": { "enum": ["new-product", "modernization", "feature"] },
+        "created": { "type": "string", "format": "date" },
+        "updated": { "type": "string", "format": "date" },
+        "owner": { "$ref": "#/$defs/person" },
+        "authors": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "sensitivity": { "enum": ["public", "internal", "confidential", "restricted"], "default": "internal" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "lineage": {
+          "type": "object",
+          "properties": {
+            "parent_spec": { "type": ["string", "null"] },
+            "supersedes": { "type": ["string", "null"] },
+            "related": { "type": "array", "items": { "type": "string" } },
+            "decisions": { "type": "array", "items": { "type": "string", "pattern": "^PDR-" }, "description": "Product decision records about this idea, oldest first; the engine appends one when the decide step completes." }
+          }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["summary", "why", "who", "what", "when", "where", "constraints", "assumptions", "risks", "landscape", "success_criteria"],
+      "properties": {
+        "summary": {
+          "type": "object",
+          "required": ["rough_idea", "one_liner", "problem_statement"],
+          "properties": {
+            "rough_idea": { "type": "string", "description": "The original input, verbatim. Never edited." },
+            "one_liner": { "$ref": "#/$defs/nonEmpty" },
+            "problem_statement": { "$ref": "#/$defs/nonEmpty" },
+            "trying_to": { "enum": ["build", "plan", "improve", "decide"] }
+          }
+        },
+        "why": {
+          "type": "object",
+          "required": ["problem_evidence", "desired_outcomes", "cost_of_inaction"],
+          "properties": {
+            "problem_evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/evidence" } },
+            "cost_of_inaction": { "$ref": "#/$defs/nonEmpty" },
+            "strategic_alignment": { "type": "string" },
+            "desired_outcomes": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "outcome", "metric"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/id" },
+                  "outcome": { "$ref": "#/$defs/nonEmpty" },
+                  "metric": { "type": "string" },
+                  "baseline": { "type": ["string", "number", "null"] },
+                  "target": { "type": ["string", "number", "null"] },
+                  "timeframe": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "who": {
+          "type": "object",
+          "required": ["actors"],
+          "properties": {
+            "actors": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "name", "type", "jobs", "pains", "gains", "value_proposition"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/id" },
+                  "name": { "type": "string" },
+                  "type": { "enum": ["primary", "secondary", "stakeholder", "approver", "negative", "system", "agent"] },
+                  "description": { "type": "string" },
+                  "jobs": { "type": "array", "items": { "type": "string" } },
+                  "pains": { "type": "array", "items": { "type": "string" } },
+                  "gains": { "type": "array", "items": { "type": "string" } },
+                  "wants": { "type": "array", "items": { "type": "string" } },
+                  "value_proposition": { "type": "string" },
+                  "benefits": { "type": "array", "items": { "type": "string" } },
+                  "current_alternative": { "type": "string" },
+                  "size_or_reach": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "what": {
+          "type": "object",
+          "required": ["capabilities", "inclusions", "exclusions", "done_state"],
+          "properties": {
+            "capabilities": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["id", "statement", "actors", "priority"],
+                "properties": {
+                  "id": { "$ref": "#/$defs/id" },
+                  "statement": { "$ref": "#/$defs/nonEmpty" },
+                  "actors": { "type": "array", "items": { "type": "string" } },
+                  "outcome_refs": { "type": "array", "items": { "type": "string" } },
+                  "priority": { "enum": ["must", "should", "could", "wont"] }
+                }
+              }
+            },
+            "inclusions": { "type": "array", "items": { "$ref": "#/$defs/boundary" } },
+            "exclusions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/boundary" } },
+            "done_state": { "$ref": "#/$defs/nonEmpty" },
+            "final_artifacts": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "when": {
+          "type": "object",
+          "required": ["why_now"],
+          "properties": {
+            "why_now": { "$ref": "#/$defs/nonEmpty" },
+            "trigger_moments": { "type": "array", "items": { "type": "string" } },
+            "target_window": { "type": "string" },
+            "deadlines": { "type": "array", "items": { "type": "string" } },
+            "appetite": { "type": "string", "description": "How much time or money this idea is worth, not an estimate." }
+          }
+        },
+        "where": {
+          "type": "object",
+          "required": ["contexts"],
+          "properties": {
+            "contexts": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+            "existing_systems": { "type": "array", "items": { "type": "string" } },
+            "jurisdictions": { "type": "array", "items": { "type": "string" } },
+            "organizational_scope": { "type": "string" }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "type", "statement"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "type": { "enum": ["business", "legal", "regulatory", "budget", "time", "organizational", "brand", "data", "technical-boundary", "ethical"] },
+              "statement": { "$ref": "#/$defs/nonEmpty" },
+              "source": { "type": "string" },
+              "negotiable": { "type": "boolean" }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "risk_if_wrong", "validation"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "statement": { "$ref": "#/$defs/nonEmpty" },
+              "risk_if_wrong": { "$ref": "#/$defs/level" },
+              "validation": { "type": "string" },
+              "status": { "enum": ["untested", "validated", "invalidated"], "default": "untested" }
+            }
+          }
+        },
+        "risks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "category", "description", "likelihood", "impact"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "category": { "enum": ["value", "usability", "feasibility", "viability", "ethical", "security", "privacy", "compliance", "delivery", "adoption"] },
+              "description": { "$ref": "#/$defs/nonEmpty" },
+              "likelihood": { "$ref": "#/$defs/level" },
+              "impact": { "$ref": "#/$defs/level" },
+              "mitigation": { "type": "string" }
+            }
+          }
+        },
+        "sensitive_information": {
+          "type": "object",
+          "properties": {
+            "present": { "type": "boolean" },
+            "categories": { "type": "array", "items": { "type": "string" } },
+            "handling": { "type": "string" }
+          }
+        },
+        "landscape": {
+          "type": "object",
+          "required": ["alternatives", "differentiation"],
+          "properties": {
+            "existing_features": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "gap"],
+                "properties": { "name": { "type": "string" }, "description": { "type": "string" }, "gap": { "type": "string" } }
+              }
+            },
+            "alternatives": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["name", "type"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "type": { "enum": ["direct-competitor", "indirect-competitor", "substitute", "internal", "build-vs-buy", "do-nothing"] },
+                  "strengths": { "type": "array", "items": { "type": "string" } },
+                  "weaknesses": { "type": "array", "items": { "type": "string" } },
+                  "source": { "type": "string" },
+                  "verified": { "type": "boolean" }
+                }
+              }
+            },
+            "differentiation": { "$ref": "#/$defs/nonEmpty" }
+          }
+        },
+        "success_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["id", "statement", "measure", "threshold"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "statement": { "$ref": "#/$defs/nonEmpty" },
+              "measure": { "type": "string" },
+              "threshold": { "type": ["string", "number"] },
+              "outcome_ref": { "type": "string" },
+              "evaluator": { "enum": ["human", "metric", "llm-judge", "test"], "description": "How a later phase checks this criterion." }
+            }
+          }
+        },
+        "approvers": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "open_questions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["id", "question", "blocking"],
+            "properties": {
+              "id": { "$ref": "#/$defs/id" },
+              "question": { "type": "string" },
+              "owner": { "type": "string" },
+              "blocking": { "type": "boolean" }
+            }
+          }
+        },
+        "clarifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["question", "answer"],
+            "properties": {
+              "question": { "type": "string" },
+              "answer": { "type": "string" },
+              "answered_by": { "type": "string" },
+              "date": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "glossary": {"type": "array", "description": "The terms this spec relies on, each with the W's that apply to it answered, open or deferred. Approved terms are promoted to the domain language.", "items": {"$ref": "#/$defs/term"}},
+    "plain_words": {"type": "object", "description": "Words in the statements that mean their ordinary dictionary sense here, so they need no glossary entry. A named human confirms the list: a word wrongly called plain is how scope slips in unnoticed.", "required": ["words", "confirmed_by"], "properties": {"words": {"type": "array", "items": {"type": "string"}}, "confirmed_by": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "role": {"type": "string"}, "kind": {"enum": ["human", "agent"]}}}, "date": {"type": "string"}, "inherited_from": {"type": "string", "description": "A DomainLanguage whose plain words were reused."}}},
+    "evaluation": {
+      "type": "object",
+      "required": ["gate", "scores"],
+      "properties": {
+        "gate": { "const": "ideation-gate/v1" },
+        "evaluated_by": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+        "date": { "type": "string" },
+        "scores": {
+          "type": "object",
+          "required": ["problem_validity", "value", "actor_clarity", "differentiation", "viability", "feasibility_signal", "risk_posture", "strategic_fit", "spec_quality"],
+          "additionalProperties": false,
+          "properties": {
+            "problem_validity": { "$ref": "#/$defs/score" },
+            "value": { "$ref": "#/$defs/score" },
+            "actor_clarity": { "$ref": "#/$defs/score" },
+            "differentiation": { "$ref": "#/$defs/score" },
+            "viability": { "$ref": "#/$defs/score" },
+            "feasibility_signal": { "$ref": "#/$defs/score" },
+            "risk_posture": { "$ref": "#/$defs/score" },
+            "strategic_fit": { "$ref": "#/$defs/score" },
+            "spec_quality": { "$ref": "#/$defs/score" }
+          }
+        },
+        "result": {
+          "type": "object",
+          "properties": {
+            "weighted_score": { "type": "number" },
+            "hard_gates": { "type": "object", "additionalProperties": { "type": "boolean" } },
+            "recommendation": { "enum": ["go", "go-with-conditions", "revise", "no-go"] },
+            "conditions": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "required": ["decision", "decided_by", "date", "rationale"],
+      "properties": {
+        "decision": { "enum": ["approved", "approved-with-conditions", "revise", "rejected"] },
+        "decided_by": { "$ref": "#/$defs/person" },
+        "date": { "type": "string" },
+        "rationale": { "$ref": "#/$defs/nonEmpty" },
+        "conditions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "handoff": {
+      "type": "object",
+      "properties": {
+        "next_phase": { "enum": ["discovery", "requirements", "architecture", "experiment", "none"] },
+        "outputs": { "type": "array", "items": { "type": "string" } },
+        "must_preserve": { "type": "array", "items": { "type": "string" }, "description": "IDs the next phase must trace to (OUT-, ACT-, CAP-, CON-, SC-)." },
+        "next_phase_questions": { "type": "array", "items": { "type": "string" }, "description": "The how questions deliberately deferred to later phases." }
+      }
+    }
+  }
+}

@@ -1,0 +1,255 @@
+apiVersion: specs.platform/v1alpha1
+kind: WorkflowRun
+workflow: ../../../workflow/ideation.workflow.yaml   # absolute path in the original run
+workflow_id: ideation
+subject_id: IDEA-2026-0002
+started: '2026-10-10T16:54:29+00:00'
+status: completed
+current: null
+iteration: 2
+history:
+- step: capture-idea
+  phase: idea
+  iteration: 1
+  artifact: artifacts/i1-01-capture-idea.yaml
+  completed: '2026-10-10T16:54:30+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: clarify
+- step: clarify
+  phase: idea
+  iteration: 1
+  artifact: artifacts/i1-02-clarify.yaml
+  completed: '2026-10-10T16:54:30+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  next: define-problem
+- step: define-problem
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-03-define-problem.yaml
+  completed: '2026-10-10T16:54:30+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: define-actors
+- step: define-actors
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-04-define-actors.yaml
+  completed: '2026-10-10T16:54:30+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: scan-landscape
+- step: scan-landscape
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-05-scan-landscape.yaml
+  completed: '2026-10-10T16:54:31+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: define-scope
+- step: define-scope
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-06-define-scope.yaml
+  completed: '2026-10-10T16:54:31+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: assess-risks
+- step: assess-risks
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-07-assess-risks.yaml
+  completed: '2026-10-10T16:54:31+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: define-success
+- step: define-success
+  phase: define
+  iteration: 1
+  artifact: artifacts/i1-08-define-success.yaml
+  completed: '2026-10-10T16:54:32+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: evaluate
+- step: evaluate
+  phase: eval
+  iteration: 1
+  artifact: artifacts/i1-09-evaluate.yaml
+  completed: '2026-10-10T16:54:57+00:00'
+  produced_by:
+    name: Ideation evaluator
+    role: AI assistant (same session as author)
+    kind: agent
+  reviewed_by: null
+  next: decide
+- step: decide
+  phase: eval
+  iteration: 1
+  artifact: artifacts/i1-10-decide.yaml
+  completed: '2026-10-10T16:55:12+00:00'
+  produced_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  reviewed_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  next: refine
+- step: refine
+  phase: refine
+  iteration: 1
+  artifact: artifacts/i1-11-refine.yaml
+  completed: '2026-10-10T16:55:13+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: clarify
+  route_reason: loop
+- step: clarify
+  phase: idea
+  iteration: 2
+  artifact: artifacts/i2-02-clarify.yaml
+  completed: '2026-10-10T16:55:23+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  next: define-problem
+- step: define-problem
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-03-define-problem.yaml
+  completed: '2026-10-10T16:55:24+00:00'
+  produced_by:
+    name: specflow
+    role: carry forward
+    kind: agent
+  reviewed_by: null
+  next: define-actors
+- step: define-actors
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-04-define-actors.yaml
+  completed: '2026-10-10T16:55:24+00:00'
+  produced_by:
+    name: specflow
+    role: carry forward
+    kind: agent
+  reviewed_by: null
+  next: scan-landscape
+- step: scan-landscape
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-05-scan-landscape.yaml
+  completed: '2026-10-10T16:55:25+00:00'
+  produced_by:
+    name: specflow
+    role: carry forward
+    kind: agent
+  reviewed_by: null
+  next: define-scope
+- step: define-scope
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-06-define-scope.yaml
+  completed: '2026-10-10T16:55:40+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: assess-risks
+- step: assess-risks
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-07-assess-risks.yaml
+  completed: '2026-10-10T16:55:40+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: define-success
+- step: define-success
+  phase: define
+  iteration: 2
+  artifact: artifacts/i2-08-define-success.yaml
+  completed: '2026-10-10T16:55:41+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: evaluate
+- step: evaluate
+  phase: eval
+  iteration: 2
+  artifact: artifacts/i2-09-evaluate.yaml
+  completed: '2026-10-10T16:55:57+00:00'
+  produced_by:
+    name: Ideation evaluator
+    role: AI assistant (same session as author)
+    kind: agent
+  reviewed_by: null
+  next: decide
+- step: decide
+  phase: eval
+  iteration: 2
+  artifact: artifacts/i2-10-decide.yaml
+  completed: '2026-10-10T16:56:20+00:00'
+  produced_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  reviewed_by:
+    name: Chaco (simulated by Claude)
+    role: Agent Alchemy founder
+    kind: human
+  next: handoff
+- step: handoff
+  phase: close
+  iteration: 2
+  artifact: artifacts/i2-12-handoff.yaml
+  completed: '2026-10-10T16:56:21+00:00'
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+  reviewed_by: null
+  next: end
+finished: '2026-10-10T16:56:21+00:00'

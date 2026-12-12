@@ -1,0 +1,129 @@
+apiVersion: specs.platform/v1alpha1
+kind: GateEvaluation
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: evaluate
+  iteration: 1
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  evaluation:
+    gate: ideation-gate/v1
+    evaluated_by:
+    - name: Ideation evaluator
+      role: AI assistant (same session as author)
+      kind: agent
+    date: '2026-10-10'
+    scores:
+      problem_validity:
+        score: 3
+        rationale: The time constraint is directly observed (EV-1) and the inconsistency pattern is documented (EV-2),
+          but audience reach is an assumption (EV-4)
+        evidence_refs:
+        - EV-1
+        - EV-2
+        - EV-3
+      value:
+        score: 3
+        rationale: Clear benefit to the founder and two audiences with targets, none measured yet; audience target
+          is the owner's choice, not derived
+        evidence_refs:
+        - OUT-1
+        - OUT-3
+        - OUT-4
+        - ACT-1
+        - ACT-2
+      actor_clarity:
+        score: 5
+        rationale: Primary, two secondary, approver, agent, negative and system actors, each with jobs, pains, gains
+          and a value proposition
+        evidence_refs:
+        - ACT-1
+        - ACT-2
+        - ACT-3
+        - ACT-4
+        - ACT-5
+        - ACT-6
+        - ACT-7
+      differentiation:
+        score: 3
+        rationale: Honest that tools are complements; the dogfood angle (content from real runs) is distinctive
+          but untested
+        evidence_refs:
+        - CAP-3
+        - ASM-4
+      viability:
+        score: 3
+        rationale: Cheap, no spend, fits the go-to-market need; business case rests on untested reach
+        evidence_refs:
+        - CON-1
+        - ASM-3
+      feasibility_signal:
+        score: 2
+        rationale: 'Known blocker: CON-6 (daily on three channels, about 21 pieces a week) and CON-1 (5 hours) are
+          both non-negotiable and very likely incompatible; only ASM-1 and ASM-2 say otherwise and both are untested'
+        evidence_refs:
+        - CON-1
+        - CON-6
+        - ASM-1
+        - ASM-2
+        - RSK-1
+      risk_posture:
+        score: 3
+        rationale: Risks are named with mitigations, but the mitigation for the top risk (cut cadence) contradicts
+          the non-negotiable CON-6
+        evidence_refs:
+        - RSK-1
+        - RSK-2
+        - RSK-3
+        - RSK-4
+      strategic_fit:
+        score: 5
+        rationale: Directly advances finding design partners, with a strong why-now (primitives and skills just
+          defined)
+        evidence_refs:
+        - OUT-4
+      spec_quality:
+        score: 3
+        rationale: Complete and traceable with no how, but two non-negotiable constraints contradict each other
+        evidence_refs:
+        - CON-1
+        - CON-6
+        - SC-1
+        - SC-2
+    result:
+      weighted_score: 65.6
+      hard_gates:
+        problem_evidenced: true
+        primary_actor_with_value_prop: true
+        measurable_success_criteria: true
+        exclusions_stated: true
+        no_blocking_open_questions: true
+        no_blocking_open_terms: false
+        every_capability_serves_a_why: true
+        every_outcome_has_a_capability: true
+        boundaries_reasoned_and_human_decided: false
+        accountable_owner: true
+        no_how_leakage: true
+        critical_dimensions_at_least_3: true
+      recommendation: revise
+      conditions:
+      - raise feasibility_signal (scored 2/5)
+      - 'satisfy hard gate: no_blocking_open_terms'
+      - 'satisfy hard gate: boundaries_reasoned_and_human_decided'
+      - 'boundary: inclusions[0]: no reason and no decider (''Blog posts, YouTube Shorts and X posts about Agent'')'
+      - 'boundary: inclusions[1]: no reason and no decider (''Content drawn from the platform''s own specs, skill'')'
+      - 'boundary: inclusions[2]: no reason and no decider (''A weekly review of cadence, hours and audience'')'
+      - 'boundary: exclusions[0]: no reason and no decider (''Paid advertising'')'
+      - 'boundary: exclusions[1]: no reason and no decider (''Channels other than the blog, YouTube Shorts and X'')'
+      - 'boundary: exclusions[2]: no reason and no decider (''Agencies or freelancers'')'
+      - 'boundary: exclusions[3]: no reason and no decider (''Launch events, pricing or sales pages'')'
+      - 'boundary: exclusions[4]: no reason and no decider (''Client names or client work'')'
+      - 'boundary: exclusions[5]: no reason and no decider (''Anything published without the founder''s sign-off'')'
+    pre_mortem:
+    - 'Week 3: the daily cadence on three channels broke CON-1 and posting stopped (RSK-1)'
+    - Readers saw daily AI filler and unfollowed (RSK-2)
+    - Followers came from general AI enthusiasts, not design partners (RSK-5)

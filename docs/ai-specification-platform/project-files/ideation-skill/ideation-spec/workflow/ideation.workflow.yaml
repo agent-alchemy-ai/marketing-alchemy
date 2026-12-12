@@ -1,0 +1,81 @@
+# Ideation as a workflow: idea -> define -> eval -> refine -> back to idea, until a human decides.
+# Each step has one responsibility and owns specific sections of the IdeationSpec (the subject).
+# Run it with the spec-workflow engine:  python3 <spec-workflow>/scripts/specflow.py next <run-dir>
+apiVersion: specs.platform/v1alpha1
+kind: WorkflowDefinition
+metadata:
+  id: ideation
+  version: 2.2.0
+  title: Ideation (origin PRD)
+  domain: product
+spec:
+  purpose: >-
+    Turn a rough idea into an evaluated, human-approved IdeationSpec and origin PRD that state
+    who, what, why, when and where, never how, before any requirements or design work starts.
+  subject:
+    kind: IdeationSpec
+    apiVersion: specs.platform/v1alpha1
+    schema: ../assets/schema/ideation-spec.schema.json
+    template: ../assets/templates/ideation-spec.template.yaml
+  lexicons:
+    how-leak: lexicons/how-leak.txt
+    vague: ../../spec-workflow/library/lexicons/vague-qualifiers.txt
+    stopwords: ../../spec-workflow/library/lexicons/stopwords.txt
+  statements:   # what extract-terms pins down: every content word here is a defined term or a confirmed plain word
+    - spec.summary.one_liner
+    - spec.summary.problem_statement
+    - spec.why.desired_outcomes
+    - spec.what.capabilities
+    - spec.what.inclusions
+    - spec.what.exclusions   # what is not done is as important as what is done
+    - spec.what.done_state
+    - spec.constraints
+    - spec.success_criteria
+  defined_elsewhere:   # words already defined by the spec itself: actor names and the places it lives
+    - spec.who.actors[].name
+    - spec.where.contexts
+    - spec.where.existing_systems
+  limits:
+    max_iterations: 3
+  phases:
+    - id: idea
+      purpose: Capture the idea as given and clarify it with the people who own it.
+      subject_status: clarifying
+      steps: [steps/capture-idea.step.yaml, steps/clarify.step.yaml]
+    - id: define
+      purpose: Define the problem, the actors and their value, whether others are doing it, the scope, the risks, and the result that counts as success, then pin down the words those statements rely on.
+      subject_status: draft
+      steps:
+        - steps/define-problem.step.yaml
+        - steps/define-actors.step.yaml
+        - steps/scan-landscape.step.yaml
+        - steps/define-scope.step.yaml
+        - steps/assess-risks.step.yaml
+        - steps/define-success.step.yaml
+        - ../../spec-workflow/library/steps/extract-terms.step.yaml
+      exit_checks:
+        - { name: ideation-spec-valid, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py validate {subject}" }
+        - { name: no-how-anywhere, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py lint {subject}" }
+    - id: eval
+      purpose: Score the idea for validity and value, then let a named human decide.
+      subject_status: in-review
+      steps: [steps/evaluate.step.yaml, steps/decide.step.yaml]
+    - id: refine
+      purpose: Turn the decision's conditions into a plan and choose where the next loop re-enters.
+      subject_status: revise
+      steps: [steps/refine.step.yaml]
+    - id: close
+      purpose: Hand the approved spec and origin PRD to the next phase.
+      steps: [steps/handoff.step.yaml]
+  routes:
+    decide:
+      select: approval.decision
+      cases:
+        approved: { next: handoff, status: approved }
+        approved-with-conditions: { next: handoff, status: approved-with-conditions }
+        revise: { next: refine, status: revise }
+        rejected: { next: end, status: rejected }
+    refine:
+      select: refinement.reenter_at
+    handoff:
+      next: end

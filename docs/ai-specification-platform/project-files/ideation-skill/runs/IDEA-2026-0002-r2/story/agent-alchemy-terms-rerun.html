@@ -1,0 +1,528 @@
+<title>Asking the W's of Every Word</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Caveat:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column on proof paper; a spec sentence marked up in pen opens the story, side-by-side "before / after" proofs carry the evidence, and the glossary is a term-by-W grid. */
+:root {
+  --paper: #f6f7f4;
+  --sheet: #ffffff;
+  --ink: #1d2230;
+  --ink-soft: #5a6172;
+  --rule: #dde0e3;
+  --pen: #2340b8;          /* ballpoint blue: Chaco's annotations */
+  --pen-wash: #e6eafb;
+  --red: #b42318;          /* blocking */
+  --red-wash: #fbe8e6;
+  --green: #1f7a4d;        /* answered */
+  --green-wash: #e3f3ea;
+  --grey-wash: #eceef2;    /* deferred */
+  --font-body: "Spectral", Georgia, "Times New Roman", serif;
+  --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #151821; --sheet: #1c202b; --ink: #e7e9ef; --ink-soft: #a3a9b8; --rule: #2f3442;
+  --pen: #8ea2ff; --pen-wash: #232c52; --red: #ff8a7a; --red-wash: #3a1f1d; --green: #6fd3a0; --green-wash: #183227; --grey-wash: #262a35;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --paper: #151821; --sheet: #1c202b; --ink: #e7e9ef; --ink-soft: #a3a9b8; --rule: #2f3442;
+  --pen: #8ea2ff; --pen-wash: #232c52; --red: #ff8a7a; --red-wash: #3a1f1d; --green: #6fd3a0; --green-wash: #183227; --grey-wash: #262a35;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 980px; margin: 0 auto; padding-inline: 20px; padding-block: 40px 80px; display: grid; gap: 64px; }
+.col { max-width: 680px; }
+h1, h2, h3 { line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: -0.01em; }
+h2 { font-size: 1.7rem; font-weight: 700; }
+h3 { font-size: 1.15rem; font-weight: 600; }
+p { margin: 0; }
+.stack { display: grid; gap: 16px; }
+.eyebrow { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.lede { font-size: 1.2rem; color: var(--ink); }
+.soft { color: var(--ink-soft); }
+.mono, code { font-family: var(--font-mono); font-size: 0.84em; }
+.hand { font-family: var(--font-hand); color: var(--pen); font-size: 1.35rem; line-height: 1.1; }
+a { color: var(--pen); }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 2px; }
+
+/* The marked-up sentence */
+.proof { background: var(--sheet); border: 1px solid var(--rule); padding: 28px 24px 22px; display: grid; gap: 18px; }
+.sentence { font-size: clamp(1.25rem, 3.2vw, 1.75rem); font-style: italic; line-height: 2.4; }
+.mk { position: relative; white-space: nowrap; }
+.mk::after { content: attr(data-w); position: absolute; left: 0; top: -1.45em; font-family: var(--font-hand); font-style: normal; font-size: 0.75em; color: var(--pen); white-space: nowrap; line-height: 1; }
+.n { text-decoration: underline 2px var(--pen); text-underline-offset: 6px; }
+.v { text-decoration: underline double 2px var(--pen); text-underline-offset: 6px; }
+.q { border: 2px solid var(--red); border-radius: 50%; padding: 0 6px; }
+.q::after { color: var(--red); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 0.9rem; color: var(--ink-soft); }
+.legend span b { font-weight: 600; color: var(--ink); }
+.math { border-top: 1px dashed var(--rule); padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+.math .big { font-family: var(--font-mono); font-size: 1.5rem; color: var(--red); }
+
+/* Scoreboard */
+.score { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.cell { background: var(--sheet); padding: 18px 18px 16px; display: grid; gap: 6px; align-content: start; }
+.cell .label { font-size: 0.9rem; color: var(--ink-soft); }
+.cell .vals { display: flex; align-items: baseline; gap: 10px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.cell .was { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: var(--red); font-size: 1.05rem; }
+.cell .now { font-size: 1.5rem; color: var(--ink); font-weight: 500; }
+.cell .arrow { color: var(--ink-soft); }
+
+/* Two runs side by side */
+.runs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.run { background: var(--sheet); border: 1px solid var(--rule); padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.run h3 { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.steps li { display: grid; grid-template-columns: 92px 1fr; gap: 10px; font-size: 0.95rem; }
+.steps .k { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink-soft); padding-top: 3px; }
+.pill { display: inline-block; font-family: var(--font-mono); font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.pill.red { background: var(--red-wash); color: var(--red); }
+.pill.green { background: var(--green-wash); color: var(--green); }
+.pill.grey { background: var(--grey-wash); color: var(--ink-soft); }
+.pill.blue { background: var(--pen-wash); color: var(--pen); }
+blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--rule); color: var(--ink-soft); font-style: italic; font-size: 0.95rem; }
+
+/* Catches */
+.catches { display: grid; gap: 28px; }
+.catch { display: grid; gap: 12px; padding-top: 22px; border-top: 1px solid var(--rule); }
+.catch-head { display: flex; gap: 14px; align-items: baseline; flex-wrap: wrap; }
+.catch-head .term { font-family: var(--font-mono); font-size: 0.78rem; color: var(--pen); }
+.ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.ba > div { min-width: 0; padding: 12px 14px; background: var(--sheet); border: 1px solid var(--rule); display: grid; gap: 6px; align-content: start; font-size: 0.95rem; }
+.ba .tag { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-soft); }
+.ba .before { color: var(--ink-soft); }
+.ba .after { border-color: var(--green); }
+.ask { font-family: var(--font-hand); color: var(--pen); font-size: 1.3rem; line-height: 1.2; }
+.src { font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-soft); overflow-wrap: anywhere; }
+
+/* Glossary grid */
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.toolbar button { font: inherit; font-size: 0.9rem; padding: 6px 14px; border: 1px solid var(--rule); background: var(--sheet); color: var(--ink); border-radius: 999px; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--pen); border-color: var(--pen); color: var(--sheet); }
+.gridwrap { overflow-x: auto; border: 1px solid var(--rule); background: var(--sheet); }
+table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 0.88rem; }
+th, td { padding: 8px 10px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); font-weight: 500; }
+td.t { min-width: 170px; }
+td.t b { display: block; font-weight: 600; }
+td.t span { font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-soft); }
+td.w { width: 12%; }
+.dot { display: block; padding: 4px 6px; border-radius: 4px; font-size: 0.78rem; line-height: 1.3; }
+.dot.answered { background: var(--green-wash); color: var(--green); }
+.dot.open { background: var(--pen-wash); color: var(--pen); }
+.dot.blocking { background: var(--red-wash); color: var(--red); font-weight: 600; }
+.dot.deferred { background: var(--grey-wash); color: var(--ink-soft); }
+.dot.none { color: var(--rule); }
+.counts { font-size: 0.9rem; color: var(--ink-soft); }
+.counts b { font-family: var(--font-mono); font-weight: 500; color: var(--ink); }
+.detail { font-size: 0.9rem; color: var(--ink-soft); min-height: 1.6em; }
+
+/* Evidence */
+pre { margin: 0; overflow-x: auto; background: var(--sheet); border: 1px solid var(--rule); padding: 14px 16px; font-family: var(--font-mono); font-size: 0.78rem; line-height: 1.55; color: var(--ink); }
+pre .err { color: var(--red); }
+pre .ok { color: var(--green); }
+.files { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+.files li { display: grid; grid-template-columns: minmax(0, 1fr); font-size: 0.92rem; }
+.files code { color: var(--ink); overflow-wrap: anywhere; }
+ul.plain { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.two > * { min-width: 0; }
+footer { font-size: 0.85rem; color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 16px; }
+.marks { display: none; list-style: none; margin: 0; padding: 0; gap: 4px; }
+@media (max-width: 600px) { .mk::after { display: none; } .sentence { line-height: 1.9; } .marks { display: grid; } }
+@media (max-width: 480px) { .wrap { padding-inline: 16px; } .steps li { grid-template-columns: 1fr; gap: 2px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<main class="wrap">
+
+<header class="stack col">
+  <p class="eyebrow">IDEA-2026-0002 · Agent Alchemy marketing · re-run on ideation 2.1</p>
+  <h1>Asking the W's of every word</h1>
+  <p class="lede">We ran the same marketing idea again, this time underlining every noun, verb and qualifier and asking who, what, when, where and why of each. The plan that passed the old gate had 112 words nobody had accounted for and 19 vague ones, nine boundaries with no stated why, a time budget that left no room for replies, and two meanings of "daily". In the re-run, the gate itself refused round 1. In the original run, only a human overruling the gate stopped it.</p>
+</header>
+
+<section class="proof" aria-label="The method on one sentence">
+  <p class="eyebrow">The method, on the round-1 constraint that broke the plan</p>
+  <p class="sentence">
+    "<span class="mk n" data-w="what? a post on which channel?">Something</span> is
+    <span class="mk v" data-w="who? in how long?">posted</span>
+    <span class="mk q" data-w="calendar or working day?">every day</span> on
+    <span class="mk n" data-w="where? all three?">each channel</span>."
+  </p>
+  <ul class="marks hand">
+    <li>Something → what? a post on which channel?</li>
+    <li>posted → who? in how long?</li>
+    <li>every day → calendar or working day?</li>
+    <li>each channel → where? all three?</li>
+  </ul>
+  <div class="legend">
+    <span><b>single underline</b> noun</span>
+    <span><b>double underline</b> verb</span>
+    <span><b>circle</b> qualifier (vague)</span>
+    <span class="soft">CON-6, round 1 of the original run</span>
+  </div>
+  <div class="math">
+    <span class="big">21 pieces ÷ 5 h ≈ 14 min</span>
+    <span>Seven blog posts, seven Shorts and seven X posts a week, inside the 5 founder hours of CON-1, gives about 14 minutes per piece, including recording, editing and sign-off. Putting the who answer (Q3) next to the where answer (Q4) on the same word makes the contradiction visible.</span>
+  </div>
+</section>
+
+<section class="stack">
+  <h2>What changed</h2>
+  <div class="score">
+    <div class="cell"><span class="label">Words in key statements nobody accounted for</span><span class="vals"><span class="was">131</span><span class="arrow">→</span><span class="now">0</span></span></div>
+    <div class="cell"><span class="label">Boundaries with a why and a human decider</span><span class="vals"><span class="was">0 of 9</span><span class="arrow">→</span><span class="now">11 of 11</span></span></div>
+    <div class="cell"><span class="label">Round-1 gate recommendation</span><span class="vals"><span class="was">go-with-cond.</span><span class="arrow">→</span><span class="now">revise</span></span></div>
+    <div class="cell"><span class="label">Human had to overrule the gate</span><span class="vals"><span class="was">yes</span><span class="arrow">→</span><span class="now">no</span></span></div>
+    <div class="cell"><span class="label">Contradictions flagged before the gate</span><span class="vals"><span class="was">0</span><span class="arrow">→</span><span class="now">2</span></span></div>
+    <div class="cell"><span class="label">Clarify questions aimed at a specific word</span><span class="vals"><span class="was">1</span><span class="arrow">→</span><span class="now">7</span></span></div>
+    <div class="cell"><span class="label">Next-phase "how" questions tied to a term</span><span class="vals"><span class="was">0</span><span class="arrow">→</span><span class="now">6</span></span></div>
+  </div>
+  <p class="soft col">Counts come from the files listed under Evidence. Of the 131 words, 19 are vague qualifiers and 112 are other nouns, verbs and qualifiers. The re-run accounts for each one as a defined term (23) or a plain word a human confirmed (130). The one word-level question in the original was Q4 ("Is 'daily posts' a fixed rule or a wish?"). It asked about firmness, not about who, where or when.</p>
+</section>
+
+<section class="stack">
+  <div class="stack col">
+    <h2>Round 1: who caught the cadence problem</h2>
+    <p>Both runs replay the same round-1 answers and analysis. The only difference is the new step that pins down the words, at the end of the define phase.</p>
+  </div>
+  <div class="runs">
+    <article class="run">
+      <h3>Original run <span class="pill grey">2026-10-10</span></h3>
+      <ol class="steps">
+        <li><span class="k">clarify</span><span>Q3: 5 hours a week. Q4: something goes out every day on each channel. Nobody puts the two side by side.</span></li>
+        <li><span class="k">assess-risks</span><span>RSK-1 notes daily output may exceed 5 hours. It's logged as a risk, not as a contradiction.</span></li>
+        <li><span class="k">evaluate</span><span>Feasibility scores 2/5, but every hard gate passes. <span class="pill blue">go-with-conditions · 65.6</span></span></li>
+        <li><span class="k">decide</span><span>The human overrules the gate. <span class="pill red">follows_recommendation: false</span></span></li>
+      </ol>
+      <blockquote>"The gate says go-with-conditions, but I am overruling to revise. Approving a plan whose two fixed rules contradict (CON-1 and CON-6) means it fails in week two by design."</blockquote>
+      <p class="src">runs/IDEA-2026-0002/artifacts/i1-10-decide.yaml · decisions/PDR-IDEA-2026-0002-001.yaml</p>
+    </article>
+    <article class="run">
+      <h3>Re-run <span class="pill blue">ideation 2.1</span></h3>
+      <ol class="steps">
+        <li><span class="k">clarify … define</span><span>Same round-1 artifacts, replayed unchanged. The scope step now needs a named human to sign off, so it gets one.</span></li>
+        <li><span class="k">extract-terms</span><span>"daily posts": who = founder, 5 h (Q3); where = all three channels (Q4); what = 21 pieces at about 14 min each. <span class="pill red">blocking</span> The when cell is also blocking: CON-6 says every day, the trigger moment says each working day.</span></li>
+        <li><span class="k">evaluate</span><span>Same scores, but two new hard gates fail: <code>no_blocking_open_terms</code>, and <code>boundaries_reasoned_and_human_decided</code> because none of the nine boundaries says why. <span class="pill red">revise · 65.6</span></span></li>
+        <li><span class="k">decide</span><span>The human agrees with the gate. <span class="pill green">follows_recommendation: true</span></span></li>
+      </ol>
+      <blockquote>"The gate says revise and I agree. Daily posts on three channels inside 5 hours means about 14 minutes a piece, 'daily' means two different things in the spec, and none of the boundaries says why it is there."</blockquote>
+      <p class="src">runs/IDEA-2026-0002-r2/artifacts/i1-09-extract-terms.yaml · i1-10-evaluate.yaml · decisions/PDR-IDEA-2026-0002-001.yaml</p>
+    </article>
+  </div>
+  <p class="soft col">Both runs still take two rounds. The difference is where the stop comes from. The check catches the cadence problem on its own, so a busy approver who trusts the gate can no longer approve a plan that fails by design.</p>
+</section>
+
+<section class="stack">
+  <div class="stack col">
+    <h2>What the approved plan still hid</h2>
+    <p>The original plan passed the gate in round 2 with 72.0. Asking the W's of its words found seven more gaps. Each one changes what the experiment phase would build or measure.</p>
+  </div>
+  <div class="catches">
+
+    <div class="catch">
+      <div class="catch-head"><h3>"Daily" meant two different things</h3><span class="term">TERM-daily · when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">Trigger moment: "Each working day (the daily slot)". SC-1: "7 X posts" a week.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Every calendar day, or each working day?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>"Each calendar day (the X slot)". Weekend posts are scheduled on Friday (Q8).</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>"Steady" was counted in days and in weeks</h3><span class="term">TERM-steady · what</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">OUT-1: "share of planned days on which the planned posts went out". SC-1 counts weeks. The evaluator noticed the mismatch (spec quality 4/5), but it was never fixed.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">What counts as steady when each channel has its own cadence?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>A steady week is one in which 7 X posts, 2 Shorts and, in blog weeks, the blog post all appeared. OUT-1 and SC-1 now count the same thing.</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>The time budget had no room for replies</h3><span class="term">TERM-marketing-hours · what</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">ASM-2: "90 minutes recording, about 3.5 hours editing and sign-off". That is the full 5 hours. But design-partner conversations (OUT-4) start in replies.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Do replies count toward the 5 hours?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>CON-1: "Marketing hours, replies included, are at most 5 a week". ASM-2 now gives 3 hours to editing and 30 minutes to replying.</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>Nobody had said what a post is</h3><span class="term">TERM-post · what, when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">SC-1 counts posts, but replies, reposts, threads, Short length and blog length were never defined.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">What counts as one post on each channel, and on which day?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>On X, a standalone post or the first post of a thread (replies don't count). A Short runs 30 to 60 seconds. A blog article is 800+ words. A post counts on the day it appears.</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>The design-partner target had no rule</h3><span class="term">TERM-design-partner-conversation · who, what, when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">SC-4: "design-partner conversations that started from content", judged by a human with no definition. A like, a DM from a hobbyist or a vendor pitch could all count.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Who counts, what counts, and when did it start from content?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>A team, through its product owner, engineering manager or tech lead, asks to try Agent Alchemy on its own work, and the first message cites or follows a post.</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>The audience target could be met by the wrong audience</h3><span class="term">TERM-follower · who, what, when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">SC-3 counts every new follower, although RSK-5 names attracting the wrong audience as a risk. "Blog subscriber" and "day 1" were undefined.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Who counts toward 200? What is a blog subscriber?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>Everyone counts, but the share of developers, tech leads and product leaders is reported each week. A blog subscriber is an email signup. Counting starts on the day of the first post.</span></div>
+      </div>
+    </div>
+
+    <div class="catch">
+      <div class="catch-head"><h3>Sign-off had no rule for a missed day</h3><span class="term">TERM-sign-off · when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">CON-2: nothing is published without sign-off. Combined with a daily X post, a day the founder can't review leaves SC-1 undefined.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">When do you sign off, and what happens on a day you can't?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>CAP-5: sign-off happens on the weekly batch before scheduling. A post without sign-off doesn't go out, and its slot counts as missed.</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="stack">
+  <div class="stack col">
+    <p class="eyebrow">Second pass · every word, anchored to the why</p>
+    <h2>What is not done is as important as what is done</h2>
+    <p>The first pass checked only vague qualifiers against a list. The second pass makes the engine account for every content word in the key statements, including the inclusions and exclusions. Each word has to be a defined term, a word the spec already defines (actor names, channels), or a plain word that a named human confirmed. Every boundary must now say which why it serves or protects, and a human has to decide it at the scope review.</p>
+  </div>
+  <div class="catches">
+    <div class="catch">
+      <div class="catch-head"><h3>"Weekly sample" had no size</h3><span class="term">TERM-sample · who, what</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">SC-5: "share of a weekly sample of posts …", threshold "every sampled post". It doesn't say how many posts or who picks them, so it can't tell how strict the test is.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">How many posts, and who picks them?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>A random sample of 5 posts a week, picked by the founder across the three channels. All 5 must pass.</span></div>
+      </div>
+    </div>
+    <div class="catch">
+      <div class="catch-head"><h3>"Client" left design partners out of the boundary</h3><span class="term">TERM-client · who · scope out → EXC-5</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">Exclusion: "Client names or client work". Meanwhile the whole plan aims at design-partner conversations, which make the best stories.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Who is a client? Are design partners clients before they agree to be named?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>EXC-5: "Client names or client work, including design partners until they agree in writing to be named". It's decided by the founder and protects RSK-4 and OUT-4.</span></div>
+      </div>
+    </div>
+    <div class="catch">
+      <div class="catch-head"><h3>"Proprietary" and "verbatim" clashed with showing real work</h3><span class="term">TERM-proprietary-content · what · scope out → EXC-7</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">CON-4: proprietary skill content is not published verbatim. SC-5 requires every post to show a real spec or run. Where one ends and the other begins was never said.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">Which files count, and how much quoting is verbatim?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>EXC-7: "Quoting more than 10 lines of a skill file". Showing what a run produced is fine.</span></div>
+      </div>
+    </div>
+    <div class="catch">
+      <div class="catch-head"><h3>"One sitting" had no plan for an empty week</h3><span class="term">TERM-recording · what, when</span></div>
+      <div class="ba">
+        <div><span class="tag">Approved original</span><span class="before">CAP-2 turns one weekly recording of real platform work into the week's posts. Nothing says what happens in a week where nothing was finished, which would leave the whole week's cadence with no source.</span></div>
+        <div><span class="tag">W asked</span><span class="ask">What comes out of it, and what if nothing was finished?</span></div>
+        <div class="after"><span class="tag">Re-run</span><span>A 90-minute Monday screen-and-voice walkthrough. In an empty week, the founder walks through an in-progress spec or a failed run, and the slot is never skipped.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Boundaries, each with its why and who decided</h3>
+  <div class="gridwrap">
+    <table>
+      <thead><tr><th>Id</th><th>Boundary</th><th>Because</th><th>Rests on</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">INC-1 <span class="pill green">in</span></td><td>Blog posts, YouTube Shorts and X posts about Agent Alchemy and specification-first AI work</td><td>These channels reach the developers and product leaders the plan is for</td><td class="mono">OUT-3, ASM-3</td></tr>
+        <tr><td class="mono">INC-2 <span class="pill green">in</span></td><td>Content drawn from the platform&#x27;s own specs, skills, runs and worked examples</td><td>Real work is what makes the content worth following and keeps it honest</td><td class="mono">OUT-3, CON-3, ASM-4</td></tr>
+        <tr><td class="mono">INC-3 <span class="pill green">in</span></td><td>A weekly review of cadence, hours and audience</td><td>The week-4 decision needs the numbers</td><td class="mono">OUT-1, OUT-2, OUT-3</td></tr>
+        <tr><td class="mono">INC-4 <span class="pill green">in</span></td><td>Replying to comments and messages, up to 30 minutes a week</td><td>Design-partner conversations start in replies (Q12, TERM-marketing-hours)</td><td class="mono">OUT-4, CON-1</td></tr>
+        <tr><td class="mono">EXC-1 <span class="pill red">out</span></td><td>Paid advertising</td><td>The plan tests whether real work earns an audience on its own; paid reach would hide the answer</td><td class="mono">ASM-4, OUT-3</td></tr>
+        <tr><td class="mono">EXC-2 <span class="pill red">out</span></td><td>Channels other than the blog, YouTube Shorts and X during the first 12 weeks</td><td>Every extra channel costs time that CON-1 does not have</td><td class="mono">CON-1, CON-5</td></tr>
+        <tr><td class="mono">EXC-3 <span class="pill red">out</span></td><td>Agencies or freelancers</td><td>Outsiders cannot speak for an unreleased platform without overclaiming</td><td class="mono">CON-3</td></tr>
+        <tr><td class="mono">EXC-4 <span class="pill red">out</span></td><td>Launch events, pricing or sales pages</td><td>There is nothing to sell yet; the goal is design-partner conversations, not sales</td><td class="mono">OUT-4</td></tr>
+        <tr><td class="mono">EXC-5 <span class="pill red">out</span></td><td>Client names or client work, including design partners until they agree in writing to be named</td><td>Naming a client or partner without consent breaks trust (TERM-client)</td><td class="mono">RSK-4, OUT-4</td></tr>
+        <tr><td class="mono">EXC-6 <span class="pill red">out</span></td><td>Anything published without the founder&#x27;s sign-off</td><td>Every post is the founder&#x27;s word on an unreleased platform</td><td class="mono">CON-2</td></tr>
+        <tr><td class="mono">EXC-7 <span class="pill red">out</span></td><td>Quoting more than 10 lines of a skill file</td><td>Licensing is undecided; showing what a run produced is fine, publishing the skill itself is not (TERM-proprietary-content)</td><td class="mono">CON-4, RSK-3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="soft col">All eleven were decided by "Chaco (simulated by Claude)" at the scope review. Three of them came from term answers: INC-4 (replies count toward the hours), EXC-5 (design partners) and EXC-7 (quoting limit). A term answer that moves scope has to name the boundary it changes, so scope can't grow or shrink without a human decision. The over- and under-execution check found nothing in this plan. Every capability serves an outcome, and every outcome has a must or should capability behind it.</p>
+</section>
+
+<section class="stack">
+  <div class="stack col">
+    <h2>The glossary: 23 terms, each W answered or deferred</h2>
+    <p>Each row is a term the statements rely on. Four of them are inherited from the platform's own language (spec, run, skill, example). Each column is a W. Switch rounds to see what was blocking or open in round 1 and how it ended. Hover or tap a cell to read it.</p>
+  </div>
+  <div class="toolbar" role="group" aria-label="Round">
+    <button type="button" id="r1" aria-pressed="false">Round 1</button>
+    <button type="button" id="r2" aria-pressed="true">Round 2 (approved)</button>
+    <span class="counts" id="counts"></span>
+  </div>
+  <div class="gridwrap">
+    <table>
+      <thead><tr><th>Term</th><th>Who</th><th>What</th><th>When</th><th>Where</th><th>Why</th><th>How</th></tr></thead>
+      <tbody id="grid"></tbody>
+    </table>
+  </div>
+  <p class="detail" id="detail" aria-live="polite">Select a cell to read its question or answer.</p>
+  <div class="legend">
+    <span><span class="pill green">answered</span></span>
+    <span><span class="pill blue">open</span></span>
+    <span><span class="pill red">blocking</span></span>
+    <span><span class="pill grey">deferred how</span> handed to the next phase</span>
+  </div>
+</section>
+
+<section class="two">
+  <div class="stack">
+    <h2>Evidence</h2>
+    <p>The same check, run on both approved specs, over the statements the plan relies on (one-liner, problem, outcomes, capabilities, inclusions, exclusions, done state, constraints, success criteria). The first excerpt shows only the vague words. The full analysis adds 112 more:</p>
+    <pre>$ specflow terms runs/IDEA-2026-0002/subject.yaml --full
+<span class="err">TERMS     0 in glossary, 131 error(s), 0 warning(s)</span>
+<span class="err">  ERROR    spec.summary.one_liner: &#x27;sustainable&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.summary.one_liner: &#x27;every day&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.why.desired_outcomes[0].outcome: &#x27;steady&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.why.desired_outcomes[1].timeframe: &#x27;every week&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[0].statement: &#x27;steady&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[0].statement: &#x27;weekly&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[0].statement: &#x27;every day&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[1].statement: &#x27;weekly&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[2].statement: &#x27;practical&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.capabilities[5].statement: &#x27;on track&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.what.inclusions[2]: &#x27;weekly&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.constraints[2].statement: &#x27;overclaims&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.constraints[5].statement: &#x27;daily&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[0].measure: &#x27;on schedule&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[1].measure: &#x27;weekly&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[4].statement: &#x27;real work&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[4].statement: &#x27;filler&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[4].measure: &#x27;weekly&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    spec.success_criteria[4].measure: &#x27;overclaim&#x27; is not defined in the glossary</span>
+<span class="err">  ERROR    &#x27;advertising&#x27; is neither a glossary term nor a confirmed plain word: spec.what.exclusions[0]</span>
+<span class="err">  ERROR    &#x27;agencies&#x27; is neither a glossary term nor a confirmed plain word: spec.what.exclusions[2]</span>
+<span class="err">  ERROR    &#x27;agreed&#x27; is neither a glossary term nor a confirmed plain word: spec.what.done_state (+1 more)</span>
+<span class="err">  ERROR    &#x27;all&#x27; is neither a glossary term nor a confirmed plain word: spec.what.done_state</span>
+<span class="err">  ERROR    &#x27;any&#x27; is neither a glossary term nor a confirmed plain word: spec.what.capabilities[3].statement</span>
+<span class="err">  ERROR    &#x27;anything&#x27; is neither a glossary term nor a confirmed plain word: spec.what.exclusions[5]</span>
+<span class="err">  ERROR    &#x27;appetite&#x27; is neither a glossary term nor a confirmed plain word: spec.success_criteria[1].statement</span>
+<span class="err">  ERROR    &#x27;ask&#x27; is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[3].outcome (+2 more)</span>
+<span class="err">  ERROR    &#x27;audience&#x27; is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[2].outcome (+3 more)</span>
+<span class="err">  ERROR    &#x27;because&#x27; is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement</span>
+<span class="err">  ERROR    &#x27;body&#x27; is neither a glossary term nor a confirmed plain word: spec.what.done_state</span>
+<span class="err">  ERROR    &#x27;building&#x27; is neither a glossary term nor a confirmed plain word: spec.summary.problem_statement</span>
+<span class="err">  ERROR    &#x27;cadence&#x27; is neither a glossary term nor a confirmed plain word: spec.why.desired_outcomes[0].baseline (+6 more)</span>
+<span class="err">  ERROR    &#x27;can&#x27; is neither a glossary term nor a confirmed plain word: spec.summary.one_liner (+6 more)</span>
+<span class="err">  … 98 more words that are neither a term nor a confirmed plain word</span></pre>
+    <pre>$ specflow terms runs/IDEA-2026-0002-r2/subject.yaml --full --require what
+<span class="ok">TERMS     23 in glossary, 0 error(s), 0 warning(s)</span>
+
+$ ideation.py check runs/IDEA-2026-0002-r2/subject.yaml
+VALIDATE  0 error(s) · HOW-LEAK 0 finding(s)
+GATE      GO-WITH-CONDITIONS  weighted 73.6/100
+  <span class="ok">pass</span>     no_blocking_open_terms                  (failed in round 1)
+  <span class="ok">pass</span>     every_capability_serves_a_why
+  <span class="ok">pass</span>     every_outcome_has_a_capability
+  <span class="ok">pass</span>     boundaries_reasoned_and_human_decided   (failed in round 1)
+
+$ ideation.py check runs/IDEA-2026-0002/subject.yaml   (the original approved plan)
+GATE      <span class="err">REVISE</span>  weighted 72.0/100
+  <span class="err">FAIL</span>     boundaries_reasoned_and_human_decided   (9 boundaries, none with a why)</pre>
+  </div>
+  <div class="stack">
+    <h2>Files</h2>
+    <ul class="files">
+      <li><code>ideation-skill/runs/IDEA-2026-0002-r2/</code><span class="soft">The re-run: run.yaml, subject.yaml, artifacts, two decision records, events.jsonl, origin-prd.md with a glossary table, transcript.log.</span></li>
+      <li><code>runs/IDEA-2026-0002-r2/drive/</code><span class="soft">rerun.py, which replays round 1 unchanged and applies the round-2 answers, plus both glossaries as YAML.</span></li>
+      <li><code>ideation-skill/runs/IDEA-2026-0002/</code><span class="soft">The original run, left untouched for comparison.</span></li>
+      <li><code>platform/term-analysis.md</code><span class="soft">The design note for the method.</span></li>
+    </ul>
+    <h3>What changed in the skills</h3>
+    <ul class="plain">
+      <li>Every spec kind can carry a glossary, with one entry per term and one cell per W.</li>
+      <li>There's a reusable "pin down the words" step that any workflow can use. Ideation 2.1 runs it at the end of define.</li>
+      <li>A shared list of vague words (relevant, daily, steady, practical and others). These words are allowed only when the glossary defines them.</li>
+      <li>Full analysis: every content word must be a term, a word the spec already defines, or a plain word a named human confirmed.</li>
+      <li>Value tracing in the gate: every capability serves an outcome, every outcome has a capability, and every inclusion and exclusion has a reason, the ids it rests on and a human decider. The scope step now requires human review.</li>
+      <li>A new engine check plus a <code>specflow terms</code> command, and a new gate rule: no open blocking terms.</li>
+      <li>The end-to-end tests for ideation and onboarding both pass.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="stack col">
+  <h2>What this doesn't prove yet</h2>
+  <ul class="plain">
+    <li><b>The answers are simulated.</b> As in the original run, Claude answered for Chaco, and every answer is labelled "Chaco (simulated by Claude)". The questions are the real finding. The answers are defaults for Chaco to confirm or change.</li>
+    <li><b>The plain-word list is the new gate.</b> The engine now accounts for every word, but a person decides which words are plain. A meaningful word wrongly confirmed as plain would slip through, so that list is what the reviewer must read carefully. Here it has 130 words, including quantifiers like "all", "each" and "any".</li>
+    <li><b>Word matching is deliberately crude.</b> A simple suffix trimmer (posts, posted, post) keeps the check dependency-free. It can occasionally merge or split words a real language parser would treat differently.</li>
+    <li><b>The one-liner still says "every day".</b> The capture step doesn't run again in round 2, so the summary goes stale. The glossary defines the word, but a reader of the one-liner alone would still be misled. This is the existing gap F6.</li>
+    <li><b>The score moved only by judgment.</b> 72.0 became 73.6 because the evaluator raised spec quality from 4 to 5 once days and weeks matched. Every other score is unchanged.</li>
+  </ul>
+</section>
+
+<footer>Re-run on 2026-10-13 · ideation workflow 2.1 · the original run IDEA-2026-0002 is unchanged.</footer>
+</main>
+
+<script>
+const DATA = [{"id": "TERM-daily", "text": "daily posts", "part": "qualifier", "def": "Only X is daily: one X post each calendar day, weekends included (weekend posts are scheduled ahead). Shorts and the blog are not daily.", "used": ["CAP-1", "CON-6"], "r1": {"who": {"s": "answered", "t": "The founder makes every post (ACT-1), with drafting agents (ACT-5), inside 5 hours a week (Q3)."}, "what": {"s": "blocking", "t": "Seven blog posts, seven Shorts and seven X posts a week is 21 pieces in 5 hours, about 14 minutes each including recording, editing and sign-off. Which channels really stay daily?"}, "when": {"s": "blocking", "t": "Every calendar day, or each working day? CON-6 says every day; the trigger moment says each working day (the daily slot)."}, "where": {"s": "answered", "t": "On each of the three channels (Q4)."}, "why": {"s": "answered", "t": "A steady public presence (OUT-1)."}}, "r2": {"who": {"s": "answered", "t": "The founder makes every post (ACT-1), with drafting agents (ACT-5), inside 5 hours a week."}, "what": {"s": "answered", "t": "One X post a day; about 11 pieces a week in total instead of 21 (Q8)."}, "when": {"s": "answered", "t": "Every calendar day, weekends included, scheduled ahead (Q8)."}, "where": {"s": "answered", "t": "X only. Shorts are twice a week and the blog every second week (Q8)."}, "why": {"s": "answered", "t": "X is the cheapest daily touch, so it carries the steady presence (OUT-1)."}}}, {"id": "TERM-post", "text": "post", "part": "noun", "def": "One piece published under the Agent Alchemy name: on X a standalone post or the first post of a thread (replies do not count); on YouTube a Short of 30 to 60 seconds; on the blog an article of at least 800 words.", "used": ["CAP-1", "CAP-3", "CAP-5", "CON-6", "SC-1", "SC-5"], "r1": {"who": {"s": "answered", "t": "Drafted by agents, edited and signed off by the founder (Q7)."}, "what": {"s": "open", "t": "What counts as one post on each channel? Does an X reply or a thread count? How long is a Short, and a blog post?"}, "when": {"s": "open", "t": "Does a post count on the day it is scheduled or the day it appears?"}}, "r2": {"who": {"s": "answered", "t": "Drafted by agents, edited and signed off by the founder."}, "what": {"s": "answered", "t": "As defined above (Q10)."}, "when": {"s": "answered", "t": "It counts on the day it appears publicly, not the day it is scheduled (Q10)."}, "how": {"s": "deferred", "t": "How are posts scheduled, and where is each post tagged with the spec, run or example it came from?"}}}, {"id": "TERM-sustainable", "text": "sustainable", "part": "qualifier", "def": "Kept up for the whole 12-week window without breaking the 5-hour limit.", "used": ["OUT-1", "OUT-2"], "r1": {"what": {"s": "answered", "t": "Lasts the 12 weeks inside CON-1."}, "when": {"s": "answered", "t": "The 12-week window starting the week of 2026-10-12."}}, "r2": {"what": {"s": "answered", "t": "Lasts the 12 weeks inside CON-1."}, "when": {"s": "answered", "t": "The 12-week window starting the week of 2026-10-12."}}}, {"id": "TERM-steady", "text": "steady", "part": "qualifier", "def": "A week counts as steady when all of that week's planned posts appeared: 7 X posts, 2 Shorts and, in blog weeks, the blog post. OUT-1 and SC-1 both count steady weeks.", "used": ["OUT-1", "CAP-1"], "r1": {"what": {"s": "answered", "t": "Measured as OUT-1 states, by planned days."}, "when": {"s": "open", "t": "Which days are planned days? That depends on what daily means (TERM-daily)."}}, "r2": {"what": {"s": "answered", "t": "Counted in whole weeks, not days, because the channels have different cadences."}, "when": {"s": "answered", "t": "Planned days follow TERM-daily and CON-6."}}}, {"id": "TERM-week", "text": "week", "part": "noun", "def": "A calendar week, Monday to Sunday. Week 1 starts Monday 2026-10-12.", "used": ["OUT-2", "SC-1", "SC-2", "SC-5", "CON-1"], "r1": {"what": {"s": "answered", "t": "Monday to Sunday; week 1 starts Monday 2026-10-12."}}, "r2": {"what": {"s": "answered", "t": "Monday to Sunday."}}}, {"id": "TERM-practical-pattern", "text": "practical specification pattern", "part": "phrase", "def": "One technique a developer can apply to their next agent brief the same day, shown on a real run.", "used": ["CAP-3"], "r1": {"who": {"s": "answered", "t": "Developers and tech leads who brief AI agents (ACT-2)."}, "what": {"s": "answered", "t": "Confirmed at the term review: one technique, applicable the same day, shown on a real run."}}, "r2": {"who": {"s": "answered", "t": "Developers and tech leads who brief AI agents (ACT-2)."}, "what": {"s": "answered", "t": "Confirmed at the term review: one technique, applicable the same day, shown on a real run."}}}, {"id": "TERM-on-track", "text": "on track", "part": "qualifier", "def": "A goal is on track when the week's figure meets the threshold pro-rated to the weeks elapsed (200 followers in 90 days is about 15 a week).", "used": ["CAP-6"], "r1": {"what": {"s": "answered", "t": "Pro-rated against each success criterion's threshold."}}, "r2": {"what": {"s": "answered", "t": "Pro-rated against each success criterion's threshold."}}}, {"id": "TERM-overclaim", "text": "overclaim", "part": "verb", "def": "To present as working something the platform does not do today, or a result nobody has measured.", "used": ["CON-3", "SC-5"], "r1": {"who": {"s": "answered", "t": "Judged by the founder at sign-off, and by the SC-5 judge on a weekly sample."}, "what": {"s": "answered", "t": "Claims of capability or results without a spec, run or measurement behind them."}}, "r2": {"who": {"s": "answered", "t": "Judged by the founder at sign-off, and by the SC-5 judge on a weekly sample."}, "what": {"s": "answered", "t": "Claims of capability or results without a spec, run or measurement behind them."}}}, {"id": "TERM-real-work", "text": "real work", "part": "phrase", "def": "Content that traces to a named spec, run, skill or worked example in the project.", "used": ["SC-5", "CAP-2"], "r1": {"what": {"s": "answered", "t": "Traceable to a named spec, run, skill or example."}}, "r2": {"what": {"s": "answered", "t": "Traceable to a named spec, run, skill or example."}}}, {"id": "TERM-filler", "text": "filler", "part": "noun", "def": "A post that traces to no spec, run or example, or repeats generic AI advice.", "used": ["SC-5"], "r1": {"who": {"s": "answered", "t": "What skeptical readers (ACT-6) unfollow."}, "what": {"s": "answered", "t": "The opposite of real work."}}, "r2": {"who": {"s": "answered", "t": "What skeptical readers (ACT-6) unfollow."}, "what": {"s": "answered", "t": "The opposite of real work."}}}, {"id": "TERM-design-partner-conversation", "text": "design-partner conversation", "part": "noun", "def": "A team, through its product owner, engineering manager or tech lead, asks to try Agent Alchemy on their own work, and their first message cites or follows a post.", "used": ["OUT-4", "CAP-4", "SC-4"], "r1": {"who": {"s": "open", "t": "Who counts: a team with a product owner or tech lead, or any individual?"}, "what": {"s": "open", "t": "What counts as a conversation: a reply, a message, a call booked?"}, "when": {"s": "open", "t": "When does it count as started from content: the first message cites or follows a post?"}}, "r2": {"who": {"s": "answered", "t": "A team, represented by a product owner, engineering manager or tech lead (Q11)."}, "what": {"s": "answered", "t": "An ask to try it on their own work, by reply, message or form (Q11)."}, "when": {"s": "answered", "t": "Started from content when the first message cites or follows a post (Q11)."}, "how": {"s": "deferred", "t": "How do readers ask for a conversation on each channel, and where are conversations logged?"}}}, {"id": "TERM-marketing-hours", "text": "marketing hours", "part": "noun", "def": "Founder time spent recording, editing, signing off and replying to comments and messages. Replies are capped at 30 minutes a week inside the 5 hours.", "used": ["CON-1", "OUT-2", "SC-2"], "r1": {"what": {"s": "open", "t": "Do replies to comments and messages count toward the 5 hours? Design-partner conversations start in replies."}}, "r2": {"what": {"s": "answered", "t": "Replies count, capped at 30 minutes a week; editing and sign-off get 3 hours instead of 3.5 (Q12). Replying is now in scope as INC-4, decided at the scope review. [scope in]"}, "how": {"s": "deferred", "t": "Where are hours logged each day so the Monday review can read them?"}}}, {"id": "TERM-follower", "text": "followers", "part": "noun", "def": "Someone who newly follows on X, subscribes on YouTube, or signs up for blog email after the first post. Everyone counts toward 200; the share who are developers, tech leads or product leaders is reported each week.", "used": ["OUT-3", "SC-3"], "r1": {"who": {"s": "open", "t": "Does every new follower count toward 200, or only developers and product leaders (RSK-5)?"}, "what": {"s": "open", "t": "What is a blog subscriber: an email signup, an RSS reader?"}}, "r2": {"who": {"s": "answered", "t": "Everyone counts toward the target; the target-audience share is reported so RSK-5 is visible (Q13)."}, "what": {"s": "answered", "t": "A blog subscriber is an email signup, not an RSS reader (Q13)."}, "when": {"s": "answered", "t": "Counted from the day of the first post, which is day 1 for the baselines."}, "how": {"s": "deferred", "t": "How is the target-audience share estimated from follower profiles?"}}}, {"id": "TERM-sign-off", "text": "sign off", "part": "verb", "def": "The founder approves each post in the weekly batch before it is scheduled. A post without sign-off does not go out, and its slot counts as missed.", "used": ["CAP-5", "CON-2"], "r1": {"who": {"s": "answered", "t": "Chaco, for every post (Q7)."}, "when": {"s": "open", "t": "Before scheduling or just before publishing? If the founder cannot review that day, does the post skip, and does the day count as missed?"}}, "r2": {"who": {"s": "answered", "t": "Chaco, for every post."}, "when": {"s": "answered", "t": "On the weekly batch, before scheduling. No sign-off, no post; the slot counts as missed in SC-1 (Q14)."}, "how": {"s": "deferred", "t": "How does the founder review and approve a batch, and with which checklist?"}}}, {"id": "TERM-sample", "text": "sample", "part": "noun", "def": "Five posts a week, picked at random by the founder across the three channels. All five must pass SC-5.", "used": ["SC-5"], "r1": {"who": {"s": "open", "t": "Who picks the sample: the founder, at random?"}, "what": {"s": "open", "t": "How many posts, from which channels? SC-5 says every sampled post must pass, so the size decides how strict it is."}}, "r2": {"who": {"s": "answered", "t": "The founder picks at random; the SC-5 judge scores them."}, "what": {"s": "answered", "t": "Five posts, across all three channels; all five must pass."}, "when": {"s": "answered", "t": "Each Monday, for the week before."}}}, {"id": "TERM-client", "text": "client", "part": "noun", "def": "An organization the founder works for outside Agent Alchemy, and any design partner until they agree in writing to be named.", "used": ["EXC-5"], "r1": {"who": {"s": "open", "t": "Who is a client: the founder's consulting clients only, or design partners too, before they agree to be named?"}, "what": {"s": "open", "t": "Is anonymised client work allowed, or nothing at all?"}}, "r2": {"who": {"s": "answered", "t": "Consulting clients, and design partners until they consent in writing. Decided at the scope review as EXC-5. [scope out]"}, "what": {"s": "answered", "t": "No names and no recognisable details of their work, even anonymised."}}}, {"id": "TERM-proprietary-content", "text": "proprietary skill content", "part": "phrase", "def": "The files inside the Agent Alchemy skills: SKILL.md, step and workflow files, prompts and schemas. Describing the ideas and showing what a run produced is fine; quoting more than 10 lines of a skill file is not.", "used": ["CON-4", "EXC-7"], "r1": {"what": {"s": "open", "t": "Which files count, and how much quoting is verbatim? Showing a run's output is the core of SC-5."}}, "r2": {"what": {"s": "answered", "t": "As defined; decided at the scope review as EXC-7. [scope out]"}, "when": {"s": "answered", "t": "Until licensing is decided (Q-2)."}}}, {"id": "TERM-recording", "text": "recording", "part": "noun", "def": "A 90-minute screen and voice recording, every Monday morning, of the founder walking through the week's real work. In a week where nothing was finished, the founder walks through an in-progress spec or a failed run; the slot is never skipped.", "used": ["CAP-2"], "r1": {"what": {"s": "open", "t": "How long is a sitting, and what comes out of it?"}, "when": {"s": "open", "t": "On which day, and what happens in a week where nothing on the platform was finished?"}}, "r2": {"what": {"s": "answered", "t": "Screen and voice, 90 minutes, one walkthrough (Q9)."}, "when": {"s": "answered", "t": "Monday mornings. A week with nothing finished uses an in-progress spec or a failed run."}, "how": {"s": "deferred", "t": "How is the recording captured and cut into Shorts and X posts?"}}}, {"id": "TERM-cadence", "text": "cadence", "part": "noun", "def": "The posting schedule in CON-6.", "used": ["CAP-6", "CON-6"], "r1": {"what": {"s": "answered", "t": "Whatever CON-6 says; one definition, not one per statement."}}, "r2": {"what": {"s": "answered", "t": "Whatever CON-6 says; one definition, not one per statement."}}}, {"id": "TERM-spec", "text": "spec", "part": "noun", "def": "A versioned specification that states desired state and governs the work done against it.", "used": ["OUT-3", "CAP-3"], "r1": {"what": {"s": "answered", "t": "The Specification primitive."}}, "r2": {"what": {"s": "answered", "t": "The Specification primitive."}}}, {"id": "TERM-run", "text": "run", "part": "noun", "def": "One execution of a spec workflow, with its artifacts and events.", "used": ["SC-5"], "r1": {"what": {"s": "answered", "t": "A WorkflowRun."}}, "r2": {"what": {"s": "answered", "t": "A WorkflowRun."}}}, {"id": "TERM-skill", "text": "skill", "part": "noun", "def": "A reusable procedural capability an agent loads, such as ideation-spec.", "used": ["CON-4"], "r1": {"what": {"s": "answered", "t": "The Skill primitive."}}, "r2": {"what": {"s": "answered", "t": "The Skill primitive."}}}, {"id": "TERM-example", "text": "example", "part": "noun", "def": "A worked example kept inside a skill as evidence of a real run.", "used": ["SC-5"], "r1": {"what": {"s": "answered", "t": "A worked example under a skill's assets/examples."}}, "r2": {"what": {"s": "answered", "t": "A worked example under a skill's assets/examples."}}}];
+const WS = ["who", "what", "when", "where", "why", "how"];
+const LABEL = { answered: "answered", open: "open", blocking: "blocking", deferred: "deferred" };
+let round = "r2";
+const grid = document.getElementById("grid");
+const detail = document.getElementById("detail");
+const counts = document.getElementById("counts");
+function render() {
+  grid.innerHTML = "";
+  const tally = { answered: 0, open: 0, blocking: 0, deferred: 0 };
+  for (const t of DATA) {
+    const tr = document.createElement("tr");
+    const th = document.createElement("td");
+    th.className = "t";
+    th.innerHTML = "<b></b><span></span>";
+    th.querySelector("b").textContent = t.text;
+    th.querySelector("span").textContent = t.part + (t.used.length ? " · " + t.used.join(", ") : "");
+    th.title = t.def;
+    tr.appendChild(th);
+    for (const w of WS) {
+      const td = document.createElement("td");
+      td.className = "w";
+      const c = t[round][w];
+      const el = document.createElement(c ? "button" : "span");
+      if (c) {
+        el.type = "button";
+        el.className = "dot " + c.s;
+        el.style.cssText = "border:0;width:100%;text-align:left;font:inherit;font-size:0.78rem;cursor:pointer";
+        el.textContent = LABEL[c.s] || c.s;
+        const show = () => { detail.textContent = t.text + " · " + w + " (" + (LABEL[c.s] || c.s) + "): " + c.t; };
+        el.addEventListener("click", show);
+        el.addEventListener("mouseenter", show);
+        el.addEventListener("focus", show);
+        tally[c.s] = (tally[c.s] || 0) + 1;
+      } else {
+        el.className = "dot none";
+        el.textContent = "·";
+        el.setAttribute("aria-label", "does not apply");
+      }
+      td.appendChild(el);
+      tr.appendChild(td);
+    }
+    grid.appendChild(tr);
+  }
+  counts.innerHTML = "<b>" + tally.answered + "</b> answered · <b>" + tally.open + "</b> open · <b>" + tally.blocking + "</b> blocking · <b>" + tally.deferred + "</b> deferred";
+}
+for (const id of ["r1", "r2"]) {
+  document.getElementById(id).addEventListener("click", () => {
+    round = id;
+    document.getElementById("r1").setAttribute("aria-pressed", String(id === "r1"));
+    document.getElementById("r2").setAttribute("aria-pressed", String(id === "r2"));
+    detail.textContent = "Select a cell to read its question or answer.";
+    render();
+  });
+}
+render();
+</script>

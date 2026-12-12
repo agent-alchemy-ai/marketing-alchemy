@@ -1,0 +1,819 @@
+apiVersion: specs.platform/v1alpha1
+kind: Glossary
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: extract-terms
+  iteration: 2
+  produced_by:
+    name: Ideation facilitator
+    role: AI assistant
+    kind: agent
+content:
+  glossary:
+  - id: TERM-daily
+    text: daily posts
+    aliases:
+    - daily
+    - every day
+    part: qualifier
+    role: time
+    definition: 'Only X is daily: one X post each calendar day, weekends included (weekend posts are scheduled ahead).
+      Shorts and the blog are not daily.'
+    examples:
+    - an X post on Saturday scheduled on Friday
+    counter_examples:
+    - a Short every day
+    - a blog post every day
+    w:
+      who:
+        status: answered
+        answer: The founder makes every post (ACT-1), with drafting agents (ACT-5), inside 5 hours a week.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q3
+        - CON-1
+      where:
+        status: answered
+        answer: X only. Shorts are twice a week and the blog every second week (Q8).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q8
+        - CON-6
+      what:
+        status: answered
+        answer: One X post a day; about 11 pieces a week in total instead of 21 (Q8).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q8
+        - CON-6
+        - ASM-2
+      when:
+        status: answered
+        answer: Every calendar day, weekends included, scheduled ahead (Q8).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q8
+      why:
+        status: answered
+        answer: X is the cheapest daily touch, so it carries the steady presence (OUT-1).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - OUT-1
+    used_by:
+    - CAP-1
+    - CON-6
+    status: defined
+  - id: TERM-post
+    text: post
+    aliases:
+    - posts
+    - posted
+    - publish
+    - publishes
+    part: noun
+    role: object
+    definition: 'One piece published under the Agent Alchemy name: on X a standalone post or the first post of a
+      thread (replies do not count); on YouTube a Short of 30 to 60 seconds; on the blog an article of at least
+      800 words.'
+    examples:
+    - a thread on X counts once
+    - a 45-second Short cut from the Monday recording
+    counter_examples:
+    - a reply to a comment
+    - a repost
+    - a Short under 30 seconds
+    w:
+      who:
+        status: answered
+        answer: Drafted by agents, edited and signed off by the founder.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q7
+      what:
+        status: answered
+        answer: As defined above (Q10).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q10
+      when:
+        status: answered
+        answer: It counts on the day it appears publicly, not the day it is scheduled (Q10).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q10
+      how:
+        status: deferred
+        next_phase_question: How are posts scheduled, and where is each post tagged with the spec, run or example
+          it came from?
+    used_by:
+    - CAP-1
+    - CAP-3
+    - CAP-5
+    - CON-6
+    - SC-1
+    - SC-5
+    status: defined
+  - id: TERM-sustainable
+    text: sustainable
+    part: qualifier
+    role: qualifier
+    definition: Kept up for the whole 12-week window without breaking the 5-hour limit.
+    w:
+      what:
+        status: answered
+        answer: Lasts the 12 weeks inside CON-1.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - CON-1
+        - OUT-2
+      when:
+        status: answered
+        answer: The 12-week window starting the week of 2026-10-12.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - OUT-1
+    - OUT-2
+    status: defined
+  - id: TERM-steady
+    text: steady
+    part: qualifier
+    role: qualifier
+    definition: 'A week counts as steady when all of that week''s planned posts appeared: 7 X posts, 2 Shorts and,
+      in blog weeks, the blog post. OUT-1 and SC-1 both count steady weeks.'
+    w:
+      what:
+        status: answered
+        answer: Counted in whole weeks, not days, because the channels have different cadences.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - OUT-1
+        - SC-1
+      when:
+        status: answered
+        answer: Planned days follow TERM-daily and CON-6.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - CON-6
+    used_by:
+    - OUT-1
+    - CAP-1
+    status: defined
+  - id: TERM-week
+    text: week
+    aliases:
+    - weekly
+    - every week
+    - each week
+    part: noun
+    role: time
+    definition: A calendar week, Monday to Sunday. Week 1 starts Monday 2026-10-12.
+    w:
+      what:
+        status: answered
+        answer: Monday to Sunday.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - OUT-2
+    - SC-1
+    - SC-2
+    - SC-5
+    - CON-1
+    status: defined
+  - id: TERM-practical-pattern
+    text: practical specification pattern
+    aliases:
+    - specification pattern
+    part: phrase
+    role: object
+    definition: One technique a developer can apply to their next agent brief the same day, shown on a real run.
+    examples:
+    - state exclusions before asking an agent to build
+    - ask the W's of each vague word in a brief
+    counter_examples:
+    - a general opinion about AI agents
+    w:
+      who:
+        status: answered
+        answer: Developers and tech leads who brief AI agents (ACT-2).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - ACT-2
+      what:
+        status: answered
+        answer: 'Confirmed at the term review: one technique, applicable the same day, shown on a real run.'
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - CAP-3
+    status: defined
+  - id: TERM-on-track
+    text: on track
+    part: qualifier
+    role: measure
+    definition: A goal is on track when the week's figure meets the threshold pro-rated to the weeks elapsed (200
+      followers in 90 days is about 15 a week).
+    w:
+      what:
+        status: answered
+        answer: Pro-rated against each success criterion's threshold.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - SC-1
+        - SC-2
+        - SC-3
+        - SC-4
+    used_by:
+    - CAP-6
+    status: defined
+  - id: TERM-overclaim
+    text: overclaim
+    aliases:
+    - overclaims
+    - overclaiming
+    part: verb
+    role: action
+    definition: To present as working something the platform does not do today, or a result nobody has measured.
+    w:
+      who:
+        status: answered
+        answer: Judged by the founder at sign-off, and by the SC-5 judge on a weekly sample.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - CON-2
+        - SC-5
+      what:
+        status: answered
+        answer: Claims of capability or results without a spec, run or measurement behind them.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - CON-3
+    - SC-5
+    status: defined
+  - id: TERM-real-work
+    text: real work
+    part: phrase
+    role: qualifier
+    definition: Content that traces to a named spec, run, skill or worked example in the project.
+    w:
+      what:
+        status: answered
+        answer: Traceable to a named spec, run, skill or example.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q6
+    used_by:
+    - SC-5
+    - CAP-2
+    status: defined
+  - id: TERM-filler
+    text: filler
+    part: noun
+    role: qualifier
+    definition: A post that traces to no spec, run or example, or repeats generic AI advice.
+    w:
+      what:
+        status: answered
+        answer: The opposite of real work.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+      who:
+        status: answered
+        answer: What skeptical readers (ACT-6) unfollow.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - ACT-6
+    used_by:
+    - SC-5
+    status: defined
+  - id: TERM-design-partner-conversation
+    text: design-partner conversation
+    aliases:
+    - design-partner conversations
+    - design partner
+    - design partners
+    part: noun
+    role: event
+    definition: A team, through its product owner, engineering manager or tech lead, asks to try Agent Alchemy on
+      their own work, and their first message cites or follows a post.
+    examples:
+    - a tech lead replies to a Short asking for early access for their team
+    counter_examples:
+    - a like or a follow
+    - an individual hobbyist asking for the files
+    - a vendor pitch
+    w:
+      who:
+        status: answered
+        answer: A team, represented by a product owner, engineering manager or tech lead (Q11).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q11
+        - ACT-2
+        - ACT-3
+      what:
+        status: answered
+        answer: An ask to try it on their own work, by reply, message or form (Q11).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q11
+      when:
+        status: answered
+        answer: Started from content when the first message cites or follows a post (Q11).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q11
+      how:
+        status: deferred
+        next_phase_question: How do readers ask for a conversation on each channel, and where are conversations
+          logged?
+    used_by:
+    - OUT-4
+    - CAP-4
+    - SC-4
+    status: defined
+  - id: TERM-marketing-hours
+    text: marketing hours
+    aliases:
+    - founder hours
+    part: noun
+    role: measure
+    definition: Founder time spent recording, editing, signing off and replying to comments and messages. Replies
+      are capped at 30 minutes a week inside the 5 hours.
+    w:
+      what:
+        status: answered
+        answer: Replies count, capped at 30 minutes a week; editing and sign-off get 3 hours instead of 3.5 (Q12).
+          Replying is now in scope as INC-4, decided at the scope review.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        scope: in
+        refs:
+        - Q12
+        - CON-1
+        - ASM-2
+        - INC-4
+      how:
+        status: deferred
+        next_phase_question: Where are hours logged each day so the Monday review can read them?
+    used_by:
+    - CON-1
+    - OUT-2
+    - SC-2
+    status: defined
+  - id: TERM-follower
+    text: followers
+    aliases:
+    - subscribers
+    - audience
+    part: noun
+    role: actor
+    definition: Someone who newly follows on X, subscribes on YouTube, or signs up for blog email after the first
+      post. Everyone counts toward 200; the share who are developers, tech leads or product leaders is reported
+      each week.
+    w:
+      who:
+        status: answered
+        answer: Everyone counts toward the target; the target-audience share is reported so RSK-5 is visible (Q13).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q13
+        - OUT-3
+        - RSK-5
+      what:
+        status: answered
+        answer: A blog subscriber is an email signup, not an RSS reader (Q13).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q13
+      when:
+        status: answered
+        answer: Counted from the day of the first post, which is day 1 for the baselines.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q13
+        - Q-1
+      how:
+        status: deferred
+        next_phase_question: How is the target-audience share estimated from follower profiles?
+    used_by:
+    - OUT-3
+    - SC-3
+    status: defined
+  - id: TERM-sign-off
+    text: sign off
+    aliases:
+    - sign-off
+    - signs off
+    part: verb
+    role: action
+    definition: The founder approves each post in the weekly batch before it is scheduled. A post without sign-off
+      does not go out, and its slot counts as missed.
+    w:
+      who:
+        status: answered
+        answer: Chaco, for every post.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - CON-2
+      when:
+        status: answered
+        answer: On the weekly batch, before scheduling. No sign-off, no post; the slot counts as missed in SC-1
+          (Q14).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q14
+        - SC-1
+      how:
+        status: deferred
+        next_phase_question: How does the founder review and approve a batch, and with which checklist?
+    used_by:
+    - CAP-5
+    - CON-2
+    status: defined
+  - id: TERM-sample
+    text: sample
+    aliases:
+    - sampled
+    part: noun
+    role: measure
+    definition: Five posts a week, picked at random by the founder across the three channels. All five must pass
+      SC-5.
+    w:
+      who:
+        status: answered
+        answer: The founder picks at random; the SC-5 judge scores them.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - SC-5
+      what:
+        status: answered
+        answer: Five posts, across all three channels; all five must pass.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - SC-5
+      when:
+        status: answered
+        answer: Each Monday, for the week before.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - SC-5
+    status: defined
+  - id: TERM-client
+    text: client
+    part: noun
+    role: actor
+    definition: An organization the founder works for outside Agent Alchemy, and any design partner until they agree
+      in writing to be named.
+    counter_examples:
+    - a design partner who has agreed in writing to be named
+    w:
+      who:
+        status: answered
+        answer: Consulting clients, and design partners until they consent in writing. Decided at the scope review
+          as EXC-5.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        scope: out
+        refs:
+        - EXC-5
+        - OUT-4
+      what:
+        status: answered
+        answer: No names and no recognisable details of their work, even anonymised.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - EXC-5
+        - RSK-4
+    used_by:
+    - EXC-5
+    status: defined
+  - id: TERM-proprietary-content
+    text: proprietary skill content
+    aliases:
+    - proprietary
+    - verbatim
+    - skill files
+    part: phrase
+    role: object
+    definition: 'The files inside the Agent Alchemy skills: SKILL.md, step and workflow files, prompts and schemas.
+      Describing the ideas and showing what a run produced is fine; quoting more than 10 lines of a skill file is
+      not.'
+    examples:
+    - a screenshot of a gate result
+    - a paraphrase of the W5 framework
+    counter_examples:
+    - the full text of a step file
+    - the evaluator prompt
+    w:
+      what:
+        status: answered
+        answer: As defined; decided at the scope review as EXC-7.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        scope: out
+        refs:
+        - EXC-7
+        - CON-4
+        - RSK-3
+      when:
+        status: answered
+        answer: Until licensing is decided (Q-2).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q-2
+    used_by:
+    - CON-4
+    - EXC-7
+    status: defined
+  - id: TERM-recording
+    text: recording
+    aliases:
+    - sitting
+    - one sitting
+    part: noun
+    role: event
+    definition: A 90-minute screen and voice recording, every Monday morning, of the founder walking through the
+      week's real work. In a week where nothing was finished, the founder walks through an in-progress spec or a
+      failed run; the slot is never skipped.
+    w:
+      what:
+        status: answered
+        answer: Screen and voice, 90 minutes, one walkthrough (Q9).
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - Q9
+        - ASM-1
+      when:
+        status: answered
+        answer: Monday mornings. A week with nothing finished uses an in-progress spec or a failed run.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - ASM-1
+      how:
+        status: deferred
+        next_phase_question: How is the recording captured and cut into Shorts and X posts?
+    used_by:
+    - CAP-2
+    status: defined
+  - id: TERM-cadence
+    text: cadence
+    part: noun
+    role: time
+    definition: The posting schedule in CON-6.
+    w:
+      what:
+        status: answered
+        answer: Whatever CON-6 says; one definition, not one per statement.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+        refs:
+        - CON-6
+    used_by:
+    - CAP-6
+    - CON-6
+    status: defined
+  - id: TERM-spec
+    text: spec
+    aliases:
+    - specs
+    - specification
+    - spec-driven
+    - specification-first
+    part: noun
+    role: object
+    definition: A versioned specification that states desired state and governs the work done against it.
+    inherited_from: Agent Alchemy platform language (platform/primitives.md)
+    w:
+      what:
+        status: answered
+        answer: The Specification primitive.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - OUT-3
+    - CAP-3
+    status: defined
+  - id: TERM-run
+    text: run
+    aliases:
+    - runs
+    part: noun
+    role: event
+    definition: One execution of a spec workflow, with its artifacts and events.
+    inherited_from: Agent Alchemy platform language (platform/primitives.md)
+    w:
+      what:
+        status: answered
+        answer: A WorkflowRun.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - SC-5
+    status: defined
+  - id: TERM-skill
+    text: skill
+    aliases:
+    - skills
+    part: noun
+    role: object
+    definition: A reusable procedural capability an agent loads, such as ideation-spec.
+    inherited_from: Agent Alchemy platform language (platform/primitives.md)
+    w:
+      what:
+        status: answered
+        answer: The Skill primitive.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - CON-4
+    status: defined
+  - id: TERM-example
+    text: example
+    aliases:
+    - examples
+    - worked example
+    part: noun
+    role: object
+    definition: A worked example kept inside a skill as evidence of a real run.
+    inherited_from: Agent Alchemy platform language (platform/primitives.md)
+    w:
+      what:
+        status: answered
+        answer: A worked example under a skill's assets/examples.
+        answered_by: Chaco (simulated by Claude)
+        date: '2026-10-10'
+    used_by:
+    - SC-5
+    status: defined
+  plain_words:
+    words:
+    - advertising
+    - against
+    - agencies
+    - agree
+    - agreed
+    - all
+    - answer
+    - any
+    - anything
+    - appeared
+    - appetite
+    - apply
+    - ask
+    - because
+    - body
+    - breaks
+    - brief
+    - building
+    - calendar
+    - can
+    - cannot
+    - causes
+    - comments
+    - consent
+    - costs
+    - counts
+    - decided
+    - decision
+    - defined
+    - describes
+    - divided
+    - drawn
+    - each
+    - early
+    - earns
+    - elapsed
+    - email
+    - events
+    - evolving
+    - extra
+    - fine
+    - following
+    - forms
+    - freelancers
+    - go
+    - goals
+    - goes
+    - hide
+    - holds
+    - honest
+    - including
+    - invisible
+    - itself
+    - keep
+    - launch
+    - leaders
+    - learn
+    - left
+    - licensing
+    - lines
+    - list
+    - little
+    - log
+    - make
+    - messages
+    - minute
+    - missed
+    - monday
+    - monday-to-sunday
+    - most
+    - named
+    - names
+    - needs
+    - new
+    - numbers
+    - outsiders
+    - own
+    - pages
+    - paid
+    - percent
+    - picked
+    - plan
+    - planned
+    - plus
+    - presence
+    - pricing
+    - pro-rated
+    - produced
+    - public
+    - quoting
+    - random
+    - reach
+    - read
+    - replying
+    - reported
+    - review
+    - sales
+    - scheduled
+    - see
+    - sell
+    - showing
+    - signups
+    - slot
+    - something
+    - speak
+    - spent
+    - start
+    - stay
+    - stream
+    - struggles
+    - takes
+    - targets
+    - teams
+    - tests
+    - their
+    - time
+    - time-poor
+    - today
+    - trace
+    - trust
+    - try
+    - turn
+    - undecided
+    - unreleased
+    - went
+    - whether
+    - word
+    - worth
+    - would
+    - writing
+    confirmed_by:
+      name: Chaco (simulated by Claude)
+      role: Agent Alchemy founder
+      kind: human
+    date: '2026-10-10'

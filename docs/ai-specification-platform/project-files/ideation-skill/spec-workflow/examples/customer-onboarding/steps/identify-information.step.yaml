@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: identify-information, version: 1.0.0, title: "Identify information to collect" }
+spec:
+  responsibility: List the information that must be collected and why, flagging anything sensitive.
+  output: { kind: InformationNeeds, owns: [spec.information] }
+  instructions: |
+    Every item needs a reason. Mark sensitive items so later steps protect them.
+  checks:
+    - { type: min_items, path: spec.information, min: 1 }
+  human_review: none

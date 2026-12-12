@@ -1,0 +1,22 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: handoff, version: 1.0.0, title: Hand off to the next phase }
+spec:
+  responsibility: Package the approved spec for the next phase and render the origin PRD.
+  executor: agent
+  inputs:
+    - { step: decide }
+  output:
+    kind: Handoff
+    owns: [handoff]
+  instructions: |
+    Choose next_phase (requirements; discovery or experiment while high-risk assumptions are untested), list outputs,
+    list the trace IDs the next phase must preserve (OUT, ACT, CAP, CON, SC, and the governing PDR from
+    metadata.lineage.decisions), and list the how questions deliberately deferred. The next phase records the PDR id in its
+    own metadata.lineage.decisions and links back with `specflow.py link`. The checks render origin-prd.md into the run folder.
+  checks:
+    - { name: trace-ids, type: min_items, path: handoff.must_preserve, min: 1 }
+    - { name: spec-valid, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py validate {subject}" }
+    - { name: render-prd, type: command, run: "python3 {workflow_dir}/../scripts/ideation.py render {subject} --out {run}/origin-prd.md" }
+  human_review: none
+  references: [references/spec-as-primitive.md]

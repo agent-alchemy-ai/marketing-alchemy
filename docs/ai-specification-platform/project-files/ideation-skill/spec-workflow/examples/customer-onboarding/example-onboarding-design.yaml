@@ -1,0 +1,43 @@
+# Worked example output of the customer-onboarding workflow (illustrative content).
+apiVersion: specs.platform/v1alpha1
+kind: OnboardingDesign
+metadata: { id: ONB-2026-0001, version: 0.2.0, status: in-review, title: New client onboarding for a small bookkeeping firm, owner: { name: Practice manager, role: Operations, kind: human } }
+spec:
+  purpose:
+    statement: Get each new client from signed engagement to their first monthly close without chasing them for documents.
+    outcomes: ["Client has access and knows what to send each month", "Firm has every document needed for the first close", "Engagement and identity checks are on file"]
+  customer:
+    segments:
+      - { name: Sole traders, needs: [Simple instructions, Phone-friendly upload] }
+      - { name: Small companies with staff, needs: [Payroll handover, Several people with access] }
+  information:
+    - { item: Signed engagement letter, why: Legal basis for the work, sensitive: false }
+    - { item: Identity documents for owners, why: Anti-money-laundering check, sensitive: true }
+    - { item: Bank account read access, why: Monthly reconciliation, sensitive: true }
+    - { item: Prior year accounts, why: Opening balances, sensitive: false }
+  steps:
+    - { id: S1, name: Send welcome pack and engagement letter, owner: staff }
+    - { id: S2, name: Sign engagement letter, owner: customer }
+    - { id: S3, name: Upload identity documents, owner: customer }
+    - { id: S4, name: Run identity and anti-money-laundering check, owner: staff }
+    - { id: S5, name: Grant bank read access, owner: customer }
+    - { id: S6, name: Upload prior year accounts, owner: customer }
+    - { id: S7, name: Set opening balances and schedule first close, owner: staff }
+    - { id: S8, name: Hand over payroll records (companies with staff), owner: customer }
+  automation:
+    - { step: S1, mode: automated, reason: Same pack for every client }
+    - { step: S3, mode: automated, reason: Upload reminders can be sent automatically }
+    - { step: S4, mode: human-reviewed, reason: Sensitive identity data and a regulatory decision }
+    - { step: S7, mode: manual, reason: Needs accountant judgement }
+  customer_checklist:
+    - Sign your engagement letter
+    - Upload a photo ID for each owner
+    - Connect your bank account (read only)
+    - Upload last year's accounts
+  staff_workflows:
+    - { name: Onboarding coordinator, tasks: [Send S1, Chase S2 to S6 after 3 days, Hand over to accountant at S7] }
+    - { name: Compliance reviewer, tasks: [Complete S4 within 2 working days, Record outcome] }
+review:
+  findings:
+    - { kind: ok, note: "Iteration 2: the payroll handover step S8 was added after review flagged it as missing for companies with staff" }
+  next: end

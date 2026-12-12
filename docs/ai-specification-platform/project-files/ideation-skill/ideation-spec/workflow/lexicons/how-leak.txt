@@ -1,0 +1,57 @@
+# How-leak lexicon: terms that signal implementation detail (the how) in ideation W sections.
+# One regular expression per line, matched case-insensitively on word boundaries.
+# Shared by scripts/ideation.py lint and the specflow forbid_terms check.
+microservices?
+monolith
+serverless
+kubernetes|k8s
+docker
+lambda
+event[- ]bus
+message queue|kafka|rabbitmq
+cache|redis
+load balancer
+cdn
+database
+\bsql\b
+nosql
+postgres\w*
+mongo\w*
+\btables?\b
+\bschema\b
+\bcolumns?\b
+\bindex(es)?\b
+\bapi\b
+\brest\b
+graphql
+endpoint
+webhook
+\bsdk\b
+\bjson\b
+react
+angular
+vue
+next\.?js
+node\.?js
+\.net
+spring
+django
+\baws\b
+azure
+\bgcp\b
+openai|gpt-\d|claude|gemini|llama
+\brag\b
+vector (db|database|store)
+fine[- ]tun\w+
+embeddings?
+button
+dropdown
+modal
+checkbox
+tooltip
+sidebar
+wizard
+implement\w*
+refactor\w*
+deploy\w*
+migrate (to|the) \w+

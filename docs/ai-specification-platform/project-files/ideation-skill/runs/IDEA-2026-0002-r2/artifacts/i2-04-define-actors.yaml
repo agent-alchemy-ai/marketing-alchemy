@@ -1,0 +1,134 @@
+apiVersion: specs.platform/v1alpha1
+kind: ActorValueMap
+metadata:
+  subject: IDEA-2026-0002
+  workflow: ideation
+  step: define-actors
+  iteration: 2
+  created: '2026-10-13T03:50:56+00:00'
+  produced_by:
+    name: specflow
+    role: carry forward
+    kind: agent
+  carried_forward: true
+content:
+  spec:
+    who:
+      actors:
+      - id: ACT-1
+        name: Founder-creator
+        type: primary
+        description: Chaco, who builds Agent Alchemy and is the only person who can speak for it, with 5 hours a
+          week for marketing.
+        size_or_reach: One person
+        jobs:
+        - When I finish a piece of the platform, I want it to reach the people it is for, so building it in private
+          does not waste the head start
+        pains:
+        - A blank page every day
+        - Context switching away from building
+        - Not knowing which channel is working
+        gains:
+        - A week of content from one sitting
+        - Visible progress toward design partners
+        wants:
+        - Something that fits around building
+        - Content that shows the real work rather than hype
+        value_proposition: For a founder with five hours a week who must start marketing, the Agent Alchemy content
+          plan is a weekly routine that turns the week's real platform work into posts for three channels. Unlike
+          posting when inspired, it keeps a steady presence without eating build time.
+        benefits:
+        - Daily presence within 5 hours a week
+        - A public record of the platform's thinking
+        current_alternative: Posting occasionally when there is time, or not posting at all
+      - id: ACT-2
+        name: Developer or tech lead using AI coding agents
+        type: secondary
+        description: Engineers who already brief AI agents and see them build the wrong thing from vague prompts.
+        size_or_reach: Large and growing; exact size not measured
+        jobs:
+        - When an agent produces the wrong thing I want a better way to state intent so I stop redoing its work
+        pains:
+        - Vague prompts
+        - Rework
+        - Specs that are either missing or dictate the solution
+        gains:
+        - A concrete pattern they can try this week
+        - Examples from real runs
+        wants:
+        - Short practical posts
+        - No vendor hype
+        value_proposition: For developers whose AI agents build the wrong thing, Agent Alchemy content is a daily,
+          practical feed of specification patterns shown on real runs. Unlike generic AI tips, every post comes
+          from a working spec workflow they can inspect.
+        benefits:
+        - Patterns they can apply immediately
+        - A way to try the platform early
+        current_alternative: Generic prompt-engineering threads and vendor blogs
+      - id: ACT-3
+        name: Product owner or engineering manager
+        type: secondary
+        description: People accountable for what gets built, who brief both people and AI agents.
+        jobs:
+        - When a new initiative starts I want it framed well so teams and agents build the right thing
+        pains:
+        - Ideas start as a chat message
+        - Nothing to judge AI output against
+        gains:
+        - A repeatable ideation and specification practice
+        wants:
+        - Evidence it works on real initiatives
+        value_proposition: For product leaders who start initiatives, Agent Alchemy content shows a repeatable way
+          to turn ideas into evaluated specifications. Unlike PRD templates, it shows the gate and the human decision
+          at work.
+        benefits:
+        - A practice they can pilot
+        - A path to a design-partner conversation
+      - id: ACT-4
+        name: Approver
+        type: approver
+        description: Chaco approves the plan and signs off every post before it goes out.
+        jobs:
+        - Decide what is published under the Agent Alchemy name
+        pains:
+        - Content that overclaims what the platform does
+        gains:
+        - Every post traceable to real work
+        value_proposition: For the approver, each post traces to a real artifact and a recorded sign-off.
+      - id: ACT-5
+        name: Content drafting agents
+        type: agent
+        description: AI agents running Agent Alchemy skills that draft posts, scripts and blog outlines from the
+          week's specs for the founder to edit.
+        jobs:
+        - Draft content from approved source material within brand rules
+        pains:
+        - Source material without clear intent or limits
+        gains:
+        - A content spec with audience
+        - message and exclusions
+        value_proposition: For drafting agents, the content plan is a specification they can be held to.
+      - id: ACT-6
+        name: Readers put off by low-effort AI content
+        type: negative
+        description: People who unfollow or distrust accounts that post generic or obviously machine-written material.
+        jobs:
+        - Filter their feeds for signal
+        pains:
+        - Daily filler
+        - Overclaiming
+        gains:
+        - Fewer
+        - better posts
+        value_proposition: For skeptical readers, every post shows real work and says plainly what is AI-assisted.
+      - id: ACT-7
+        name: Publishing channels
+        type: system
+        description: The blog, YouTube Shorts and X, each with its own format limits, terms and audience behavior.
+        jobs:
+        - Carry the content to readers
+        pains:
+        - Content that ignores the channel's format limits or terms
+        gains:
+        - Content that fits the format and earns engagement
+        value_proposition: Content shaped to each channel's format rather than one post copied everywhere.

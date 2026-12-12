@@ -1,0 +1,24 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: assess-risks, version: 1.0.0, title: Assess assumptions, risks and sensitive information }
+spec:
+  responsibility: Surface what we are assuming, what could go wrong, and what information needs protecting.
+  executor: agent
+  inputs:
+    - { step: define-problem }
+    - { step: define-actors }
+    - { step: scan-landscape }
+    - { step: define-scope }
+  output:
+    kind: RiskAssessment
+    owns: [spec.assumptions, spec.risks, spec.sensitive_information]
+  instructions: |
+    Assumptions: each with risk if wrong and how it will be validated. Risks: consider value, usability, feasibility and
+    viability (the four product risks) plus ethical, security, privacy, compliance, delivery and adoption; rate likelihood
+    and impact; give a mitigation or an owner who accepts it. Run a quick pre-mortem: a year later this failed, why?
+    Sensitive information: categories and handling, never the data itself.
+  checks:
+    - { name: risks, type: min_items, path: spec.risks, min: 1 }
+    - { name: assumptions, type: min_items, path: spec.assumptions, min: 1 }
+  human_review: none
+  references: [references/evaluation-gate.md]

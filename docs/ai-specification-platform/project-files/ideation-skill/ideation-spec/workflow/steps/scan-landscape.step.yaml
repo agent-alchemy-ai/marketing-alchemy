@@ -1,0 +1,22 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: scan-landscape, version: 1.0.0, title: "Are others doing it?" }
+spec:
+  responsibility: Find out how the primary actor gets this job done today and whether others already solve it.
+  executor: agent
+  inputs:
+    - { step: define-problem }
+    - { step: define-actors, use: judge alternatives against the primary actor's top pains and gains }
+  output:
+    kind: LandscapeAnalysis
+    owns: [spec.landscape]
+  instructions: |
+    List 3 to 7 alternatives: existing features in our own product (with the gap), internal tools, substitutes,
+    direct and indirect competitors, build-vs-buy options, and always "do nothing". Judge each from the actor's point of
+    view with a source; set verified: true only when a source supports the claim. Never invent competitor facts.
+    Write the differentiation in one or two sentences, or say honestly that it is parity and why parity matters.
+  checks:
+    - { name: alternatives, type: min_items, path: spec.landscape.alternatives, min: 2 }
+    - { name: differentiation, type: required, paths: [spec.landscape.differentiation] }
+  human_review: none
+  references: [references/landscape-analysis.md, assets/templates/competitor-matrix.template.md]

@@ -1,0 +1,21 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: define-success, version: 1.0.0, title: Define the result that counts as success }
+spec:
+  responsibility: Turn the desired outcomes into measurable success criteria that later phases are evaluated against.
+  executor: agent
+  inputs:
+    - { step: define-problem, use: outcomes to trace }
+    - { step: define-scope, use: done state }
+  output:
+    kind: SuccessCriteria
+    owns: [spec.success_criteria]
+  instructions: |
+    For each desired outcome write at least one criterion with an observable statement, a measure, a threshold, the
+    outcome_ref, and an evaluator: metric, test, llm-judge or human. These criteria are how every later phase, and every
+    AI output, is judged against the original intent.
+  checks:
+    - { name: criteria, type: min_items, path: spec.success_criteria, min: 1 }
+    - { name: no-how, type: forbid_terms, lexicon: how-leak, paths: [spec.success_criteria], reason: success is a result, not a mechanism }
+  human_review: none
+  references: [references/spec-as-primitive.md]

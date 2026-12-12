@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.platform/schemas/step-artifact/v1alpha1",
+  "title": "Step artifact",
+  "description": "What a step produces: a spec of the step's output kind whose content holds only the subject paths the step owns (or content matching the step's own schema), with provenance and an optional human review.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "content"],
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "type": "string" },
+    "metadata": {
+      "type": "object",
+      "required": ["subject", "step", "produced_by"],
+      "properties": {
+        "subject": { "type": "string" },
+        "workflow": { "type": "string" },
+        "step": { "type": "string" },
+        "iteration": { "type": "integer" },
+        "created": { "type": "string" },
+        "produced_by": { "$ref": "#/$defs/person" },
+        "carried_forward": { "type": "boolean" }
+      }
+    },
+    "inputs": { "type": "array", "items": { "type": "string" } },
+    "content": { "type": "object" },
+    "review": {
+      "type": "object",
+      "required": ["by", "decision"],
+      "properties": {
+        "by": { "$ref": "#/$defs/person" },
+        "decision": { "enum": ["accepted", "accepted-with-changes", "rejected"] },
+        "date": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "required": ["name", "kind"],
+      "properties": { "name": { "type": "string" }, "role": { "type": "string" }, "kind": { "enum": ["human", "agent"] } }
+    }
+  }
+}

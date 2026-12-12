@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RefinementPlan content",
+  "type": "object",
+  "required": ["refinement"],
+  "additionalProperties": false,
+  "properties": {
+    "refinement": {
+      "type": "object",
+      "required": ["conditions", "reenter_at"],
+      "properties": {
+        "decision": { "type": "string" },
+        "conditions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["condition", "action", "step"],
+            "properties": {
+              "condition": { "type": "string" },
+              "action": { "type": "string" },
+              "step": { "enum": ["capture-idea", "clarify", "define-problem", "define-actors", "scan-landscape", "define-scope", "assess-risks", "define-success", "extract-terms"] }
+            }
+          }
+        },
+        "questions": { "type": "array", "items": { "type": "string" } },
+        "reenter_at": { "enum": ["capture-idea", "clarify", "define-problem", "define-actors", "scan-landscape", "define-scope", "assess-risks", "define-success", "extract-terms"] }
+      }
+    }
+  }
+}

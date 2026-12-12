@@ -1,0 +1,11 @@
+apiVersion: specs.platform/v1alpha1
+kind: StepDefinition
+metadata: { id: define-customer, version: 1.0.0, title: "Define the customer" }
+spec:
+  responsibility: Describe who is being onboarded and what each segment needs.
+  output: { kind: CustomerDefinition, owns: [spec.customer] }
+  instructions: |
+    List customer segments and, for each, what they need from onboarding.
+  checks:
+    - { type: min_items, path: spec.customer.segments, min: 1 }
+  human_review: none

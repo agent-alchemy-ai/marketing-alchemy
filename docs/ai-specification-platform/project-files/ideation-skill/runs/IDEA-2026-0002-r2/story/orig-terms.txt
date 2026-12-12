@@ -1,0 +1,19 @@
+TERMS     0 in glossary, 18 error(s), 0 warning(s)
+  ERROR    spec.summary.one_liner: 'sustainable' is not defined in the glossary
+  ERROR    spec.summary.one_liner: 'every day' is not defined in the glossary
+  ERROR    spec.why.desired_outcomes[0].outcome: 'steady' is not defined in the glossary
+  ERROR    spec.why.desired_outcomes[1].timeframe: 'every week' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'steady' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'weekly' is not defined in the glossary
+  ERROR    spec.what.capabilities[0].statement: 'every day' is not defined in the glossary
+  ERROR    spec.what.capabilities[1].statement: 'weekly' is not defined in the glossary
+  ERROR    spec.what.capabilities[2].statement: 'practical' is not defined in the glossary
+  ERROR    spec.what.capabilities[5].statement: 'on track' is not defined in the glossary
+  ERROR    spec.constraints[2].statement: 'overclaims' is not defined in the glossary
+  ERROR    spec.constraints[5].statement: 'daily' is not defined in the glossary
+  ERROR    spec.success_criteria[0].measure: 'on schedule' is not defined in the glossary
+  ERROR    spec.success_criteria[1].measure: 'weekly' is not defined in the glossary
+  ERROR    spec.success_criteria[4].statement: 'real work' is not defined in the glossary
+  ERROR    spec.success_criteria[4].statement: 'filler' is not defined in the glossary
+  ERROR    spec.success_criteria[4].measure: 'weekly' is not defined in the glossary
+  ERROR    spec.success_criteria[4].measure: 'overclaim' is not defined in the glossary

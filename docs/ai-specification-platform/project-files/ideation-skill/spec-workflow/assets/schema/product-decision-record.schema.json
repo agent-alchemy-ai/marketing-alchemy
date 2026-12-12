@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://specs.platform/schemas/product-decision-record/v1alpha1",
+  "title": "ProductDecisionRecord (PDR)",
+  "description": "One product decision made by a named human, with what the AI recommended, why the human decided as they did, the conditions attached, and the evidence it rests on. The engine writes one whenever a step that declares `decision_record` completes, so any phase (ideation, requirements, design, release) can produce decisions. The record is immutable except for `provenance`, which is append-only: each later stage (requirements, design, build, release, deploy, operate) adds a link saying what realised the decision and which conditions it met, so a deployment can be traced back to the idea and the person who approved it. Specs governed by a decision list its id in `metadata.lineage.decisions`.",
+  "type": "object",
+  "required": ["apiVersion", "kind", "metadata", "spec"],
+  "properties": {
+    "apiVersion": { "const": "specs.platform/v1alpha1" },
+    "kind": { "const": "ProductDecisionRecord" },
+    "metadata": {
+      "type": "object",
+      "required": ["id", "version", "status", "created"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^PDR-[A-Za-z0-9-]+-[0-9]{3}$", "description": "PDR-<subject id>-<nnn>, numbered per subject." },
+        "title": { "type": "string" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "status": { "enum": ["accepted", "superseded", "revoked"], "description": "Status when written. A later record that names this one in lineage.supersedes makes it superseded; the file itself is not rewritten." },
+        "created": { "type": "string" },
+        "backfilled": { "type": "boolean", "description": "True when the record was reconstructed from a completed run's artifacts after the fact." },
+        "lineage": {
+          "type": "object",
+          "properties": {
+            "parent_spec": { "type": "string", "description": "The subject spec the decision is about." },
+            "supersedes": { "type": ["string", "null"], "description": "The earlier PDR this one replaces (same subject, same deciding step)." },
+            "related": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "spec": {
+      "type": "object",
+      "required": ["question", "origin", "decision"],
+      "properties": {
+        "question": { "type": "string", "minLength": 1, "description": "What was being decided, in one sentence." },
+        "origin": {
+          "type": "object",
+          "required": ["subject", "workflow", "step", "iteration"],
+          "description": "Where the decision was made.",
+          "properties": {
+            "subject": {
+              "type": "object",
+              "required": ["kind", "id"],
+              "properties": { "kind": { "type": "string" }, "id": { "type": "string" }, "version": { "type": "string" }, "status": { "type": "string" } }
+            },
+            "workflow": { "type": "string" },
+            "phase": { "type": "string" },
+            "step": { "type": "string" },
+            "iteration": { "type": "integer" },
+            "run": { "type": "string" },
+            "artifact": { "type": "string", "description": "The deciding step's artifact, relative to the run." }
+          }
+        },
+        "options": { "type": "array", "items": { "type": "string" }, "description": "The outcomes that were open to the decider." },
+        "recommendation": {
+          "type": "object",
+          "description": "What the AI (or another advisor) recommended before the human decided.",
+          "properties": {
+            "value": { "type": "string" },
+            "by": { "type": "array", "items": { "$ref": "#/$defs/person" } },
+            "basis": { "type": "object", "description": "The figures the recommendation rests on, such as a weighted score and hard gates." },
+            "artifact": { "type": "string" }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "required": ["outcome", "decided_by", "rationale"],
+          "properties": {
+            "outcome": { "type": "string" },
+            "decided_by": { "allOf": [{ "$ref": "#/$defs/person" }, { "properties": { "kind": { "const": "human" } }, "required": ["kind"] }] },
+            "date": { "type": "string" },
+            "rationale": { "type": "string", "minLength": 1 },
+            "follows_recommendation": { "type": ["boolean", "null"], "description": "False when the human overruled the recommendation; null when there was none." }
+          }
+        },
+        "conditions": {
+          "type": "array",
+          "description": "What must hold or be done for the decision to stand. Whether a condition is met is read from provenance links that list it in `meets`.",
+          "items": {
+            "type": "object",
+            "required": ["id", "statement"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^COND-[0-9]+$" },
+              "statement": { "type": "string", "minLength": 1 },
+              "traces": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "traces": { "type": "array", "items": { "type": "string" }, "description": "Subject trace ids the decision touches (OUT-, CON-, RSK-, SC-, ASM-, Q-, ...)." },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["ref"],
+            "properties": { "kind": { "enum": ["artifact", "event", "spec", "document", "metric"] }, "ref": { "type": "string" }, "note": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "description": "Append-only chain from idea to deployment. The first link is the decision itself; later stages append what realised it.",
+      "items": { "$ref": "#/$defs/provenanceLink" }
+    }
+  },
+  "$defs": {
+    "person": {
+      "type": "object",
+      "required": ["name"],
+      "properties": { "name": { "type": "string" }, "role": { "type": "string" }, "kind": { "enum": ["human", "agent"] } }
+    },
+    "provenanceLink": {
+      "type": "object",
+      "required": ["stage", "ref", "at"],
+      "properties": {
+        "stage": {
+          "enum": ["idea", "discovery", "experiment", "requirements", "design", "build", "verify", "release", "deploy", "operate"],
+          "description": "Where in the idea-to-deployment path this link was made."
+        },
+        "kind": { "enum": ["decision", "spec", "artifact", "pull-request", "commit", "build", "test-run", "release", "deployment", "metric", "document"] },
+        "ref": { "type": "string", "description": "Spec id, path, URL, commit sha, release tag or deployment id." },
+        "traces": { "type": "array", "items": { "type": "string" }, "description": "Trace ids this link carries forward (REQ-, ADR-, AS-, SC-, ...)." },
+        "meets": { "type": "array", "items": { "type": "string", "pattern": "^COND-[0-9]+$" }, "description": "Conditions of this decision the linked item satisfies." },
+        "by": { "$ref": "#/$defs/person" },
+        "at": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}
