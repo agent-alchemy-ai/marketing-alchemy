@@ -41,3 +41,10 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VLFBe9VoPpYdYps8s7bdcFU"}
   asked_at: "2026-12-12T19:18:00Z"
   decided_at: "2026-12-12T19:30:31Z"
+- id: "D5-confirm-drafts"
+  question: "Confirm all five drafts (targets, audience, later slices, budget, privacy) as written?"
+  chosen: "Yes, all five as written"
+  note: "Chaco first replied 'Ok. PR merged'; asked again on a card so the confirmation is explicit"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9oWPScTcGbp8GCGUjNqtuU"}
+  asked_at: "2026-12-12T19:32:30Z"
+  decided_at: "2026-12-12T20:16:46Z"
