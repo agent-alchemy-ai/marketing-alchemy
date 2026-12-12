@@ -1,0 +1,43 @@
+# Phase 1 decisions, in order. Each links to Chaco's own message or card tap in the project thread.
+- id: "D1-scope"
+  question: "How much of your baseline should this first slice take on?"
+  options:
+    - "Small: hand-filled weekly log"
+    - "Medium: one real data source"
+    - "Large: analytics as described"
+  recommended: "Small: hand-filled weekly log"
+  chosen: "Medium: one real data source"
+  follows_recommendation: false
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V5qQemBFkN7gMVxogiMvk73"}
+  asked_at: "2026-12-12T18:28:10Z"
+  decided_at: "2026-12-12T18:28:48Z"
+- id: "D2-source"
+  question: "Which data source should the weekly review read first?"
+  options:
+    - "Google Analytics 4 (website)"
+    - "YouTube Data API"
+    - "X API"
+  recommended: "Google Analytics 4 (website)"
+  chosen: "Google Analytics 4 (website)"
+  follows_recommendation: true
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VNnRV1Z46Ep5WqPHwoS6514"}
+  asked_at: "2026-12-12T18:29:20Z"
+  decided_at: "2026-12-12T18:29:41Z"
+- id: "D3-poc-in-repo"
+  question: "Site, post links, outcome event and week definition (four scope questions)"
+  answer_verbatim: "Let's do one through four as a proof of concept in this repository. I do not have a website to do this, I need Google analytics set up and I probably need to identify a funnel or some event that captures my target, so maybe it's signing up for an account or a sign up for receiving a offer, a lead magnet type offer maybe it's becoming a member or downloading a PDF or something, something easy"
+  interpreted_as:
+    - "Build a small landing site in this repo, hosted on GitHub Pages (repo is public)"
+    - "Set up GA4 on it, with UTM-tagged post links"
+    - "Define one easy key event for a lead-magnet funnel"
+    - "Week definition still open"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VEGVsLD5gMwsqzQ7N18687N"}
+  asked_at: "2026-12-12T18:30:10Z"
+  decided_at: "2026-12-12T19:17:11Z"
+- id: "D4-week"
+  question: "Which time zone should a Monday-to-Sunday week use?"
+  answer_verbatim: "Mountain / Monday to Sunday"
+  interpreted_as: "Week = Monday 00:00 to Sunday 23:59, America/Denver"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VLFBe9VoPpYdYps8s7bdcFU"}
+  asked_at: "2026-12-12T19:18:00Z"
+  decided_at: "2026-12-12T19:30:31Z"
