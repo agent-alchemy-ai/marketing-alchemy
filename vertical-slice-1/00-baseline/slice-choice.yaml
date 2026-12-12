@@ -1,0 +1,17 @@
+decision: "slice"
+question: "Which slice should the first real spec run build?"
+options:
+  - "A. Weekly marketing review"
+  - "B. Post sign-off gate"
+  - "C. Spec validation command"
+recommended: "A. Weekly marketing review"
+chosen: "A. Weekly marketing review"
+follows_recommendation: true
+decided_by:
+  name: "Chaco"
+  login: "buildmotion"
+  kind: "human"
+  evidence: "Decision card tap in the project thread, verified by the platform as the member's own client"
+  thread_message: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTheC9FtBSRoWGQGX8JzzFT"
+asked_at: "2026-12-12T18:05:00Z"
+decided_at: "2026-12-12T18:20:56Z"
