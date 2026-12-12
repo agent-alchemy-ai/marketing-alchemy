@@ -13,3 +13,5 @@
 {"event":"decision.recorded","phase":1,"decision":"D6-lead-magnet","chosen":"email-signup","follows_recommendation":false,"asked_at":"2026-12-12T19:17:40Z","at":"2026-12-12T20:17:42Z","wait_minutes":60.0,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VTicupao4uskFBrPGXeUjzW"}
 {"event":"contradiction.found","phase":1,"between":["D6-lead-magnet","CON-3"],"found_by":"Claude, reading the spec by hand","at":"2026-12-12T20:18:30Z","note":"No mechanical constraint check exists yet (panel ask 6)"}
 {"event":"decision.recorded","phase":1,"decision":"D7-email-store","chosen":"kit","follows_recommendation":true,"asked_at":"2026-12-12T20:18:40Z","at":"2026-12-12T20:19:28Z","wait_minutes":0.8,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9V9ikdDLjLwEfsafymiHQQgW"}
+{"event":"gate.run","phase":1,"gate":"quick_gate","result":"pass","at":"2026-12-12T20:20:01Z"}
+{"event":"review.independent","phase":1,"reviewer":{"model":"sonnet","session":"fresh","inputs":["baseline.md","ideation-spec.yaml"]},"verdict":"revise","duration_seconds":10,"at":"2026-12-12T20:21:30Z"}
