@@ -23,3 +23,4 @@
 {"event":"phase.completed","phase":1,"at":"2026-12-12T20:33:30Z","issue":5}
 {"event":"phase.started","phase":2,"at":"2026-12-12T20:33:30Z"}
 {"event":"artifact.drafted","phase":2,"artifact":"02-requirements/requirements-spec.yaml","lines_out":75,"requirements":9,"assertions":17,"at":"2026-12-12T20:34:54Z"}
+{"event":"decision.recorded","phase":2,"decision":"D11-review-settings","asked_at":"2026-12-12T20:35:00Z","at":"2026-12-12T20:41:25Z","wait_minutes":6.4,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VUmDgAztrMzybTNb64vCDfE"}

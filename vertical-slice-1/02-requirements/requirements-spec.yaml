@@ -1,6 +1,6 @@
 # RequirementsSpec for IDEA-2026-0003. Each requirement traces to a capability or constraint and has at least
 # one assertion of type test or command. Assertions are written before code; verify.py runs them all.
-# Values marked "PROPOSED" are Claude's drafts and are not decisions until Chaco confirms them.
+# Settings confirmed by Chaco as D11 (cmsg_01K5BjNFhGUczRSfR9dTDE9VUmDgAztrMzybTNb64vCDfE).
 apiVersion: "specs.platform/v1alpha1"
 kind: "RequirementsSpec"
 metadata:
@@ -14,10 +14,10 @@ settings:
   site_url: "https://agent-alchemy-ai.github.io/marketing-alchemy/"
   week: {start: "Monday", time_zone: "America/Denver"}
   ga4_property_time_zone: "America/Denver"
-  sign_up_event: "PROPOSED: generate_lead"
-  review_schedule: "PROPOSED: every Monday at 08:00 America/Denver, for the week that ended the day before"
-  review_location: "PROPOSED: marketing/reviews/YYYY-Www.md, committed to this public repo"
-  review_max_lines: "PROPOSED: 60"
+  sign_up_event: "generate_lead"
+  review_schedule: "every Monday at 08:00 America/Denver, for the week that ended the day before"
+  review_location: "marketing/reviews/YYYY-Www.md, committed to this public repo"
+  review_max_lines: "60"
   secrets: ["GA4_SERVICE_ACCOUNT_JSON", "GA4_PROPERTY_ID", "KIT_API_KEY", "KIT_FORM_ID"]
 requirements:
   - id: "R-1"

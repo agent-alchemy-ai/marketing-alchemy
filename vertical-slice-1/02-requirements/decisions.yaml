@@ -1,0 +1,6 @@
+- id: "D11-review-settings"
+  question: "1. Commit reviews to this public repo? 2. Mondays 08:00 Mountain? 3. At most 60 lines? 4. Sign-up event generate_lead?"
+  answer_verbatim: "All ok"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VUmDgAztrMzybTNb64vCDfE"}
+  asked_at: "2026-12-12T20:35:00Z"
+  decided_at: "2026-12-12T20:41:25Z"
