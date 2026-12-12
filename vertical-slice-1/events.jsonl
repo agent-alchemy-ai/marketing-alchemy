@@ -5,3 +5,4 @@
 {"event":"decision.recorded","phase":0,"decision":"baseline","asked_at":"2026-12-12T18:23:44Z","at":"2026-12-12T18:27:00Z","wait_minutes":3.3,"lines_out":3,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VRE9a2ugxaY4SG5yUvGz8ut"}
 {"event":"phase.completed","phase":0,"at":"2026-12-12T18:28:00Z","actor":{"name":"Claude","kind":"agent"},"issue":3}
 {"event":"phase.started","phase":1,"at":"2026-12-12T18:28:00Z","actor":{"name":"Claude","kind":"agent"}}
+{"event":"decision.recorded","phase":1,"decision":"D1-scope","chosen":"medium","follows_recommendation":false,"asked_at":"2026-12-12T18:28:10Z","at":"2026-12-12T18:28:48Z","wait_minutes":0.6,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9V5qQemBFkN7gMVxogiMvk73"}

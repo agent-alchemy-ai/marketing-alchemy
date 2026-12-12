@@ -1,0 +1,13 @@
+# Phase 1 decisions, in order. Each links to Chaco's own message or card tap in the project thread.
+- id: "D1-scope"
+  question: "How much of your baseline should this first slice take on?"
+  options:
+    - "Small: hand-filled weekly log"
+    - "Medium: one real data source"
+    - "Large: analytics as described"
+  recommended: "Small: hand-filled weekly log"
+  chosen: "Medium: one real data source"
+  follows_recommendation: false
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V5qQemBFkN7gMVxogiMvk73"}
+  asked_at: "2026-12-12T18:28:10Z"
+  decided_at: "2026-12-12T18:28:48Z"
