@@ -48,3 +48,16 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V9oWPScTcGbp8GCGUjNqtuU"}
   asked_at: "2026-12-12T19:32:30Z"
   decided_at: "2026-12-12T20:16:46Z"
+- id: "D6-lead-magnet"
+  question: "Which lead-magnet event should count as the win?"
+  options:
+    - "Free PDF download, no email"
+    - "Email sign-up for the PDF"
+    - "Waitlist sign-up"
+  recommended: "Free PDF download, no email"
+  chosen: "Email sign-up for the PDF"
+  follows_recommendation: false
+  conflicts_with: "CON-3 (no personal data), confirmed by Chaco in D5 one minute earlier. An email address is personal data."
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VTicupao4uskFBrPGXeUjzW"}
+  asked_at: "2026-12-12T19:17:40Z"
+  decided_at: "2026-12-12T20:17:42Z"
