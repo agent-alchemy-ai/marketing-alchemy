@@ -95,3 +95,10 @@
   delegated_to: {name: "Claude", kind: "agent", scope: "contents of marketing/posts.yaml"}
   asked_at: "2026-12-12T20:28:00Z"
   decided_at: "2026-12-12T20:31:01Z"
+- id: "D10-review-round-2"
+  question: "Are points 2 to 4 okay as written? (2: new users now, month over month later; 3: Kit is the sign-up count of record; 4: the 80% target is tracked, not a slice gate)"
+  answer_verbatim: "Y"
+  asked_by: "project coordinator, relaying Claude's questions"
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V72rMzqXY2hdiXdoDYpSUHm"}
+  asked_at: "2026-12-12T20:28:00Z"
+  decided_at: "2026-12-12T20:31:14Z"
