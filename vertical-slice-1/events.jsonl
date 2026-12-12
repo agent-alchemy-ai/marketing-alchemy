@@ -27,3 +27,6 @@
 {"event":"decision.recorded","phase":2,"decision":"D12-approve-requirements","asked_at":"2026-12-12T20:42:30Z","at":"2026-12-12T20:50:31Z","wait_minutes":8.0,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VMgj6jMGKJEhj6ugvJ7KAuo"}
 {"event":"phase.completed","phase":2,"at":"2026-12-12T20:51:00Z","issue":7}
 {"event":"phase.started","phase":3,"at":"2026-12-12T20:51:00Z"}
+{"event": "verify.run", "at": "2026-12-12T20:54:20Z", "live": false, "pass": 13, "fail": 0, "pending": 4, "untraced": [], "results_file": "vertical-slice-1/04-verify/results-2026-12-12T205420Z.json"}
+{"event":"phase.completed","phase":3,"at":"2026-12-12T20:54:44Z","issue":9,"note":"offline verify 13 pass, 0 fail, 4 pending live"}
+{"event":"phase.started","phase":4,"at":"2026-12-12T20:54:44Z"}
