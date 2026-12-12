@@ -5,7 +5,7 @@ metadata:
   id: "IDEA-2026-0003"
   title: "Weekly marketing review"
   version: "0.5.0"
-  status: "clarifying"
+  status: "approved"
   initiative_type: "new-product"
   tier: "quick"
   created: "2026-12-12"
@@ -98,3 +98,15 @@ spec:
   approvers:
     - {name: "Chaco", login: "buildmotion", role: "Agent Alchemy founder", kind: "human"}
   open_questions: []
+approval:
+  decision: "approved"
+  decided_by: {name: "Chaco", role: "Agent Alchemy founder", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VDUSWtiygfjw9GpCrmGLUMd"}
+  date: "2026-12-12"
+  pdr: "PDR-IDEA-2026-0003-001"
+handoff:
+  next_phase: "requirements"
+  must_preserve: ["OUT-1", "OUT-2", "ACT-1", "CAP-1", "CAP-2", "CAP-3", "CAP-4", "CAP-5", "CON-1", "CON-2", "CON-3", "SC-1", "SC-2", "SC-3", "SC-4", "SC-5"]
+  next_phase_questions:
+    - "Which GA4 event name records a sign-up, and how does the Kit form fire it?"
+    - "Where does the Monday review run, and where is its output written?"
+    - "What does the site say, and where does the PDF live?"

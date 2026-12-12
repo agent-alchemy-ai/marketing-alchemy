@@ -1,0 +1,36 @@
+apiVersion: "specs.platform/v1alpha1"
+kind: "ProductDecisionRecord"
+metadata:
+  id: "PDR-IDEA-2026-0003-001"
+  title: "Go: weekly marketing review into requirements"
+  version: "1.0.0"
+  status: "accepted"
+  created: "2026-12-12T20:32:59Z"
+spec:
+  question: "Go ahead with the weekly marketing review spec into requirements?"
+  origin:
+    subject: {kind: "IdeationSpec", id: "IDEA-2026-0003", version: "0.5.0", status: "approved"}
+    workflow: "ideation"
+    phase: "ideation"
+    step: "decide"
+    iteration: 1
+    run: "vertical-slice-1"
+    artifact: "01-ideation/ideation-spec.yaml"
+  options: ["Go to requirements", "Revise first", "No-go"]
+  recommendation:
+    value: "Go to requirements"
+    by: [{name: "Claude", role: "Ideation facilitator", kind: "agent"}]
+    basis:
+      quick_gate: "12 of 12 hard gates pass (tools/quick_gate.py)"
+      independent_review: "Two rounds by a fresh Sonnet session, both revise; every must-fix answered by Chaco in D8 to D10"
+      spec_lines: 100
+  decision:
+    outcome: "Go to requirements"
+    decided_by: {name: "Chaco", role: "Agent Alchemy founder", kind: "human", login: "buildmotion", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VDUSWtiygfjw9GpCrmGLUMd"}
+    date: "2026-12-12T20:32:59Z"
+    rationale: "Chosen on the decision card; Chaco gave no further reason. The recommendation's basis is above."
+    follows_recommendation: true
+  conditions: []
+provenance:
+  - {stage: "idea", ref: "00-baseline/baseline.md", at: "2026-12-12T18:27:00Z"}
+  - {stage: "decision", ref: "01-ideation/decisions.yaml (D1 to D10)", at: "2026-12-12T20:32:59Z"}

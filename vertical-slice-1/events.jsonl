@@ -19,3 +19,6 @@
 {"event":"review.independent","phase":1,"round":2,"reviewer":{"model":"sonnet","session":"fresh"},"verdict":"revise","duration_seconds":9,"at":"2026-12-12T20:27:30Z"}
 {"event":"decision.recorded","phase":1,"decision":"D9-post-list","delegated":true,"asked_at":"2026-12-12T20:28:00Z","at":"2026-12-12T20:31:01Z","wait_minutes":3.0,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VTd49ahWVJfnLACYuXVGmVa"}
 {"event":"decision.recorded","phase":1,"decision":"D10-review-round-2","asked_at":"2026-12-12T20:28:00Z","at":"2026-12-12T20:31:14Z","wait_minutes":3.2,"actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9V72rMzqXY2hdiXdoDYpSUHm"}
+{"event":"decision.recorded","phase":1,"decision":"PDR-IDEA-2026-0003-001","outcome":"go","follows_recommendation":true,"at":"2026-12-12T20:32:59Z","actor":{"login":"buildmotion","kind":"human"},"evidence":"cmsg_01K5BjNFhGUczRSfR9dTDE9VDUSWtiygfjw9GpCrmGLUMd"}
+{"event":"phase.completed","phase":1,"at":"2026-12-12T20:33:30Z","issue":5}
+{"event":"phase.started","phase":2,"at":"2026-12-12T20:33:30Z"}
