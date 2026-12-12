@@ -11,3 +11,15 @@
   decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9V5qQemBFkN7gMVxogiMvk73"}
   asked_at: "2026-12-12T18:28:10Z"
   decided_at: "2026-12-12T18:28:48Z"
+- id: "D2-source"
+  question: "Which data source should the weekly review read first?"
+  options:
+    - "Google Analytics 4 (website)"
+    - "YouTube Data API"
+    - "X API"
+  recommended: "Google Analytics 4 (website)"
+  chosen: "Google Analytics 4 (website)"
+  follows_recommendation: true
+  decided_by: {name: "Chaco", login: "buildmotion", kind: "human", evidence: "cmsg_01K5BjNFhGUczRSfR9dTDE9VNnRV1Z46Ep5WqPHwoS6514"}
+  asked_at: "2026-12-12T18:29:20Z"
+  decided_at: "2026-12-12T18:29:41Z"
